@@ -721,35 +721,6 @@ dialog .bar {
   color: #09251c;
   background: var(--green);
 }
-.picks {
-  margin: 16px auto 0;
-}
-.picks small {
-  color: var(--dim);
-}
-.picks > div {
-  margin-top: 8px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
-}
-.picks button {
-  padding: 9px 5px;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-.picks button:disabled {
-  opacity: 0.65;
-}
-.picks button.yes {
-  color: var(--green);
-}
-.stack button small {
-  display: block;
-  color: #9cc5b0;
-  font-weight: 500;
-  margin-top: 4px;
-}
 @media (max-width: 620px) {
   .levels {
     width: 100%;
@@ -760,7 +731,57 @@ dialog .bar {
     flex: 1;
     font-size: 13px;
   }
-  .picks > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.game h1 + .board {
+  margin: 18px auto 0;
+  max-width: 620px;
+}
+.game h1 + .board h2 {
+  font:
+    700 clamp(16px, 3vw, 20px)/1.4 "Manrope Variable",
+    sans-serif;
+  letter-spacing: 0;
+}
+.ranking {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+.ranking li {
+  display: grid;
+  align-items: center;
+  text-align: left;
+  grid-template-columns: 2ch 28px 1fr auto;
+  min-height: 41px;
+  padding: 5px 14px;
+  gap: 14px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.ranking li:not(.yes, .answer) {
+  background: var(--panel);
+}
+.ranking span {
+  color: #bdcadd;
+  text-align: right;
+}
+.ranking img {
+  display: block;
+  border-radius: 3px;
+}
+.ranking strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 550px) {
+  .ranking li {
+    min-height: 36px;
+    gap: 10px;
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  .game h1 + .board {
+    margin-top: 10px;
   }
 }

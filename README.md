@@ -56,4 +56,13 @@ npm run preview -- --host 0.0.0.0
 - `python tools/solutions.py` запускается при работающем npm run preview. Скрипт читает ответы из состояния изолированного браузера, решает все режимы через интерфейс, проверяет перетаскивание и серию из десяти побед.
 - `python tools/video.py` нужен только для повторной генерации видеосхем. В production уже включены все шесть mp4.
 
-- `python tools/easy_ui.py` проверяет обновление статистики, лёгкий режим по умолчанию, поиск и выбор вариантов на ширине 320 пикселей.
+- `python tools/easy_ui.py` проверяет обновление статистики, лёгкий режим по умолчанию, поиск, пустые места и появление ответов на ширине 320 пикселей.
+
+
+## Рейтинги тренеров
+
+В rankings.js добавлены авторские суммы матчей по полным сезонам национальных лиг. Real Madrid при Carlo Ancelotti охватывает сезоны с 2021/22 по 2024/25. Manchester City при Pep Guardiola охватывает 2021/22 и 2022/23. В зачёт идут выходы с первых минут и на замену, без кубков и еврокубков. Использована вся команда, без фильтра по игровому списку. При равенстве учитывается порядок полных имён. Отрыв десятого места от одиннадцатого составляет два матча и шесть матчей соответственно.
+
+Для сверки использованы таблицы матчей FBref за [2021/22](https://github.com/somdeep/Statball/blob/HEAD/2022Resources/Player_standard.csv), [2022/23](https://github.com/yannisrachid/player_analyzer/blob/HEAD/data/fbref_data_2223_big5.csv), [2023/24](https://github.com/KennyPK10/LaLiga-2023-24-Review-Data-Analysis/blob/HEAD/Stats-files/standard_player_stat.csv) и [2024/25](https://github.com/m-mahadi/top5-football-dataset/blob/HEAD/data/clean/players/standard.csv). Включены только рассчитанные итоги. Сумма стартов в каждом сочетании команды и сезона должна равняться 38 × 11. Названия команд в исходных таблицах — Real Madrid и Manchester City. Поля количества матчей — MP и playing_time_mp.
+
+Локальные изображения флагов взяты из [flag-icons 7.3.2](https://github.com/lipis/flag-icons), лицензия MIT в public/flags/LICENSE.txt.

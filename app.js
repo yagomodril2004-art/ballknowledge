@@ -4,6 +4,7 @@ import "./style.css";
 import { colors, graphic } from "./art.js";
 import { copy, descriptions, rules } from "./lang.js";
 import { modes, generate, check, shuffle, label } from "./engine.js";
+import { firstCoach, coachRankings } from "./rankings.js";
 import { index } from "./search.js";
 const $ = (x) => document.querySelector(x),
   root = $("#app"),
@@ -85,8 +86,8 @@ function home() {
 function game() {
   const { m, done, errors, max, hints, found, answers } = r;
   const tries = [2, 4, 8, 9].includes(m);
-  return `<main class="game"><div class="bar">${btn("home", "← " + t("back"))}${btn("rules", "ⓘ " + t("rules"))}</div><h1>${modes[m]}</h1><p>${descriptions[m][s.en]}</p><div class="bar meter"><span>${diff(r.d)}</span><span>${found.length} / ${answers.length}</span><span>${tries && !done ? t("left") + " " + (max - errors) : t("errors") + " " + errors + (max && !done ? " · " + t("allow") + " " + (max - 1) : "")}</span></div>
-${done ? `<section class="result"><h2>${t(done === 1 ? "won" : "lost")}</h2><p>${t("hints")} · ${hints}　${t("run")} · ${stats("all").run}</p>${btn("next", t("next"), "", "primary")}${btn("result", t("shareResult"))}</section>` : ""}
+  return `<main class="game"><div class="bar">${btn("home", "← " + t("back"))}${btn("rules", "ⓘ " + t("rules"))}</div><h1>${modes[m]}</h1>${m === 0 ? "" : `<p>${descriptions[m][s.en]}</p><div class="bar meter"><span>${diff(r.d)}</span><span>${found.length} / ${answers.length}</span><span>${tries && !done ? t("left") + " " + (max - errors) : t("errors") + " " + errors + (max && !done ? " · " + t("allow") + " " + (max - 1) : "")}</span></div>`}
+${done ? `<section class="result"><h2>${t(done === 1 ? "won" : "lost")}</h2><p>${m === 0 ? "" : t("hints") + " · " + hints + "　"}${t("run")} · ${stats("all").run}</p>${btn("next", t("next"), "", "primary")}${btn("result", t("shareResult"))}</section>` : ""}
 <section class="board">${board(r, db, t, s.en, btn, esc)}</section><div class="actions">${done ? btn("next", t("next"), "", "primary") : btn("give", t("give"))}${btn("challenge", t("challenge"))}</div></main>`;
 }
 function render() {
@@ -129,7 +130,7 @@ function modal(k) {
       btn("reset", t("reset"));
   if (k === "rules") html = rules[r.m][s.en];
   if (k === "foot")
-    html = `<p>${t("credit")} · <a href="https://github.com/jfjelstul/worldcup">The Fjelstul World Cup Database</a> © 2023 Joshua C. Fjelstul, Ph.D. · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://github.com/openfootball/clubs">OpenFootball CC0</a></p><a href="./manrope.txt">Manrope</a> · <a href="./unbounded.txt">Unbounded</a> · OFL`;
+    html = `<p>${t("credit")} · <a href="https://github.com/jfjelstul/worldcup">The Fjelstul World Cup Database</a> © 2023 Joshua C. Fjelstul, Ph.D. · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://github.com/openfootball/clubs">OpenFootball CC0</a></p><a href="./manrope.txt">Manrope</a> · <a href="./unbounded.txt">Unbounded</a> · OFL · <a href="./flags/LICENSE.txt">flag-icons MIT</a>`;
   if (k === "stats") {
     const a = stats("all");
     html =
@@ -195,12 +196,21 @@ async function load() {
 }
 function fresh(m) {
   const past = (s.recent[m] ??= []);
+  // Lead with the two coach questions and reintroduce them after the recent list rotates.
+  const nextCoach =
+    m === 0
+      ? coachRankings.findIndex(
+          (q) => !past.includes(JSON.stringify(q.slice(0, 3))),
+        )
+      : -1;
   let a, key;
   for (let i = 0; i < 64; i++) {
     a = generate(
       db,
       m,
-      crypto.getRandomValues(new Uint32Array(1))[0],
+      nextCoach >= 0
+        ? firstCoach + nextCoach
+        : crypto.getRandomValues(new Uint32Array(1))[0],
       s.d,
       s.n,
     );
@@ -251,6 +261,14 @@ async function route() {
       : JSON.parse(localStorage.getItem(h) || "null") ||
         generate(db, m, seed, d, n);
   s.active[m] = r;
+  if (m === 0 && r.q[4]) {
+    // A direct challenge should also count as recent when picking its successor.
+    const key = JSON.stringify(r.q.slice(0, 3));
+    s.recent[0] = [
+      key,
+      ...(s.recent[0] ?? []).filter((item) => item !== key),
+    ].slice(0, 15);
+  }
   render();
 }
 function finish() {
@@ -374,7 +392,7 @@ document.addEventListener("click", async (e) => {
     }
     return;
   }
-  if (a === "pick" || a === "option") return answer(v);
+  if (a === "pick") return answer(v);
   if (a === "skip" || a === "hint") r.hints++;
   if (a === "clear") r.sel = [];
   if (a === "select") {

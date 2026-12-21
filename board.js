@@ -1,4 +1,5 @@
 import { positions } from "./lang.js";
+import { question, flagCode } from "./rankings.js";
 import { club } from "./engine.js";
 export function board(r, db, t, en, btn, esc) {
   const { m, q, answers, found, order, sel, done, errors } = r;
@@ -10,71 +11,28 @@ export function board(r, db, t, en, btn, esc) {
   const title = (x) => "<h2>" + x + "</h2>";
   const list = (a) => a.join("");
   const team = (x) => x[1] + " · " + x[2] + " · " + t("wc") + " · " + t(x[3]);
-  const choices = () =>
-    r.options
-      ? `<div class="picks"><small>${t("options")}</small><div>${r.options
-          .map((id) => {
-            const tried = r.seen.includes(JSON.stringify(id));
-            return btn(
-              "option",
-              m === 8 ? esc(id) : name(id),
-              id,
-              tried ? (found.includes(id) ? "yes" : "no") : "",
-              tried,
-            );
-          })
-          .join("")}</div></div>`
-      : "";
   const search = () =>
     done
       ? ""
-      : choices() +
-        `<div class="search"><input autocomplete="off" aria-label="${t(m === 8 ? "club" : "search")}" placeholder="⌕　${t(m === 8 ? "club" : "search")}…" id="query"><div id="options"></div></div>`;
+      : `<div class="search"><input autocomplete="off" aria-label="${t(m === 8 ? "club" : "search")}" placeholder="⌕　${t(m === 8 ? "club" : "search")}…" id="query"><div id="options"></div></div>`;
   const step = (x) =>
     esc(club(x)) + (x.includes("*") ? " <small>" + t("loan") + "</small>" : "");
   switch (m) {
     case 0:
       return (
-        title(
-          t(["appear", "starts", "goals"][q[2]]) +
-            " · " +
-            (q[0] === "★" ? t("world") : q[0]) +
-            " · " +
-            q[1],
-        ) +
-        "<p>" +
-        t("scope") +
-        "</p>" +
+        title(question(q, en)) +
         search() +
+        '<ol class="ranking">' +
         list(
-          q[3].map(([id, v, f], i) =>
-            line(
-              i + 1 + "　" + f,
-              reveal(id)
-                ? name(id) + "　" + v
-                : r.d === 0
-                  ? name(id)
-                      .split(" ")
-                      .map((x) => x[0] + "…")
-                      .join(" ")
-                  : "—",
-              who(id),
-            ),
+          q[3].map(
+            ([id, v, flag], i) =>
+              `<li class="${who(id)}"><span>${i + 1}</span><img width="28" height="21" src="./flags/${flagCode(flag)}.svg" alt="${flag}">${reveal(id) ? `<strong>${name(id)}</strong><b>${v}</b>` : ""}</li>`,
           ),
-        )
+        ) +
+        "</ol>"
       );
     case 1:
       return (
-        (!done && r.d === 0
-          ? "<p>" +
-            t("nations") +
-            " · " +
-            r.groups
-              .map((g) => g.label.split(" · ")[0])
-              .sort()
-              .join(" / ") +
-            "</p>"
-          : "") +
         list(
           r.groups.map(({ ids, label }, i) =>
             reveal(i) ? line(label, ids.map(name).join(" · "), who(i)) : "",
@@ -100,9 +58,7 @@ export function board(r, db, t, en, btn, esc) {
       );
     case 2:
       return (
-        (done
-          ? title(name(q[0]))
-          : (r.d === 0 ? title(q[1][0][1].split(" · ")[0]) : "") + search()) +
+        (done ? title(name(q[0])) : search()) +
         list(
           q[1].map(([id, why], i) =>
             line(
@@ -220,10 +176,7 @@ export function board(r, db, t, en, btn, esc) {
                       .map((i) =>
                         btn(
                           "pair",
-                          q[i][s] +
-                            (r.d === 0 && s === 0
-                              ? "<small>" + q[i][2] + "</small>"
-                              : ""),
+                          q[i][s],
                           s + "-" + i,
                           sel[s] === i ? "active" : "",
                         ),
@@ -256,7 +209,6 @@ export function board(r, db, t, en, btn, esc) {
       return (
         title(r.person) +
         (r.fragment ? "<p>" + t("part") + "</p>" : "") +
-        (!done && r.d === 0 ? line(t("begins"), step(q[0])) : "") +
         list(
           (done ? answers : order).map(
             (x, i) =>

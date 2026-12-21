@@ -28,7 +28,7 @@ export function bankFor(db, d) {
       ? star(p) && group.filter(([id]) => known(id)).length >= 3
       : !expert || !star(p),
   );
-  const stars = Object.keys(db.players).filter(star);
+
   return (cached[d] = {
     star,
     known,
@@ -38,23 +38,5 @@ export function bankFor(db, d) {
     opponents,
     ranks,
     links,
-    stars,
   });
-}
-export function addOptions(r, db, bank, mix, club) {
-  if (![0, 2, 4, 5, 8].includes(r.m)) return;
-  const blocked =
-    r.m === 8
-      ? r.q.map(club)
-      : r.m === 5
-        ? bank.names(r.q)
-        : r.m === 2
-          ? r.q[1].map((x) => x[0])
-          : r.answers;
-  const pool = r.m === 8 ? db.clubs.slice(0, 24) : bank.stars;
-  const extras = mix(pool.filter((id) => !blocked.includes(id) && !r.answers.includes(id))).slice(
-    0,
-    r.m === 8 ? 2 : 3,
-  );
-  r.options = mix([...r.answers, ...extras]);
 }

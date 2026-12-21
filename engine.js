@@ -1,4 +1,5 @@
-import { bankFor, addOptions } from "./easy.js";
+import { coachRankings, firstCoach } from "./rankings.js";
+import { bankFor } from "./easy.js";
 import { paths, pairs, conflicts, beginnerPairs } from "./catalog.js";
 export const modes = [
   "Top 10",
@@ -56,7 +57,7 @@ export function generate(db, m, seed, d = 1, n = 1) {
   const bank = bankFor(db, d);
   const { clips } = db;
   if (m === 0) {
-    r.q = pick(bank.ranks);
+    r.q = coachRankings[seed - firstCoach] ?? pick(bank.ranks);
     r.answers = r.q[3].map((x) => x[0]);
   }
   if (m === 1) {
@@ -159,7 +160,7 @@ export function generate(db, m, seed, d = 1, n = 1) {
       } while (r.order.every((x, i) => label(r, x) === label(r, i)));
     }
   }
-  if (easy) addOptions(r, db, bank, mix, club);
+
   return r;
 }
 export const label = (r, x) => r.q[x].slice(5);

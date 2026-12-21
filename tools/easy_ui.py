@@ -1,47 +1,53 @@
-"""Verify default difficulty, an upgrade, and option buttons with no typing."""
+"""Check hidden answers, search, reload and disclosure on surrender."""
 from playwright.sync_api import sync_playwright
-import os
-
+from pathlib import Path
+import json,os
 url=os.getenv('BASE_URL','http://127.0.0.1:4173/')
+players=json.loads(Path('public/db.json').read_text())['players']
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROME_BIN','/usr/bin/chromium'), args=['--no-sandbox'])
     page=browser.new_page(viewport={'width':320,'height':800})
-    page.goto(url)
-    page.wait_for_selector('.levels')
-    assert page.locator('.levels .active').inner_text()=='Лёгкий'
-    page.evaluate("""localStorage.bk1=JSON.stringify({en:0,d:1,history:[],active:{0:{done:0,d:1}},stats:{all:{games:7,wins:3,loss:4,correct:8,hints:2,errors:6,run:0,best:2}}})""")
-    page.reload()
-    def state():
-        return page.evaluate('JSON.parse(localStorage.bk1)')
+    page.goto(url+'play.html#bk2-0-5000000000-0-1')
+    page.wait_for_selector('.ranking')
+    def game(m):
+        return page.evaluate(f'JSON.parse(localStorage.bk1).active[{m}]')
     def act(a,v=None):
         selector='[data-act="'+a+'"]'+('' if v is None else '[data-v="'+str(v)+'"]')
         page.locator(selector).first.click()
-    assert state()['d']==0 and state()['stats']['all']['games']==7 and not state()['active']
-    for m in [0,2,4,5,8]:
-        act('game',m)
-        page.wait_for_selector('.picks')
-        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-        game=state()['active'][str(m)]
-        assert game['d']==0
-        if m==2:
-            for query,expected in [('ме','Lionel Messi'),('ron','Cristiano Ronaldo'),('мб','Kylian Mbappé')]:
-                page.fill('#query',query)
-                assert page.locator('#options button').first.inner_text()==expected
-            page.fill('#query','')
-        for answer in game['answers']:
-            act('option',answer)
-        page.wait_for_selector('.result')
-        assert state()['active'][str(m)]['done']==1
-        act('home')
-    assert state()['stats']['all']['games']==12
-    act('difficulty',2)
-    act('game',0)
-    page.wait_for_selector('#query')
-    assert page.locator('.picks').count()==0
+    assert 'Carlo Ancelotti' in page.locator('.board h2').inner_text()
+    assert page.locator('.ranking li').all_text_contents()==[str(i) for i in range(1,11)]
+    assert page.locator('#options button, .picks, .ranking strong, .ranking b').count()==0
+    page.wait_for_function("document.querySelectorAll('.ranking img').length===10 && [...document.querySelectorAll('.ranking img')].every(el=>el.complete&&el.naturalWidth>0)")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.screenshot(path='/tmp/top10-mobile.png',full_page=True)
+    for query,expected in [('ме','Lionel Messi'),('ron','Cristiano Ronaldo'),('мб','Kylian Mbappé')]:
+        page.fill('#query',query)
+        assert page.locator('#options button').first.inner_text()==expected
+    page.fill('#query','Modrić')
+    act('pick','P-29491')
+    page.wait_for_selector('.ranking .yes')
+    assert page.locator('.ranking li').nth(2).inner_text().split()==['3','Luka','Modrić','128']
+    assert page.locator('.ranking strong').count()==1
+    act('lang',1)
+    page.reload()
+    page.wait_for_selector('.ranking .yes')
+    assert page.locator('.ranking strong').count()==1
+    act('give')
+    assert page.locator('.ranking strong').count()==10
+    act('next')
+    assert 'Pep Guardiola' in page.locator('.board h2').inner_text()
     act('home')
-    act('difficulty',0)
-    act('game',0)
-    page.wait_for_selector('.picks')
-    assert state()['active']['0']['d']==0
-    print('migration, popular search, five choice modes, level switching passed')
+    for mode in (1,2,4,5,6,7,8,9):
+        act('game',mode)
+        page.wait_for_selector('.board')
+        assert page.locator('.picks, [data-act="option"],.stack button small').count()==0
+        state=game(mode)
+        if mode in [2,4,5,8]:
+            page.wait_for_selector('#query')
+            assert not page.locator('#options button').count()
+        if mode==1:assert not page.locator('.board p').count()
+        if mode==2:assert not page.locator('.board h2').count()
+        if mode==9:assert page.locator('[data-row]').count()==page.locator('.board .line').count()
+        act('home')
+    print('10 blank flags, name entry, reload, results and no unsolicited hints passed')
     browser.close()

@@ -1,6 +1,8 @@
 from pathlib import Path
 import hashlib,json
 root=Path('dist')
+# Separate entry for shared games so installed releases with a cached root can open them immediately.
+(root/'play.html').write_bytes((root/'index.html').read_bytes())
 files=sorted(x for x in root.rglob('*') if x.is_file() and x.suffix!='.mp4' and x.name!='sw.js')
 key=hashlib.sha256(b''.join(x.read_bytes() for x in files)).hexdigest()[:16]
 (root/'sw.js').write_text('const key="bk-'+key+'", files='+json.dumps(['./']+['./'+str(x.relative_to(root)) for x in files])+''';

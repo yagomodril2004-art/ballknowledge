@@ -62,17 +62,6 @@ export const copy = {
   part: ["Фрагмент карьеры", "Career segment"],
   points: ["Очки", "Points"],
   wc: ["ЧМ", "World Cup"],
-  world: ["Все сборные", "All teams"],
-  scope: [
-    "Мужской ЧМ · среди игроков подборки. При равенстве — по полному имени.",
-    "Men’s World Cup · featured players only. Ties by full name.",
-  ],
-  options: ["Выбери ответ или введи свой", "Choose an answer or type your own"],
-  begins: ["Первый клуб", "First club"],
-  nations: ["Найди четвёрки по сборным", "Group by national team"],
-  appear: ["Матчи", "Appearances"],
-  starts: ["В старте", "Starts"],
-  goals: ["Голы", "Goals"],
   line: ["Стартовый состав", "Starting XI"],
   foot: ["Источники и лицензии", "Sources and licences"],
   credit: ["Адаптация и выборка данных", "Data selection and adaptation"],
@@ -119,8 +108,8 @@ export const descriptions = [
 ];
 export const rules = [
   [
-    "Открой все десять имён в любом порядке. Число ошибок не ограничено.",
-    "Reveal all ten in any order. Unlimited errors.",
+    "Открой все десять имён в любом порядке. Число ошибок не ограничено. При равенстве места определяет полное имя по алфавиту.",
+    "Reveal all ten in any order. Unlimited errors. Ties are ordered by full name.",
   ],
   [
     "Выбери четыре карточки и проверь группу. В каждой группе игроки из одного стартового состава.",

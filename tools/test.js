@@ -121,16 +121,7 @@ for (let m = 0; m < 10; m++)
     const seed = Math.imul(i, 2654435761) >>> 0;
     const r = generate(db, m, seed, 0, i % 2 ? 1 : 3);
     assert.deepEqual(r, generate(db, m, seed, 0, r.n));
-    if ([0, 2, 4, 5, 8].includes(m)) {
-      assert(
-        unique(r.options) && r.answers.every((id) => r.options.includes(id)),
-      );
-      assert(
-        r.options.every((id) =>
-          m === 8 ? db.clubs.includes(id) : db.players[id],
-        ),
-      );
-    }
+    assert(!("options" in r));
     if ([1, 3].includes(m)) assert(r.order.every((id) => db.levels[id] <= 1));
     if ([2, 5].includes(m))
       assert(r.answers.every((id) => db.levels[id] === 0));
@@ -140,3 +131,39 @@ for (let m = 0; m < 10; m++)
       );
   }
 console.log("1998 cutoff, popularity, search coverage and easy rounds passed");
+
+import { existsSync } from "node:fs";
+import { coachRankings, firstCoach, flagCode, question } from "../rankings.js";
+import { board } from "../board.js";
+for (const q of [...coachRankings, ...db.rank]) {
+  assert.equal(q[3].length, 10);
+  assert(unique(q[3].map((row) => row[0])));
+  for (let i = 0; i < 10; i++) {
+    const [id, value, flag] = q[3][i];
+    assert(db.players[id]);
+    assert(existsSync("public/flags/" + flagCode(flag) + ".svg"));
+    if (i > 0) assert(value <= q[3][i - 1][1]);
+  }
+  for (const en of [0, 1]) {
+    const markup = board(
+      { m: 0, d: 0, q, found: [], options: ["old"] },
+      db,
+      (k) => copy[k][en],
+      en,
+      () => "",
+      (x) => x,
+    );
+    assert(markup.includes(question(q, en)));
+    assert.equal(markup.match(/<li /g).length, 10);
+    assert.equal(markup.match(/<img /g).length, 10);
+    assert(!markup.includes("<strong>") && !markup.includes('class="picks"'));
+  }
+}
+for (let d = 0; d < 3; d++) {
+  const round = generate(db, 0, firstCoach, d);
+  assert.equal(round.q[4], "Carlo Ancelotti");
+  assert.equal(check(round, round.answers[7]), "good");
+  assert.deepEqual(round.found, [round.answers[7]]);
+  assert.equal(check(round, round.answers[7]), "repeat");
+}
+console.log("Flags, hidden rows and coach rankings passed");
