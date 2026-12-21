@@ -13,7 +13,7 @@ jobs:
     env:
       BASE_URL: https://yagomodril2004-art.github.io/ballknowledge/
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Check HTTPS and published files
@@ -27,4 +27,6 @@ jobs:
       - name: Test all ten games in Chrome
         run: |
           python -m pip install playwright==1.56.0
-          CHROME_BIN="$(command -v google-chrome)" python tools/solutions.py
+          export CHROME_BIN="$(command -v google-chrome)"
+          python tools/easy_ui.py
+          python tools/solutions.py
