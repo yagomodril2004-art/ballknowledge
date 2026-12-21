@@ -1,8 +1,8 @@
-import { pairs, paths } from "../catalog.js";
+import { pairs, paths, beginnerPairs } from "../catalog.js";
 import { compatible, club } from "../engine.js";
 import assert from "node:assert/strict";
 import db from "../public/db.json" with { type: "json" };
-for (const pool of pairs) {
+for (const pool of [...beginnerPairs, ...pairs]) {
   function count(a, start) {
     if (a.length === 5) return 1;
     let n = 0;
@@ -14,7 +14,13 @@ for (const pool of pairs) {
   console.log(pool.length, "pairs, boards", count([], 0));
 }
 for (const [p, ...steps] of paths) {
-  assert(steps.length >= 5);
+  assert(steps.length >= 3);
+  assert(
+    steps.every(
+      (x) => Number(x.slice(0, 4)) >= 1998 && db.clubs.includes(club(x)),
+    ),
+    p,
+  );
   assert(
     steps.every(
       (x, i) =>

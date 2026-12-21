@@ -4,7 +4,7 @@ root=Path('dist')
 files=sorted(x for x in root.rglob('*') if x.is_file() and x.suffix!='.mp4' and x.name!='sw.js')
 key=hashlib.sha256(b''.join(x.read_bytes() for x in files)).hexdigest()[:16]
 (root/'sw.js').write_text('const key="bk-'+key+'", files='+json.dumps(['./']+['./'+str(x.relative_to(root)) for x in files])+''';
-self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)))
+self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bk-')&&k!==key).map(k=>caches.delete(k)))).then(()=>clients.claim()))
-self.onfetch=e=>{if(e.request.method==='GET'&&!e.request.headers.has('range'))e.respondWith(caches.open(key).then(c=>c.match(e.request,{ignoreVary:true})).then(x=>x||fetch(e.request)))}
+self.onfetch=e=>{if(e.request.method==='GET'&&!e.request.headers.has('range'))e.respondWith(caches.open(key).then(c=>c.match(e.request,{ignoreVary:true,ignoreSearch:true})).then(x=>x||fetch(e.request)))}
 ''')

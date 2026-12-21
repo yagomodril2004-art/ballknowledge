@@ -39,7 +39,9 @@ with sync_playwright() as pw:
      if any(before!=after for before,after in enumerate(state()['active']['9']['order'])):act('check')
     if m in (0,2,4,5,8):
      p.fill('#query','МЮ' if m==8 else 'Куарежма')
-     act('pick')
+     if p.locator('#options button').first.get_attribute('data-v') in state()['active'][str(m)]['answers']:
+      p.fill('#query','Arsenal' if m==8 else 'Zinedine Zidane')
+     p.locator('#options button').first.click()
     before=state()['active'][str(m)]
     act('lang',1);p.reload();p.wait_for_selector('.board')
     assert state()['active'][str(m)]==before

@@ -17,8 +17,8 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
     def slow(route):
         sleep(2)
         route.continue_()
-    page.route('**/db.json',slow)
-    page.goto(f'http://127.0.0.1:{server.server_port}/ballknowledge/#bk1-4-234-1-1')
+    page.route('**/db.json*',slow)
+    page.goto(f'http://127.0.0.1:{server.server_port}/ballknowledge/#bk2-4-234-1-1')
     page.wait_for_selector('#broken')
     page.locator('[data-act="pass"]').click()
     page.wait_for_selector('#broken')

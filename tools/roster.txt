@@ -1,0 +1,384 @@
+0|Lionel Messi
+0|Cristiano Ronaldo
+0|Neymar
+0|Erling Haaland
+0|Kylian Mbappé
+0|Luka Modrić
+0|Mohamed Salah
+0|Luis Suárez
+0|Robert Lewandowski
+0|Harry Kane
+0|Kevin De Bruyne
+0|Jude Bellingham
+0|Vinícius Júnior
+0|Karim Benzema
+0|Zlatan Ibrahimović
+0|Manuel Neuer
+0|Ángel Di María
+0|Sergio Agüero
+0|Toni Kroos
+0|Thomas Müller
+0|Antoine Griezmann
+0|Eden Hazard
+0|Paul Pogba
+0|N'Golo Kanté
+0|Sergio Ramos
+0|Pepe
+0|Casemiro
+0|Marcelo
+0|Thiago Silva
+0|Dani Alves
+0|Alisson
+0|Virgil van Dijk
+0|Bukayo Saka
+0|Phil Foden
+0|Marcus Rashford
+0|Bruno Fernandes
+0|Bernardo Silva
+0|Pedri
+0|Gavi
+0|Rodri
+0|Raphinha
+0|Jamal Musiala
+0|Joshua Kimmich
+0|Son Heung-min
+0|Gareth Bale
+0|Federico Valverde
+0|Emiliano Martínez
+0|Julián Álvarez
+0|Thibaut Courtois
+0|Romelu Lukaku
+0|Edinson Cavani
+0|Sadio Mané
+0|Mario Götze
+0|James Rodríguez
+0|Wayne Rooney
+0|David Beckham
+0|Frank Lampard
+0|Steven Gerrard
+0|David Villa
+0|Fernando Torres
+0|Andrés Iniesta
+0|Xavi
+0|Xabi Alonso
+0|Sergio Busquets
+0|Carles Puyol
+0|Gerard Piqué
+0|Iker Casillas
+0|Andrea Pirlo
+0|Gianluigi Buffon
+0|Francesco Totti
+0|Fabio Cannavaro
+0|Thierry Henry
+0|Zinedine Zidane
+0|Ronaldo
+0|Ronaldinho
+0|Kaká
+0|Roberto Carlos
+0|Cafu
+0|Arjen Robben
+0|Robin van Persie
+0|Wesley Sneijder
+0|Miroslav Klose
+0|Philipp Lahm
+0|Mesut Özil
+0|Bastian Schweinsteiger
+0|Franck Ribéry
+1|Hugo Lloris
+1|Olivier Giroud
+1|Raphaël Varane
+1|Ousmane Dembélé
+1|Ivan Rakitić
+1|Ivan Perišić
+1|Mario Mandžukić
+1|Mateo Kovačić
+1|David Silva
+1|David de Gea
+1|Diego Forlán
+1|Gonzalo Higuaín
+1|Javier Mascherano
+1|Carlos Tevez
+1|Lautaro Martínez
+1|Enzo Fernández
+1|Edwin van der Sar
+1|Raheem Sterling
+1|Harry Maguire
+1|Kyle Walker
+1|Gianluigi Donnarumma
+1|Rodrygo
+1|Richarlison
+1|Marquinhos
+1|David Luiz
+1|Philippe Coutinho
+1|Jordi Alba
+1|David Trezeguet
+1|Raúl
+1|Luís Figo
+1|Michael Ballack
+1|Oliver Kahn
+1|Giorgio Chiellini
+1|Alessandro Del Piero
+1|John Terry
+1|Rio Ferdinand
+1|Patrick Vieira
+1|Benjamin Pavard
+1|Tim Cahill
+1|Dennis Bergkamp
+2|Ricardo Quaresma
+2|Marc-André ter Stegen
+2|Paulo Dybala
+2|Marco Reus
+2|Marco Verratti
+2|Álvaro Morata
+2|Juan Mata
+2|Cesc Fàbregas
+2|Diego Costa
+2|Nani
+2|João Félix
+2|João Cancelo
+2|Rúben Dias
+2|João Moutinho
+2|Gonçalo Ramos
+2|Vitinha
+2|Ricardo Carvalho
+2|Deco
+2|William Carvalho
+2|Rui Patrício
+2|Nuno Mendes
+2|Sergio Romero
+2|Nicolás Otamendi
+2|Rodrigo De Paul
+2|Alexis Mac Allister
+2|Marcos Acuña
+2|Cristian Romero
+2|Lisandro Martínez
+2|Nicolás Tagliafico
+2|Leandro Paredes
+2|Nahuel Molina
+2|Leroy Sané
+2|Mats Hummels
+2|Jérôme Boateng
+2|Sami Khedira
+2|Lukas Podolski
+2|Per Mertesacker
+2|İlkay Gündoğan
+2|Kai Havertz
+2|Serge Gnabry
+2|Antonio Rüdiger
+2|Leon Goretzka
+2|Timo Werner
+2|Fabinho
+2|Ederson
+2|Alex Sandro
+2|Danilo
+2|Éder Militão
+2|Gabriel Jesus
+2|Gabriel Martinelli
+2|Lucas Paquetá
+2|Willian
+2|Oscar
+2|Fernandinho
+2|Adriano
+2|Robinho
+2|Dida
+2|Lúcio
+2|Gilberto Silva
+2|Júlio César
+2|Maicon
+2|Michael Owen
+2|Ashley Cole
+2|Gary Neville
+2|Joe Cole
+2|Peter Crouch
+2|Trent Alexander-Arnold
+2|John Stones
+2|Jordan Pickford
+2|Jack Grealish
+2|Jadon Sancho
+2|Declan Rice
+2|Jordan Henderson
+2|Luke Shaw
+2|Mason Mount
+2|Kieran Trippier
+2|Jesse Lingard
+2|Jamie Vardy
+2|Dele Alli
+2|Joe Hart
+2|James Milner
+2|Dani Carvajal
+2|César Azpilicueta
+2|Marco Asensio
+2|Ferran Torres
+2|Dani Olmo
+2|Nico Williams
+2|Juanfran
+2|Pedro
+2|Isco
+2|Koke
+2|Jesús Navas
+2|Pepe Reina
+2|Thiago
+2|Aymeric Laporte
+2|Unai Simón
+2|Théo Hernandez
+2|Lucas Hernandez
+2|Aurélien Tchouaméni
+2|Eduardo Camavinga
+2|Jules Koundé
+2|Ibrahima Konaté
+2|Dayot Upamecano
+2|Kingsley Coman
+2|Samuel Umtiti
+2|Blaise Matuidi
+2|Patrice Evra
+2|Claude Makélélé
+2|Lilian Thuram
+2|Eric Abidal
+2|Fabien Barthez
+2|Laurent Blanc
+2|Nicolas Anelka
+2|Marcel Desailly
+2|Youri Djorkaeff
+2|Frenkie de Jong
+2|Cody Gakpo
+2|Memphis Depay
+2|Matthijs de Ligt
+2|Denzel Dumfries
+2|Nathan Aké
+2|Georginio Wijnaldum
+2|Daley Blind
+2|Dirk Kuyt
+2|Mark van Bommel
+2|Edgar Davids
+2|Ruud van Nistelrooy
+2|Patrick Kluivert
+2|Clarence Seedorf
+2|Paolo Maldini
+2|Alessandro Nesta
+2|Daniele De Rossi
+2|Luca Toni
+2|Gennaro Gattuso
+2|Gianluca Zambrotta
+2|Marco Materazzi
+2|Gianluca Pagliuca
+2|Christian Vieri
+2|Roberto Baggio
+2|Leonardo Bonucci
+2|Mario Balotelli
+2|Andrea Barzagli
+2|Dries Mertens
+2|Vincent Kompany
+2|Axel Witsel
+2|Marouane Fellaini
+2|Jan Vertonghen
+2|Toby Alderweireld
+2|Yannick Carrasco
+2|Youri Tielemans
+2|Leandro Trossard
+2|Joško Gvardiol
+2|Dejan Lovren
+2|Dominik Livaković
+2|Marcelo Brozović
+2|Andrej Kramarić
+2|Diego Godín
+2|Darwin Núñez
+2|José Giménez
+2|Fernando Muslera
+2|Gabriel Batistuta
+2|Javier Zanetti
+2|Hernán Crespo
+2|Juan Román Riquelme
+2|Javier Saviola
+2|Alexis Sánchez
+2|Arturo Vidal
+2|Didier Drogba
+2|Yaya Touré
+2|Samuel Eto’o
+2|Petr Čech
+2|Andriy Shevchenko
+2|Gheorghe Hagi
+2|Hakan Şükür
+2|Arda Güler
+2|Hakan Çalhanoğlu
+2|Arda Turan
+2|Burak Yılmaz
+2|Victor Osimhen
+2|Mauro Icardi
+2|Edin Džeko
+2|Riyad Mahrez
+2|Roberto Firmino
+2|Aleksandar Mitrović
+2|Ivan Toney
+2|Carlos Vela
+2|Landon Donovan
+2|Clint Dempsey
+2|Christian Pulisic
+2|Alphonso Davies
+2|Achraf Hakimi
+2|Hakim Ziyech
+2|Martin Ødegaard
+2|Khvicha Kvaratskhelia
+2|Florian Wirtz
+2|Lamine Yamal
+2|Cole Palmer
+2|Alexander Isak
+2|Viktor Gyökeres
+2|Rafael Leão
+2|Diogo Jota
+2|Marcus Thuram
+2|Jan Oblak
+2|Pauleta
+2|Nuno Gomes
+2|Mário Jardel
+2|Hulk
+2|Ángel Correa
+2|Enner Valencia
+2|Charles De Ketelaere
+2|Kevin Mirallas
+2|Hans Vanaken
+2|Simon Mignolet
+2|Thorgan Hazard
+2|Joan Capdevila
+2|Paulinho
+2|Benedikt Höwedes
+2|Arne Friedrich
+2|Thomas Meunier
+2|Paul Robinson
+2|William Gallas
+2|Willy Sagnol
+2|Simone Perrotta
+2|Fred
+2|Ashley Young
+2|Adrien Rabiot
+2|Juan
+2|Zé Roberto
+2|Fabio Grosso
+2|Florent Malouda
+2|Daniel Van Buyten
+2|Miranda
+2|Niklas Süle
+2|Emerson
+2|Owen Hargreaves
+2|Mauro Camoranesi
+2|Luiz Gustavo
+2|Jamie Carragher
+2|Alberto Gilardino
+2|Mousa Dembélé
+2|Divock Origi
+2|Nacho
+2|Corentin Tolisso
+2|Julian Draxler
+2|Michael Carrick
+2|Sylvain Wiltord
+2|Juninho Pernambucano
+2|Javi Martínez
+2|Thomas Vermaelen
+2|Santi Cazorla
+2|Lucas Vázquez
+2|Rúben Neves
+2|Diogo Costa
+2|Alejandro Balde
+2|Juan Sebastián Verón
+2|Radamel Falcao
+2|Joaquín
+2|Shinji Kagawa

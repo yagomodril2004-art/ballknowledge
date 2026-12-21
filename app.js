@@ -8,23 +8,35 @@ import { index } from "./search.js";
 const $ = (x) => document.querySelector(x),
   root = $("#app"),
   dialog = $("dialog");
-const version = "bk1";
+const version = "bk2";
+const storageKey = "bk1";
 const defaults = () => ({
   en: 0,
-  d: 1,
+  d: 0,
+  edition: version,
   n: 1,
   active: {},
   history: [],
   stats: {},
   recent: {},
 });
-let s = JSON.parse(localStorage.getItem(version) || "null") || defaults(),
+let s = JSON.parse(localStorage.getItem(storageKey) || "null") || defaults(),
   r,
   db,
   board,
   toastTimer,
   drag;
-const save = () => localStorage.setItem(version, JSON.stringify(s));
+// Retain language and lifetime stats but invalidate fixtures from the old database.
+if (s.edition !== version) {
+  s = {
+    ...defaults(),
+    en: s.en,
+    motion: s.motion,
+    stats: s.stats,
+    history: s.history,
+  };
+}
+const save = () => localStorage.setItem(storageKey, JSON.stringify(s));
 const t = (k) => copy[k][s.en];
 const diff = (d) => t(["easy", "hard", "expert"][d]);
 const esc = (x) =>
@@ -62,9 +74,13 @@ function toast(key) {
 function header() {
   return `<header><nav><button data-act="home" class="brand"><img src="./ball.svg" alt="">Ball<span>Knowledge</span></button><div class="langs">${["RU", "EN"].map((x, i) => btn("lang", x, i, i === s.en ? "active" : "")).join("")}</div>${icon("stats", '<path d="M5 20V10M12 20V4M19 20v-7"/>')}${icon("settings", '<path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>')}${icon("share", '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4M9 13l6 4"/>')}</nav></header>`;
 }
+function resumable(m) {
+  const game = s.active[m];
+  return game && !game.done && game.d === s.d;
+}
 function home() {
   const a = stats("all");
-  return `<main><section class="intro"><div><div class="tag"><i></i>${t("tag")}</div><h1>${t("title")}<em>.</em></h1></div><button class="numbers" data-act="stats">${["games", "wins", "run"].map((k) => `<div><b>${a[k]}</b>${t(k)}</div>`).join("")}</button></section><section class="cards">${modes.map((x, i) => btn("game", `<div style="--c:${colors[i]}"><small>${s.active[i] && !s.active[i].done ? "● " + t("play") : String(i + 1).padStart(2, "0")}</small><h2>${x}</h2><p>${descriptions[i][s.en]}</p><b><svg width="21" height="21" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2"/></svg></b>${graphic(i)}</div>`, i, "card")).join("")}</section></main>`;
+  return `<main><section class="intro"><div><div class="tag"><i></i>${t("tag")}</div><h1>${t("title")}<em>.</em></h1></div><button class="numbers" data-act="stats">${["games", "wins", "run"].map((k) => `<div><b>${a[k]}</b>${t(k)}</div>`).join("")}</button></section><section class="levels" aria-label="${t("difficulty")}">${[0, 1, 2].map((i) => btn("difficulty", diff(i), i, s.d === i ? "active" : "")).join("")}</section><section class="cards">${modes.map((x, i) => btn("game", `<div style="--c:${colors[i]}"><small>${resumable(i) ? "● " + t("play") : String(i + 1).padStart(2, "0")}</small><h2>${x}</h2><p>${descriptions[i][s.en]}</p><b><svg width="21" height="21" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2"/></svg></b>${graphic(i)}</div>`, i, "card")).join("")}</section></main>`;
 }
 function game() {
   const { m, done, errors, max, hints, found, answers } = r;
@@ -169,7 +185,7 @@ let loading;
 async function load() {
   if (!loading)
     loading = Promise.all([
-      fetch("./db.json").then((x) => x.json()),
+      fetch("./db.json?v=2").then((x) => x.json()),
       import("./board.js"),
     ]).then(([data, mod]) => {
       db = data;
@@ -199,10 +215,13 @@ function fresh(m) {
               ? a.q[0]
               : a.q.slice(0, 3),
     );
-    if (!past.includes(key) || (i === 63 && key !== past[0])) break;
+    if (!past.includes(key)) break;
   }
   past.unshift(key);
-  past.length = Math.min(past.length, m === 4 ? 5 : m >= 8 ? 17 : 25);
+  past.length = Math.min(
+    past.length,
+    m === 4 ? 5 : m === 9 ? 3 : m === 3 ? 7 : m >= 8 ? 12 : 15,
+  );
   return a;
 }
 function navigate(a) {
@@ -219,7 +238,7 @@ async function route() {
     render();
     return;
   }
-  if (!/^bk1-[0-9]-\d{1,10}-[012]-[13]$/.test(h)) {
+  if (!/^bk2-[0-9]-\d{1,10}-[012]-[13]$/.test(h)) {
     navigate(null);
     toast("old");
     return;
@@ -305,12 +324,18 @@ document.addEventListener("click", async (e) => {
     if (a === "motion") s.motion = !s.motion;
     else s.d = i;
     render();
-    return modal("settings");
+    if (dialog.open) modal("settings");
+    return;
   }
   if (a === "reset") {
     if (confirm(t("confirm"))) {
       Object.keys(localStorage)
-        .filter((k) => k === version || k.startsWith(version + "-"))
+        .filter(
+          (k) =>
+            k === storageKey ||
+            k.startsWith(storageKey + "-") ||
+            k.startsWith(version + "-"),
+        )
         .forEach((k) => localStorage.removeItem(k));
       s = defaults();
       dialog.close();
@@ -325,7 +350,7 @@ document.addEventListener("click", async (e) => {
         el.disabled = true;
         await load();
       }
-      navigate(s.active[i] && !s.active[i].done ? s.active[i] : fresh(i));
+      navigate(resumable(i) ? s.active[i] : fresh(i));
     } catch (err) {
       console.error(err);
       loading = null;
@@ -349,7 +374,7 @@ document.addEventListener("click", async (e) => {
     }
     return;
   }
-  if (a === "pick") return answer(v);
+  if (a === "pick" || a === "option") return answer(v);
   if (a === "skip" || a === "hint") r.hints++;
   if (a === "clear") r.sel = [];
   if (a === "select") {

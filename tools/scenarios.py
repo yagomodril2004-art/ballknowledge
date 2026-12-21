@@ -12,10 +12,13 @@ with sync_playwright() as pw:
  def round_state():return state()['active'][str(m)]
  def wrong(i):
   if m==4:p.wait_for_selector('#ready')
-  p.fill('#query',(['Manchester United','Barcelona','Ajax','Arsenal'] if m==8 else ['Lionel Messi','Cristiano Ronaldo','Miroslav Klose','Diego Maradona','Mohamed Salah'])[i])
-  for j,el in enumerate(p.locator('#options button').all()):
-   if el.get_attribute('data-v') not in round_state()['answers']:
-    act('pick',j);return
+  candidates=(['Manchester United','Barcelona','Ajax','Arsenal'] if m==8 else ['Lionel Messi','Cristiano Ronaldo','Miroslav Klose','Kylian Mbappé','Mohamed Salah','Harry Kane','Kaká'])
+  for name in candidates:
+   p.fill('#query',name)
+   for j,el in enumerate(p.locator('#options button').all()):
+    value=el.get_attribute('data-v')
+    if value not in round_state()['answers'] and '"'+value+'"' not in round_state()['seen']:
+     act('pick',j);return
   raise AssertionError('missing option')
  for m in [4,8,2,5,3]:
   act('game',m);p.wait_for_selector('.board')

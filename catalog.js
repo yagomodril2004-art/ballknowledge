@@ -1,82 +1,112 @@
-// Each date marks the start of a senior spell. * denotes a loan.
+// Continuous senior career segments. The year marks the start of a spell, * a loan.
+// Only use spells in the selected leagues beginning in 1998 or later.
 export const paths =
-  `Diego Forlán|1997 Independiente|2002 Manchester United|2004 Villarreal|2007 Atlético Madrid|2011 Inter Milan|2012 Internacional|2014 Cerezo Osaka|2015 Peñarol|2016 Mumbai City|2018 Kitchee
-Javier Saviola|1998 River Plate|2001 Barcelona|2004 *Monaco|2005 *Sevilla|2006 Barcelona|2007 Real Madrid|2009 Benfica|2012 Málaga|2013 Olympiacos|2014 Hellas Verona|2015 River Plate
-Dimitar Berbatov|1998 CSKA Sofia|2001 Bayer Leverkusen|2006 Tottenham Hotspur|2008 Manchester United|2012 Fulham|2014 *Monaco|2014 Monaco|2015 PAOK|2017 Kerala Blasters
-Michael Owen|1997 Liverpool|2004 Real Madrid|2005 Newcastle United|2009 Manchester United|2012 Stoke City
-Andrea Pirlo|1995 Brescia|1998 Inter Milan|1999 *Reggina|2000 Inter Milan|2001 *Brescia|2001 AC Milan|2011 Juventus|2015 New York City
-Clarence Seedorf|1992 Ajax|1995 Sampdoria|1996 Real Madrid|1999 Inter Milan|2002 AC Milan|2012 Botafogo
-Ronaldinho|1998 Grêmio|2001 Paris Saint-Germain|2003 Barcelona|2008 AC Milan|2011 Flamengo|2012 Atlético Mineiro|2014 Querétaro|2015 Fluminense
-Ronaldo|1993 Cruzeiro|1994 PSV|1996 Barcelona|1997 Inter Milan|2002 Real Madrid|2007 AC Milan|2009 Corinthians
-Zlatan Ibrahimović|1999 Malmö FF|2001 Ajax|2004 Juventus|2006 Inter Milan|2009 Barcelona|2010 *AC Milan|2011 AC Milan|2012 Paris Saint-Germain|2016 Manchester United|2018 LA Galaxy|2020 AC Milan
-Ricardo Quaresma|2001 Sporting CP|2003 Barcelona|2004 Porto|2008 Inter Milan|2009 *Chelsea|2010 Beşiktaş|2013 Al Ahli Dubai|2014 Porto|2015 Beşiktaş|2019 Kasımpaşa|2020 Vitória Guimarães
-Jay-Jay Okocha|1990 Borussia Neunkirchen|1992 Eintracht Frankfurt|1996 Fenerbahçe|1998 Paris Saint-Germain|2002 Bolton Wanderers|2006 Qatar SC|2007 Hull City
-David Beckham|1992 Manchester United|1995 *Preston North End|1995 Manchester United|2003 Real Madrid|2007 LA Galaxy|2009 *AC Milan|2009 LA Galaxy|2010 *AC Milan|2010 LA Galaxy|2013 Paris Saint-Germain
-Diego Milito|1999 Racing Club|2004 Genoa|2005 Real Zaragoza|2008 Genoa|2009 Inter Milan|2014 Racing Club
-Thierry Henry|1994 Monaco|1999 Juventus|1999 Arsenal|2007 Barcelona|2010 New York Red Bulls|2012 *Arsenal|2012 New York Red Bulls
-Samuel Eto’o|1997 *Leganés|1998 Real Madrid|1999 *Espanyol|1999 Real Madrid|2000 *Mallorca|2000 Mallorca|2004 Barcelona|2009 Inter Milan|2011 Anzhi Makhachkala|2013 Chelsea|2014 Everton|2015 Sampdoria|2015 Antalyaspor|2018 Konyaspor|2018 Qatar SC
-Fernando Torres|2001 Atlético Madrid|2007 Liverpool|2011 Chelsea|2014 *AC Milan|2015 *Atlético Madrid|2016 Atlético Madrid|2018 Sagan Tosu
-Miroslav Klose|1998 Homburg|2000 Kaiserslautern|2004 Werder Bremen|2007 Bayern Munich|2011 Lazio
-Luca Toni|1994 Modena|1996 Empoli|1997 Fiorenzuola|1998 Lodigiani|1999 Treviso|2000 Vicenza|2001 Brescia|2003 Palermo|2005 Fiorentina|2007 Bayern Munich|2010 *Roma|2010 Genoa|2011 Juventus|2012 Al Nasr|2012 Fiorentina|2013 Hellas Verona`
+  `Cristiano Ronaldo|2002 Sporting CP|2003 Manchester United|2009 Real Madrid|2018 Juventus|2021 Manchester United|2023 Al Nassr
+Zlatan Ibrahimović|2001 Ajax|2004 Juventus|2006 Inter Milan|2009 Barcelona|2010 *AC Milan|2011 AC Milan|2012 Paris Saint-Germain|2016 Manchester United|2018 LA Galaxy|2020 AC Milan
+Luis Suárez|2007 Ajax|2011 Liverpool|2014 Barcelona|2020 Atlético Madrid
+Lionel Messi|2004 Barcelona|2021 Paris Saint-Germain|2023 Inter Miami
+Kylian Mbappé|2015 Monaco|2017 *Paris Saint-Germain|2018 Paris Saint-Germain|2024 Real Madrid
+Neymar|2013 Barcelona|2017 Paris Saint-Germain|2023 Al Hilal
+Robert Lewandowski|2010 Borussia Dortmund|2014 Bayern Munich|2022 Barcelona
+Kevin De Bruyne|2009 Genk|2012 *Werder Bremen|2013 Chelsea|2014 Wolfsburg|2015 Manchester City|2025 Napoli
+João Cancelo|2017 *Inter Milan|2018 Juventus|2019 Manchester City|2023 *Bayern Munich|2023 *Barcelona|2024 Al Hilal
+Radamel Falcao|2009 Porto|2011 Atlético Madrid|2013 Monaco|2014 *Manchester United|2015 *Chelsea|2016 Monaco|2019 Galatasaray
+João Félix|2018 Benfica|2019 Atlético Madrid|2023 *Chelsea|2023 *Barcelona|2024 Chelsea|2025 *AC Milan|2025 Al Nassr
+Alexis Sánchez|2011 Barcelona|2014 Arsenal|2018 Manchester United|2019 *Inter Milan|2020 Inter Milan|2022 Marseille|2023 Inter Milan
+Ángel Di María|2007 Benfica|2010 Real Madrid|2014 Manchester United|2015 Paris Saint-Germain|2022 Juventus|2023 Benfica
+Thierry Henry|1999 Juventus|1999 Arsenal|2007 Barcelona|2010 New York Red Bulls|2012 *Arsenal|2012 New York Red Bulls
+Fernando Torres|2001 Atlético Madrid|2007 Liverpool|2011 Chelsea|2014 *AC Milan|2015 *Atlético Madrid|2016 Atlético Madrid
+Sadio Mané|2014 Southampton|2016 Liverpool|2022 Bayern Munich|2023 Al Nassr
+Gareth Bale|2007 Tottenham Hotspur|2013 Real Madrid|2020 *Tottenham Hotspur|2021 Real Madrid|2022 Los Angeles FC
+Antoine Griezmann|2014 Atlético Madrid|2019 Barcelona|2021 *Atlético Madrid|2022 Atlético Madrid
+David Beckham|2003 Real Madrid|2007 LA Galaxy|2009 *AC Milan|2009 LA Galaxy|2010 *AC Milan|2010 LA Galaxy|2013 Paris Saint-Germain
+Cesc Fàbregas|2003 Arsenal|2011 Barcelona|2014 Chelsea|2019 Monaco
+Mesut Özil|2006 Schalke 04|2008 Werder Bremen|2010 Real Madrid|2013 Arsenal|2021 Fenerbahçe
+Olivier Giroud|2010 Montpellier|2012 Arsenal|2018 Chelsea|2021 AC Milan|2024 Los Angeles FC
+Eden Hazard|2007 Lille|2012 Chelsea|2019 Real Madrid
+Romelu Lukaku|2014 Everton|2017 Manchester United|2019 Inter Milan|2021 Chelsea|2022 *Inter Milan|2023 *Roma|2024 Napoli
+Mario Balotelli|2007 Inter Milan|2010 Manchester City|2013 AC Milan|2014 Liverpool|2015 *AC Milan|2016 Nice|2019 Marseille
+Philippe Coutinho|2013 Liverpool|2018 Barcelona|2019 *Bayern Munich|2020 Barcelona|2022 *Aston Villa|2022 Aston Villa`
+    .trim()
     .split("\n")
     .map((s) => s.split("|"));
+// Each block contains one link per player. Cross-links are excluded below.
+const parse = (block) => block.split("\n").map((x) => x.split("|"));
+export const beginnerPairs = [
+  parse(`Lionel Messi|Neymar|Barcelona 2013–17
+Cristiano Ronaldo|Karim Benzema|Real Madrid 2009–18
+Mohamed Salah|Sadio Mané|Liverpool 2017–22
+Erling Haaland|Kevin De Bruyne|Manchester City 2022–25
+Harry Kane|Son Heung-min|Tottenham Hotspur 2015–23
+Robert Lewandowski|Manuel Neuer|Bayern Munich 2014–22
+Wayne Rooney|David de Gea|Manchester United 2011–17
+Frank Lampard|John Terry|Chelsea 2001–14
+Andrea Pirlo|Gianluigi Buffon|Juventus 2011–15
+Antoine Griezmann|Jan Oblak|Atlético Madrid 2014–19`),
+  parse(`Lionel Messi|Pep Guardiola|Barcelona 2008–12
+Cristiano Ronaldo|Zinedine Zidane|Real Madrid 2016–18
+Mohamed Salah|Jürgen Klopp|Liverpool 2017–24
+Antoine Griezmann|Diego Simeone|Atlético Madrid 2014–19
+Thierry Henry|Arsène Wenger|Arsenal 1999–2007
+Wayne Rooney|Alex Ferguson|Manchester United 2004–13
+Harry Kane|Mauricio Pochettino|Tottenham Hotspur 2014–19
+Luka Modrić|Carlo Ancelotti|Real Madrid 2013–15
+Frank Lampard|José Mourinho|Chelsea 2004–07
+Thomas Müller|Hansi Flick|Bayern Munich 2019–21`),
+];
 export const pairs = [
-  `Harry Kane|Jamie Vardy|Leicester City 2013
-Ronaldinho|Jay-Jay Okocha|Paris Saint-Germain 2001–02
+  parse(`Harry Kane|Jamie Vardy|Leicester City 2013
 Isco|Ruud van Nistelrooy|Málaga 2011–12
 Luis Suárez|Edgar Davids|Ajax 2007–08
-Erling Haaland|Takumi Minamino|Salzburg 2019
 Mohamed Salah|Joaquín|Fiorentina 2015
 Manuel Neuer|Raúl|Schalke 04 2010–11
-Zlatan Ibrahimović|Maxwell|Ajax 2001–04
 David Villa|Frank Lampard|New York City 2015–16
-Luka Modrić|Niko Kranjčar|Tottenham Hotspur 2009–12
 Robert Lewandowski|Shinji Kagawa|Borussia Dortmund 2010–12
-David Silva|Joaquín|Valencia 2006–10
 Sergio Agüero|Diego Forlán|Atlético Madrid 2007–11
 Eden Hazard|Joe Cole|Lille 2011–12
 Wayne Rooney|Radamel Falcao|Manchester United 2014–15
-Gareth Bale|Jermain Defoe|Tottenham Hotspur 2009–13
 Son Heung-min|Hakan Çalhanoğlu|Bayer Leverkusen 2014–15
-Gianluigi Buffon|Lilian Thuram|Parma 1996–2001
 Juninho Pernambucano|Karim Benzema|Lyon 2005–09
 Carlos Tevez|Andrea Pirlo|Juventus 2013–15
-Thierry Henry|Gianluca Zambrotta|Barcelona 2007–08`,
-  `Harry Kane|Nigel Pearson|Leicester City 2013
-Ronaldinho|Luis Fernández|Paris Saint-Germain 2001–03
-Isco|Manuel Pellegrini|Málaga 2011–13
+Thierry Henry|Gianluca Zambrotta|Barcelona 2007–08`),
+  parse(`Isco|Manuel Pellegrini|Málaga 2011–13
 Luis Suárez|Martin Jol|Ajax 2009–10
-Erling Haaland|Ole Gunnar Solskjær|Molde 2017–18
 Mohamed Salah|Vincenzo Montella|Fiorentina 2015
 Manuel Neuer|Felix Magath|Schalke 04 2009–11
 Wayne Rooney|David Moyes|Everton 2002–04
 Zlatan Ibrahimović|Ronald Koeman|Ajax 2001–04
 David Villa|Patrick Vieira|New York City 2016–18
 Gareth Bale|Harry Redknapp|Tottenham Hotspur 2008–12
-Luka Modrić|Juande Ramos|Tottenham Hotspur 2008
-Robert Lewandowski|Franciszek Smuda|Lech Poznań 2008–09
 David Silva|Unai Emery|Valencia 2008–10
 Sergio Agüero|Quique Sánchez Flores|Atlético Madrid 2009–11
 Eden Hazard|Rudi Garcia|Lille 2008–12
-Thierry Henry|Arsène Wenger|Arsenal 1999–2007
-Gianluigi Buffon|Nevio Scala|Parma 1995–96`,
-].map((block) => block.split("\n").map((x) => x.split("|")));
-// Additional real intersections disallow a board even if outside the displayed spell.
+Thierry Henry|Arsène Wenger|Arsenal 1999–2007`),
+];
 export const conflicts =
-  `Ronaldinho|Andrea Pirlo,Lilian Thuram,Maxwell,Edgar Davids,Gianluca Zambrotta
+  `Cristiano Ronaldo|David de Gea,Alex Ferguson,Carlo Ancelotti,José Mourinho
+Lionel Messi|Mauricio Pochettino
+Mohamed Salah|John Terry,José Mourinho
+Erling Haaland|Pep Guardiola
+Robert Lewandowski|Pep Guardiola,Jürgen Klopp,Carlo Ancelotti,Hansi Flick
+Harry Kane|Manuel Neuer,José Mourinho
+Wayne Rooney|José Mourinho
+Frank Lampard|Carlo Ancelotti
+Andrea Pirlo|Carlo Ancelotti
+Thomas Müller|Pep Guardiola,Carlo Ancelotti
+Ronaldinho|Andrea Pirlo,Lilian Thuram,Maxwell,Edgar Davids,Gianluca Zambrotta
 Harry Kane|Jermain Defoe,Niko Kranjčar,Harry Redknapp
 Isco|Karim Benzema,Joaquín,Raúl,Unai Emery
 Luis Suárez|Joe Cole,Takumi Minamino,Maxwell,Ronald Koeman
-Mohamed Salah|Takumi Minamino,Frank Lampard,Joe Cole,Rudi Garcia
+Mohamed Salah|Radamel Falcao,Takumi Minamino,Frank Lampard,Joe Cole,Rudi Garcia
 Manuel Neuer|Shinji Kagawa
 Zlatan Ibrahimović|Lilian Thuram,Hakan Çalhanoğlu,Andrea Pirlo,Edgar Davids,Gianluca Zambrotta,Frank Lampard,Ole Gunnar Solskjær
 David Villa|Andrea Pirlo,Maxwell,Diego Forlán,Unai Emery,Quique Sánchez Flores
-Luka Modrić|Karim Benzema,Jermain Defoe,Ruud van Nistelrooy,Harry Redknapp,Manuel Pellegrini,Martin Jol
+Luka Modrić|Zinedine Zidane,José Mourinho,Karim Benzema,Jermain Defoe,Ruud van Nistelrooy,Harry Redknapp,Manuel Pellegrini,Martin Jol
 Robert Lewandowski|Takumi Minamino
 David Silva|Frank Lampard,Manuel Pellegrini,Quique Sánchez Flores
 Sergio Agüero|Frank Lampard,Manuel Pellegrini,Unai Emery
 Eden Hazard|Radamel Falcao,Karim Benzema,Frank Lampard,Diego Forlán
-Thierry Henry|Lilian Thuram,Maxwell,Edgar Davids,Frank Lampard,Martin Jol
+Thierry Henry|Pep Guardiola,Lilian Thuram,Maxwell,Edgar Davids,Frank Lampard,Martin Jol
 Gareth Bale|Karim Benzema,Niko Kranjčar,Juande Ramos,Martin Jol
 Wayne Rooney|Shinji Kagawa,Ruud van Nistelrooy,Ole Gunnar Solskjær
 Son Heung-min|Jermain Defoe

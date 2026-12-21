@@ -86,3 +86,57 @@ for (const [query, expected] of [
 ])
   assert(index(db, query === "МЮ")(query).some((x) => x.name === expected));
 import "./report.js";
+
+// The cutoff applies to every source used to build a round, including clues.
+import { pairs, beginnerPairs } from "../catalog.js";
+for (const row of [...db.pitch, ...db.groups, ...db.clips])
+  assert(+row[2].slice(0, 4) >= 1998);
+for (const row of db.rank) assert(+row[1].slice(0, 4) >= 1998);
+for (const [id, group] of db.links) {
+  assert(db.players[id]);
+  for (const [pid, reason] of group)
+    assert(db.players[pid] && +reason.split(" · ")[1].slice(0, 4) >= 1998);
+}
+for (const block of [...pairs, ...beginnerPairs])
+  for (const row of block) assert(+row[2].match(/\d{4}/)[0] >= 1998);
+const find = index(db, false),
+  findClub = index(db, true);
+for (const [prefix, first] of Object.entries({
+  м: "Lionel Messi",
+  ме: "Lionel Messi",
+  ron: "Cristiano Ronaldo",
+  рон: "Cristiano Ronaldo",
+  мб: "Kylian Mbappé",
+  ney: "Neymar",
+  хол: "Erling Haaland",
+  сал: "Mohamed Salah",
+  лева: "Robert Lewandowski",
+}))
+  assert.equal(find(prefix)[0].name, first);
+for (const [id, name] of Object.entries(db.players))
+  assert.equal(find(name)[0].id, id);
+for (const name of db.clubs) assert.equal(findClub(name)[0].name, name);
+for (let m = 0; m < 10; m++)
+  for (let i = 0; i < 250; i++) {
+    const seed = Math.imul(i, 2654435761) >>> 0;
+    const r = generate(db, m, seed, 0, i % 2 ? 1 : 3);
+    assert.deepEqual(r, generate(db, m, seed, 0, r.n));
+    if ([0, 2, 4, 5, 8].includes(m)) {
+      assert(
+        unique(r.options) && r.answers.every((id) => r.options.includes(id)),
+      );
+      assert(
+        r.options.every((id) =>
+          m === 8 ? db.clubs.includes(id) : db.players[id],
+        ),
+      );
+    }
+    if ([1, 3].includes(m)) assert(r.order.every((id) => db.levels[id] <= 1));
+    if ([2, 5].includes(m))
+      assert(r.answers.every((id) => db.levels[id] === 0));
+    if (m === 9)
+      assert(
+        r.q.length === 5 && unique(r.q.map((x) => x.slice(5).replace("*", ""))),
+      );
+  }
+console.log("1998 cutoff, popularity, search coverage and easy rounds passed");
