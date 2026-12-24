@@ -49,6 +49,7 @@ def download(info,subject):
     def attr(key):return clean(meta.get(key,{}).get('value',''))
     license=attr('LicenseShortName')
     author=attr('Artist')
+    if not author and license=='Public domain':author='Public domain'
     if not author or not re.fullmatch(r'CC BY(-SA)? [1-4]\.0|CC BY(-SA)? 2\.5|CC0|Public domain',license):return
     if 'copyrighted' in license.lower() or attr('Restrictions') and 'noncommercial' in attr('Restrictions').lower():return
     terms=attr('LicenseUrl').replace('http://','https://')
@@ -56,7 +57,12 @@ def download(info,subject):
     elif license=='CC0':terms='https://creativecommons.org/publicdomain/zero/1.0/'
     if not terms.startswith('https://creativecommons.org/') and license!='Public domain':return
     url=info.get('thumburl','')
-    if not url.startswith('https://upload.wikimedia.org/wikipedia/commons/'):return
+    summary.setdefault('examples',{})[name]=[url[:200],author[:60]]
+    source=info.get('url','')
+    if not url.startswith('https://upload.wikimedia.org/wikipedia/commons/') and source.startswith('https://upload.wikimedia.org/wikipedia/commons/'):
+        filename=source.split('/')[-1]
+        url=source.replace('/commons/','/commons/thumb/')+'/250px-'+filename+('.png' if filename.lower().endswith('.svg') else '')
+    if urlsplit(url).hostname!='upload.wikimedia.org':return
     data=get(url)
     if not data:return
     img=Image.open(BytesIO(data))
@@ -89,12 +95,12 @@ summary['files']={}
 summary['errors']=errors
 print('Claims',len(todo))
 for chunk in batch(list(todo),15):
-    data=api('commons.wikimedia.org',action='query',titles='|'.join(chunk),prop='imageinfo',iiprop='url|extmetadata',iiextmetadatafilter='LicenseShortName|LicenseUrl|Artist|Attribution|Restrictions',iiurlwidth=250)
+    data=api('commons.wikimedia.org',action='query',titles='|'.join(chunk),prop='imageinfo',iiprop='url|extmetadata|size',iiextmetadatafilter='LicenseShortName|LicenseUrl|Artist|Attribution|Restrictions',iiurlwidth=250)
     for page in data.get('query',{}).get('pages',{}).values():
         summary['files'][page['title']]=[page.get('imageinfo',[{}])[0].get('extmetadata',{}).get(k,{}).get('value','') for k in ('LicenseShortName','LicenseUrl')]
         if page['title'] in todo and 'imageinfo' in page and todo[page['title']][0] not in result:
             try:download(page['imageinfo'][0],todo[page['title']])
-            except Exception as err:print(err)
+            except Exception as err:errors.append(str(err)[:120])
     (out/'credits.json').write_text(json.dumps(result,ensure_ascii=False,indent=1))
 print('Imported',len(result))
 (out/'review.json').write_text(json.dumps(summary,ensure_ascii=False,indent=1))
