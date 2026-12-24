@@ -58,11 +58,7 @@ def download(info,subject):
     if not terms.startswith('https://creativecommons.org/') and license!='Public domain':return
     url=info.get('thumburl','')
     summary.setdefault('examples',{})[name]=[url[:200],author[:60]]
-    source=info.get('url','')
-    if not url.startswith('https://upload.wikimedia.org/wikipedia/commons/') and source.startswith('https://upload.wikimedia.org/wikipedia/commons/'):
-        filename=source.split('/')[-1]
-        url=source.replace('/commons/','/commons/thumb/')+'/250px-'+filename+('.png' if filename.lower().endswith('.svg') else '')
-    if urlsplit(url).hostname!='upload.wikimedia.org':return
+    if urlsplit(url).hostname not in {'upload.wikimedia.org','thumb.wikimedia.org'} or not url.startswith('https://'):return
     data=get(url)
     if not data:return
     img=Image.open(BytesIO(data))
