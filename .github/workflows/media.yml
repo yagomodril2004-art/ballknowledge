@@ -13,7 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: python -m pip install Pillow
-      - run: python -u tools/media.py
+      - name: Validate file metadata and prepare review
+        run: python -u tools/media.py
       - name: Save reviewable assets separately
         run: |
           git config user.name "github-actions[bot]"

@@ -15,7 +15,7 @@ def get(url):
         try:
             with urlopen(Request(url,headers={'User-Agent':ua}),timeout=16) as res:return res.read(8000000)
         except Exception as e:
-            print(url[:75],e,flush=True)
+            print(url[:75],e,flush=True); errors.append([urlsplit(url).netloc, str(e)[:80]])
             if getattr(e,'code',0) in (400,403,404): break
             time.sleep(delay)
     return b''
@@ -67,15 +67,34 @@ def download(info,subject):
     img.save(out/(q+'.webp'),quality=85)
     result[name]=dict(id=q,club=kind,file=info['descriptionurl'],artist=author,license=license,terms=terms,credit=attr('Attribution'))
     print(name,q,license,flush=True)
+errors=[]; summary={}
 result={}
-todo=dict(sources())
+def articles():
+    for kind,subjects in enumerate(json.load(open('tools/subjects.json'))):
+        if kind:continue
+        for chunk in batch(list(subjects),40):
+            data=api('en.wikipedia.org',action='query',titles='|'.join(subjects[n] for n in chunk),prop='pageimages|pageprops',piprop='name',pilicense='free',ppprop='wikibase_item|disambiguation')
+            lookup={subjects[n]:n for n in chunk}
+            for p in data.get('query',{}).get('pages',{}).values():
+                props=p.get('pageprops',{})
+                if p['title'] in lookup and p.get('pageimage') and 'wikibase_item' in props and 'disambiguation' not in props:
+                    yield 'File:'+p['pageimage'].replace('_',' '),(lookup[p['title']],props['wikibase_item'],kind)
+todo=dict(articles())
+summary['wiki']=len(todo)
+wd=dict(sources())
+summary['wikidata']=len(wd)
+todo.update(wd)
+summary['claims']=todo
+summary['files']={}
+summary['errors']=errors
 print('Claims',len(todo))
 for chunk in batch(list(todo),15):
     data=api('commons.wikimedia.org',action='query',titles='|'.join(chunk),prop='imageinfo',iiprop='url|extmetadata',iiextmetadatafilter='LicenseShortName|LicenseUrl|Artist|Attribution|Restrictions',iiurlwidth=250)
     for page in data.get('query',{}).get('pages',{}).values():
-        if page['title'] in todo and 'imageinfo' in page:
+        summary['files'][page['title']]=[page.get('imageinfo',[{}])[0].get('extmetadata',{}).get(k,{}).get('value','') for k in ('LicenseShortName','LicenseUrl')]
+        if page['title'] in todo and 'imageinfo' in page and todo[page['title']][0] not in result:
             try:download(page['imageinfo'][0],todo[page['title']])
             except Exception as err:print(err)
     (out/'credits.json').write_text(json.dumps(result,ensure_ascii=False,indent=1))
 print('Imported',len(result))
-assert result
+(out/'review.json').write_text(json.dumps(summary,ensure_ascii=False,indent=1))
