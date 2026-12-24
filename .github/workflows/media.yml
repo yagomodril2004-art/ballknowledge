@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: python -m pip install Pillow
-      - name: Use official Wikimedia thumbnail service and check metadata
+      - name: Resolve article redirects and verify ported CC licences
         run: python -u tools/media.py
       - name: Save reviewable assets separately
         run: |

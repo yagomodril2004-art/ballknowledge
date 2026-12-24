@@ -30,7 +30,7 @@ def claims(entity,key):
     return [s['mainsnak']['datavalue']['value'] for s in entity.get('claims',{}).get(key,[]) if s['rank']!='deprecated' and 'datavalue' in s['mainsnak']]
 def sources():
     for kind,subjects in enumerate(json.load(open('tools/subjects.json'))):
-        lookup={v:k for k,v in subjects.items()}
+        lookup={v:k for k,v in subjects.items() if k not in skip}
         for chunk in batch(list(lookup),16):
             data=api('www.wikidata.org',action='wbgetentities',sites='enwiki',titles='|'.join(chunk),props='claims|sitelinks',sitefilter='enwiki')
             for q,e in data.get('entities',{}).items():
@@ -50,7 +50,7 @@ def download(info,subject):
     license=attr('LicenseShortName')
     author=attr('Artist')
     if not author and license=='Public domain':author='Public domain'
-    if not author or not re.fullmatch(r'CC BY(-SA)? [1-4]\.0|CC BY(-SA)? 2\.5|CC0|Public domain',license):return
+    if not author or not re.fullmatch(r'CC BY(-SA)? ([1-4]\.0|2\.5)( [a-z]{2})?|CC0|Public domain',license):return
     if 'copyrighted' in license.lower() or attr('Restrictions') and 'noncommercial' in attr('Restrictions').lower():return
     terms=attr('LicenseUrl').replace('http://','https://')
     if license=='Public domain':terms='https://commons.wikimedia.org/wiki/Commons:Public_domain'
@@ -74,14 +74,26 @@ result={}
 def articles():
     for kind,subjects in enumerate(json.load(open('tools/subjects.json'))):
         if kind:continue
-        for chunk in batch(list(subjects),40):
+        for chunk in batch([k for k in subjects if k not in skip],40):
             data=api('en.wikipedia.org',action='query',titles='|'.join(subjects[n] for n in chunk),prop='pageimages|pageprops',piprop='name',pilicense='free',ppprop='wikibase_item|disambiguation')
             lookup={subjects[n]:n for n in chunk}
             for p in data.get('query',{}).get('pages',{}).values():
                 props=p.get('pageprops',{})
                 if p['title'] in lookup and p.get('pageimage') and 'wikibase_item' in props and 'disambiguation' not in props:
                     yield 'File:'+p['pageimage'].replace('_',' '),(lookup[p['title']],props['wikibase_item'],kind)
-todo=dict(articles())
+def redirects():
+    lookup={v:k for k,v in json.load(open('tools/subjects.json'))[0].items() if k not in skip}
+    for chunk in batch(list(lookup),30):
+        data=api('en.wikipedia.org',action='query',titles='|'.join(chunk),redirects=1,prop='pageimages|pageprops',piprop='name',pilicense='free',ppprop='wikibase_item|disambiguation')
+        rev={x['to']:x['from'] for x in data.get('query',{}).get('redirects',[])}
+        for p in data.get('query',{}).get('pages',{}).values():
+            props=p.get('pageprops',{})
+            title=rev.get(p['title'])
+            if title in lookup and p.get('pageimage') and 'wikibase_item' in props and 'disambiguation' not in props:
+                yield 'File:'+p['pageimage'].replace('_',' '),(lookup[title],props['wikibase_item'],0)
+skip=set(json.loads(Path('assets.json').read_text())) if Path('assets.json').exists() else set()
+todo=dict(redirects())
+todo.update(articles())
 summary['wiki']=len(todo)
 wd=dict(sources())
 summary['wikidata']=len(wd)
