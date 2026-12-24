@@ -1,0 +1,56 @@
+{
+ "Ederson": {
+  "id": "Q17074511",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Ederson_(cropped).png",
+  "artist": "Кирилл Венедиктов",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": ""
+ },
+ "Juanfran": {
+  "id": "Q210914",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Juanfran_2012.jpg",
+  "artist": "Iberia Airlines",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0",
+  "credit": ""
+ },
+ "Hernán Crespo": {
+  "id": "Q160206",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Hern%C3%A1n_Crespo.png",
+  "artist": "Omgosh30",
+  "license": "CC0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit": ""
+ },
+ "Pauleta": {
+  "id": "Q218165",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Pauleta2011.JPG",
+  "artist": "Dmitry Parshin",
+  "license": "CC BY-SA 1.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/1.0",
+  "credit": ""
+ },
+ "Víctor Valdés": {
+  "id": "Q47548",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:V%C3%ADctor_Vald%C3%A9s_before_Euro_2012_vs_France_(cropped).jpg",
+  "artist": "Дмитрий Неймырок",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Football.ua"
+ },
+ "Porto": {
+  "id": "Q128446",
+  "club": 1,
+  "file": "https://commons.wikimedia.org/wiki/File:Emblema_F_C_Porto_(derived).jpg",
+  "artist": "Manuel de Sousa / JotaCartas",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": ""
+ }
+}
