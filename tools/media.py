@@ -92,7 +92,35 @@ def redirects():
             if title in lookup and p.get('pageimage') and 'wikibase_item' in props and 'disambiguation' not in props:
                 yield 'File:'+p['pageimage'].replace('_',' '),(lookup[title],props['wikibase_item'],0)
 skip=set(json.loads(Path('assets.json').read_text())) if Path('assets.json').exists() else set()
-todo=dict(redirects())
+def alternative():
+    # Match exact article titles and a second independent field (date of birth).
+    remaining={'Luis Suárez':('1987-01-24','Luis Suárez|Luis Alberto Suárez|Luis Suárez (football, 1987)|Luis Suárez (calciatore 1987)'),
+      'Xavi':('1980-01-25','Xavi Hernández|Xavi|Xavier Hernández'),
+      'Giorgio Chiellini':('1984-08-14','Giorgio Chiellini'),
+      'Adriano':('1982-02-17','Adriano Leite Ribeiro|Adriano (football, 1982)'),
+      'Matteo Politano':('1993-08-03','Matteo Politano'),
+      'Nicolas Anelka':('1979-03-14','Nicolas Anelka'),
+      'Lorenzo Insigne':('1991-06-04','Lorenzo Insigne'),
+      'Fernando':('1987-07-25','Fernando Francisco Reges|Fernando Reges'),
+      'Raúl García':('1986-07-11','Raúl García Escudero|Raúl García'),
+      'Diego López':('1981-11-03','Diego López Rodríguez|Diego López'),
+      'Paul Robinson':('1979-10-15','Paul Robinson (football)|Paul Robinson (1979)|Paul Robinson')}
+    days={v[0]:k for k,v in remaining.items() if k not in skip}
+    for lang in ['es','fr','de','it','pt']:
+        titles='|'.join(t for date,t in remaining.values() if date in days)
+        data=api(lang+'.wikipedia.org',action='query',titles=titles,redirects=1,prop='pageimages|pageprops',piprop='name',pilicense='free',ppprop='wikibase_item|disambiguation')
+        candidates={p['pageprops']['wikibase_item']:p['pageimage'] for p in data.get('query',{}).get('pages',{}).values() if p.get('pageimage') and 'wikibase_item' in p.get('pageprops',{})}
+        if not candidates:continue
+        entities=api('www.wikidata.org',action='wbgetentities',ids='|'.join(candidates),props='claims')
+        for q,e in entities.get('entities',{}).items():
+            for date in claims(e,'P569'):
+                name=days.get(date['time'][1:11])
+                if name:
+                    for image in [candidates[q]]+claims(e,'P18')[:1]:
+                        yield 'File:'+image.replace('_',' '),(name,q,0)
+
+todo=dict(alternative())
+todo.update(redirects())
 todo.update(articles())
 summary['wiki']=len(todo)
 wd=dict(sources())
