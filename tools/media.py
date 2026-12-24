@@ -1,0 +1,81 @@
+"""Reproducible, fail-closed Commons importer. Only consume Wikidata P18/P154 claims."""
+from pathlib import Path
+from urllib.parse import urlencode, quote, urlsplit
+from urllib.request import Request, urlopen
+from PIL import Image,ImageOps
+from io import BytesIO
+from html import unescape
+import json,re,time
+out=Path('public/media')
+out.mkdir(exist_ok=True)
+ua='BallKnowledge/3.0 (https://github.com/yagomodril2004-art/ballknowledge; educational football quiz)'
+def get(url):
+    for delay in (1,5,12):
+        time.sleep(.28)
+        try:
+            with urlopen(Request(url,headers={'User-Agent':ua}),timeout=16) as res:return res.read(8000000)
+        except Exception as e:
+            print(url[:75],e,flush=True)
+            if getattr(e,'code',0) in (400,403,404): break
+            time.sleep(delay)
+    return b''
+def api(host,**kwargs):
+    payload=get('https://'+host+'/w/api.php?'+urlencode(dict(format='json',**kwargs)))
+    data=json.loads(payload or '{}')
+    if 'error' in data:print(data['error'])
+    return data
+def batch(seq,n):
+    for i in range(0,len(seq),n):yield seq[i:i+n]
+def claims(entity,key):
+    return [s['mainsnak']['datavalue']['value'] for s in entity.get('claims',{}).get(key,[]) if s['rank']!='deprecated' and 'datavalue' in s['mainsnak']]
+def sources():
+    for kind,subjects in enumerate(json.load(open('tools/subjects.json'))):
+        lookup={v:k for k,v in subjects.items()}
+        for chunk in batch(list(lookup),16):
+            data=api('www.wikidata.org',action='wbgetentities',sites='enwiki',titles='|'.join(chunk),props='claims|sitelinks',sitefilter='enwiki')
+            for q,e in data.get('entities',{}).items():
+                title=e.get('sitelinks',{}).get('enwiki',{}).get('title')
+                if title not in lookup:continue
+                if not kind and not any(v.get('id')=='Q5' for v in claims(e,'P31')):continue
+                values=claims(e,'P154' if kind else 'P18')
+                if values:yield 'File:'+values[0].replace('_',' '),(lookup[title],q,kind)
+            print(chunk[0],len(data.get('entities',{})),flush=True)
+def clean(value):
+    return ' '.join(unescape(re.sub('<[^>]+>',' ',value)).split())
+def download(info,subject):
+    name,q,kind=subject
+    if not re.fullmatch('Q[0-9]+',q):return
+    meta=info.get('extmetadata',{})
+    def attr(key):return clean(meta.get(key,{}).get('value',''))
+    license=attr('LicenseShortName')
+    author=attr('Artist')
+    if not author or not re.fullmatch(r'CC BY(-SA)? [1-4]\.0|CC BY(-SA)? 2\.5|CC0|Public domain',license):return
+    if 'copyrighted' in license.lower() or attr('Restrictions') and 'noncommercial' in attr('Restrictions').lower():return
+    terms=attr('LicenseUrl').replace('http://','https://')
+    if license=='Public domain':terms='https://commons.wikimedia.org/wiki/Commons:Public_domain'
+    elif license=='CC0':terms='https://creativecommons.org/publicdomain/zero/1.0/'
+    if not terms.startswith('https://creativecommons.org/') and license!='Public domain':return
+    url=info.get('thumburl','')
+    if not url.startswith('https://upload.wikimedia.org/wikipedia/commons/'):return
+    data=get(url)
+    if not data:return
+    img=Image.open(BytesIO(data))
+    if img.width*img.height>20000000:return
+    if not kind and img.width>img.height*1.52:return
+    img=ImageOps.exif_transpose(img).convert('RGBA')
+    img.thumbnail((160,160) if kind else (220,330))
+    img.save(out/(q+'.webp'),quality=85)
+    result[name]=dict(id=q,club=kind,file=info['descriptionurl'],artist=author,license=license,terms=terms,credit=attr('Attribution'))
+    print(name,q,license,flush=True)
+result={}
+todo=dict(sources())
+print('Claims',len(todo))
+for chunk in batch(list(todo),15):
+    data=api('commons.wikimedia.org',action='query',titles='|'.join(chunk),prop='imageinfo',iiprop='url|extmetadata',iiextmetadatafilter='LicenseShortName|LicenseUrl|Artist|Attribution|Restrictions',iiurlwidth=250)
+    for page in data.get('query',{}).get('pages',{}).values():
+        if page['title'] in todo and 'imageinfo' in page:
+            try:download(page['imageinfo'][0],todo[page['title']])
+            except Exception as err:print(err)
+    (out/'credits.json').write_text(json.dumps(result,ensure_ascii=False,indent=1))
+print('Imported',len(result))
+assert result
