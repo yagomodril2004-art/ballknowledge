@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v6
       - run: python -m pip install Pillow
       - name: Check alternate-language images against exact birth dates
-        if: ${{ !inputs.discover }}
+        if: ${{ !inputs.discover && !inputs.verify_tables }}
         run: python -u tools/media.py
       - name: Discover licensed candidates without assigning them to cards
         if: inputs.discover

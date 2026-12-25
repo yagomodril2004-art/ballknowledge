@@ -57,10 +57,10 @@ for title in [
             tag.decompose()
         tables = []
         for table in doc.select(
-            "table.wikitable, table.plainrowheaders,table:has(> tbody > tr > td > span.fn)"
+            "table.wikitable, table.plainrowheaders"
         ):
             rows = []
-            for tr in table.select(":scope > tbody > tr"):
+            for tr in table.find_all("tr"):
                 vals = [
                     " ".join(x.stripped_strings)[:55]
                     for x in tr.find_all(["td", "th"], recursive=False)
