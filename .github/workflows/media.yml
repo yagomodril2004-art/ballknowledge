@@ -2,6 +2,10 @@ name: Prepare licensed thumbnails
 on:
   workflow_dispatch:
     inputs:
+      verify_tables:
+        description: Collect awards and finals for editorial checks
+        type: boolean
+        default: false
       discover:
         description: Find alternatives for manual review only
         type: boolean
@@ -21,6 +25,11 @@ jobs:
       - name: Discover licensed candidates without assigning them to cards
         if: inputs.discover
         run: python -u tools/media.py --discover
+      - name: Cross-check winners and final lineups
+        if: inputs.verify_tables
+        run: |
+          python -m pip install beautifulsoup4
+          python tools/honours_review.py
       - name: Save reviewable assets separately
         run: |
           git config user.name "github-actions[bot]"
