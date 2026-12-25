@@ -14,76 +14,76 @@
 0|Karim Benzema
 0|Zlatan Ibrahimović
 0|Manuel Neuer
-0|Ángel Di María
-0|Sergio Agüero
+1|Ángel Di María
+1|Sergio Agüero
 0|Toni Kroos
-0|Thomas Müller
-0|Antoine Griezmann
-0|Eden Hazard
-0|Paul Pogba
-0|N'Golo Kanté
+1|Thomas Müller
+1|Antoine Griezmann
+1|Eden Hazard
+1|Paul Pogba
+1|N'Golo Kanté
 0|Sergio Ramos
-0|Pepe
-0|Casemiro
-0|Marcelo
-0|Thiago Silva
-0|Dani Alves
-0|Alisson
-0|Virgil van Dijk
-0|Bukayo Saka
-0|Phil Foden
-0|Marcus Rashford
-0|Bruno Fernandes
-0|Bernardo Silva
-0|Pedri
-0|Gavi
-0|Rodri
-0|Raphinha
-0|Jamal Musiala
-0|Joshua Kimmich
-0|Son Heung-min
+1|Pepe
+1|Casemiro
+1|Marcelo
+1|Thiago Silva
+1|Dani Alves
+1|Alisson
+1|Virgil van Dijk
+1|Bukayo Saka
+1|Phil Foden
+1|Marcus Rashford
+1|Bruno Fernandes
+1|Bernardo Silva
+1|Pedri
+1|Gavi
+1|Rodri
+1|Raphinha
+1|Jamal Musiala
+1|Joshua Kimmich
+1|Son Heung-min
 0|Gareth Bale
-0|Federico Valverde
-0|Emiliano Martínez
-0|Julián Álvarez
-0|Thibaut Courtois
-0|Romelu Lukaku
-0|Edinson Cavani
-0|Sadio Mané
-0|Mario Götze
-0|James Rodríguez
+1|Federico Valverde
+1|Emiliano Martínez
+1|Julián Álvarez
+1|Thibaut Courtois
+1|Romelu Lukaku
+1|Edinson Cavani
+1|Sadio Mané
+1|Mario Götze
+1|James Rodríguez
 0|Wayne Rooney
 0|David Beckham
 0|Frank Lampard
 0|Steven Gerrard
-0|David Villa
-0|Fernando Torres
+1|David Villa
+1|Fernando Torres
 0|Andrés Iniesta
 0|Xavi
-0|Xabi Alonso
-0|Sergio Busquets
-0|Carles Puyol
-0|Gerard Piqué
+1|Xabi Alonso
+1|Sergio Busquets
+1|Carles Puyol
+1|Gerard Piqué
 0|Iker Casillas
-0|Andrea Pirlo
+1|Andrea Pirlo
 0|Gianluigi Buffon
-0|Francesco Totti
-0|Fabio Cannavaro
+1|Francesco Totti
+1|Fabio Cannavaro
 0|Thierry Henry
 0|Zinedine Zidane
 0|Ronaldo
 0|Ronaldinho
 0|Kaká
 0|Roberto Carlos
-0|Cafu
-0|Arjen Robben
-0|Robin van Persie
-0|Wesley Sneijder
-0|Miroslav Klose
-0|Philipp Lahm
-0|Mesut Özil
-0|Bastian Schweinsteiger
-0|Franck Ribéry
+1|Cafu
+1|Arjen Robben
+1|Robin van Persie
+1|Wesley Sneijder
+1|Miroslav Klose
+1|Philipp Lahm
+1|Mesut Özil
+1|Bastian Schweinsteiger
+1|Franck Ribéry
 1|Hugo Lloris
 1|Olivier Giroud
 1|Raphaël Varane
@@ -106,7 +106,7 @@
 1|Kyle Walker
 1|Gianluigi Donnarumma
 1|Rodrygo
-1|Richarlison
+2|Richarlison
 1|Marquinhos
 1|David Luiz
 1|Philippe Coutinho
@@ -121,153 +121,153 @@
 1|John Terry
 1|Rio Ferdinand
 1|Patrick Vieira
-1|Benjamin Pavard
+2|Benjamin Pavard
 1|Tim Cahill
 1|Dennis Bergkamp
-2|Ricardo Quaresma
-2|Marc-André ter Stegen
-2|Paulo Dybala
-2|Marco Reus
-2|Marco Verratti
-2|Álvaro Morata
-2|Juan Mata
-2|Cesc Fàbregas
-2|Diego Costa
-2|Nani
-2|João Félix
-2|João Cancelo
-2|Rúben Dias
+1|Ricardo Quaresma
+1|Marc-André ter Stegen
+1|Paulo Dybala
+1|Marco Reus
+1|Marco Verratti
+1|Álvaro Morata
+1|Juan Mata
+1|Cesc Fàbregas
+1|Diego Costa
+1|Nani
+1|João Félix
+1|João Cancelo
+1|Rúben Dias
 2|João Moutinho
-2|Gonçalo Ramos
-2|Vitinha
-2|Ricardo Carvalho
-2|Deco
+1|Gonçalo Ramos
+1|Vitinha
+1|Ricardo Carvalho
+1|Deco
 2|William Carvalho
 2|Rui Patrício
 2|Nuno Mendes
-2|Sergio Romero
-2|Nicolás Otamendi
-2|Rodrigo De Paul
-2|Alexis Mac Allister
+1|Sergio Romero
+1|Nicolás Otamendi
+1|Rodrigo De Paul
+1|Alexis Mac Allister
 2|Marcos Acuña
-2|Cristian Romero
-2|Lisandro Martínez
+1|Cristian Romero
+1|Lisandro Martínez
 2|Nicolás Tagliafico
 2|Leandro Paredes
 2|Nahuel Molina
-2|Leroy Sané
-2|Mats Hummels
+1|Leroy Sané
+1|Mats Hummels
 2|Jérôme Boateng
-2|Sami Khedira
-2|Lukas Podolski
-2|Per Mertesacker
-2|İlkay Gündoğan
-2|Kai Havertz
+1|Sami Khedira
+1|Lukas Podolski
+1|Per Mertesacker
+1|İlkay Gündoğan
+1|Kai Havertz
 2|Serge Gnabry
-2|Antonio Rüdiger
+1|Antonio Rüdiger
 2|Leon Goretzka
 2|Timo Werner
 2|Fabinho
-2|Ederson
+1|Ederson
 2|Alex Sandro
 2|Danilo
-2|Éder Militão
-2|Gabriel Jesus
-2|Gabriel Martinelli
+1|Éder Militão
+1|Gabriel Jesus
+1|Gabriel Martinelli
 2|Lucas Paquetá
-2|Willian
-2|Oscar
-2|Fernandinho
-2|Adriano
-2|Robinho
-2|Dida
-2|Lúcio
-2|Gilberto Silva
-2|Júlio César
-2|Maicon
-2|Michael Owen
-2|Ashley Cole
-2|Gary Neville
-2|Joe Cole
-2|Peter Crouch
-2|Trent Alexander-Arnold
-2|John Stones
-2|Jordan Pickford
-2|Jack Grealish
-2|Jadon Sancho
-2|Declan Rice
-2|Jordan Henderson
-2|Luke Shaw
+1|Willian
+1|Oscar
+1|Fernandinho
+1|Adriano
+1|Robinho
+1|Dida
+1|Lúcio
+1|Gilberto Silva
+1|Júlio César
+1|Maicon
+1|Michael Owen
+1|Ashley Cole
+1|Gary Neville
+1|Joe Cole
+1|Peter Crouch
+1|Trent Alexander-Arnold
+1|John Stones
+1|Jordan Pickford
+1|Jack Grealish
+1|Jadon Sancho
+1|Declan Rice
+1|Jordan Henderson
+1|Luke Shaw
 2|Mason Mount
 2|Kieran Trippier
 2|Jesse Lingard
-2|Jamie Vardy
+1|Jamie Vardy
 2|Dele Alli
-2|Joe Hart
-2|James Milner
-2|Dani Carvajal
+1|Joe Hart
+1|James Milner
+1|Dani Carvajal
 2|César Azpilicueta
 2|Marco Asensio
 2|Ferran Torres
-2|Dani Olmo
-2|Nico Williams
+1|Dani Olmo
+1|Nico Williams
 2|Juanfran
-2|Pedro
-2|Isco
+1|Pedro
+1|Isco
 2|Koke
-2|Jesús Navas
-2|Pepe Reina
-2|Thiago
-2|Aymeric Laporte
-2|Unai Simón
-2|Théo Hernandez
+1|Jesús Navas
+1|Pepe Reina
+1|Thiago
+1|Aymeric Laporte
+1|Unai Simón
+1|Théo Hernandez
 2|Lucas Hernandez
-2|Aurélien Tchouaméni
-2|Eduardo Camavinga
-2|Jules Koundé
-2|Ibrahima Konaté
-2|Dayot Upamecano
+1|Aurélien Tchouaméni
+1|Eduardo Camavinga
+1|Jules Koundé
+1|Ibrahima Konaté
+1|Dayot Upamecano
 2|Kingsley Coman
 2|Samuel Umtiti
 2|Blaise Matuidi
-2|Patrice Evra
-2|Claude Makélélé
-2|Lilian Thuram
-2|Eric Abidal
-2|Fabien Barthez
-2|Laurent Blanc
-2|Nicolas Anelka
-2|Marcel Desailly
-2|Youri Djorkaeff
-2|Frenkie de Jong
-2|Cody Gakpo
+1|Patrice Evra
+1|Claude Makélélé
+1|Lilian Thuram
+1|Eric Abidal
+1|Fabien Barthez
+1|Laurent Blanc
+1|Nicolas Anelka
+1|Marcel Desailly
+1|Youri Djorkaeff
+1|Frenkie de Jong
+1|Cody Gakpo
 2|Memphis Depay
-2|Matthijs de Ligt
-2|Denzel Dumfries
-2|Nathan Aké
+1|Matthijs de Ligt
+1|Denzel Dumfries
+1|Nathan Aké
 2|Georginio Wijnaldum
 2|Daley Blind
-2|Dirk Kuyt
-2|Mark van Bommel
-2|Edgar Davids
-2|Ruud van Nistelrooy
-2|Patrick Kluivert
-2|Clarence Seedorf
-2|Paolo Maldini
-2|Alessandro Nesta
-2|Daniele De Rossi
-2|Luca Toni
-2|Gennaro Gattuso
-2|Gianluca Zambrotta
-2|Marco Materazzi
-2|Gianluca Pagliuca
-2|Christian Vieri
-2|Roberto Baggio
-2|Leonardo Bonucci
-2|Mario Balotelli
-2|Andrea Barzagli
+1|Dirk Kuyt
+1|Mark van Bommel
+1|Edgar Davids
+1|Ruud van Nistelrooy
+1|Patrick Kluivert
+1|Clarence Seedorf
+1|Paolo Maldini
+1|Alessandro Nesta
+1|Daniele De Rossi
+1|Luca Toni
+1|Gennaro Gattuso
+1|Gianluca Zambrotta
+1|Marco Materazzi
+1|Gianluca Pagliuca
+1|Christian Vieri
+1|Roberto Baggio
+1|Leonardo Bonucci
+1|Mario Balotelli
+1|Andrea Barzagli
 2|Dries Mertens
-2|Vincent Kompany
+1|Vincent Kompany
 2|Axel Witsel
 2|Marouane Fellaini
 2|Jan Vertonghen
@@ -275,110 +275,266 @@
 2|Yannick Carrasco
 2|Youri Tielemans
 2|Leandro Trossard
-2|Joško Gvardiol
+1|Joško Gvardiol
 2|Dejan Lovren
-2|Dominik Livaković
+1|Dominik Livaković
 2|Marcelo Brozović
 2|Andrej Kramarić
-2|Diego Godín
-2|Darwin Núñez
+1|Diego Godín
+1|Darwin Núñez
 2|José Giménez
-2|Fernando Muslera
-2|Gabriel Batistuta
-2|Javier Zanetti
-2|Hernán Crespo
-2|Juan Román Riquelme
-2|Javier Saviola
-2|Alexis Sánchez
-2|Arturo Vidal
-2|Didier Drogba
-2|Yaya Touré
-2|Samuel Eto’o
-2|Petr Čech
-2|Andriy Shevchenko
-2|Gheorghe Hagi
-2|Hakan Şükür
-2|Arda Güler
-2|Hakan Çalhanoğlu
-2|Arda Turan
-2|Burak Yılmaz
-2|Victor Osimhen
-2|Mauro Icardi
-2|Edin Džeko
-2|Riyad Mahrez
-2|Roberto Firmino
-2|Aleksandar Mitrović
-2|Ivan Toney
-2|Carlos Vela
-2|Landon Donovan
-2|Clint Dempsey
-2|Christian Pulisic
-2|Alphonso Davies
-2|Achraf Hakimi
+1|Fernando Muslera
+1|Gabriel Batistuta
+1|Javier Zanetti
+1|Hernán Crespo
+1|Juan Román Riquelme
+1|Javier Saviola
+1|Alexis Sánchez
+1|Arturo Vidal
+1|Didier Drogba
+1|Yaya Touré
+1|Samuel Eto’o
+1|Petr Čech
+1|Andriy Shevchenko
+1|Gheorghe Hagi
+1|Hakan Şükür
+1|Arda Güler
+1|Hakan Çalhanoğlu
+1|Arda Turan
+1|Burak Yılmaz
+1|Victor Osimhen
+1|Mauro Icardi
+1|Edin Džeko
+1|Riyad Mahrez
+1|Roberto Firmino
+1|Aleksandar Mitrović
+1|Ivan Toney
+1|Carlos Vela
+1|Landon Donovan
+1|Clint Dempsey
+1|Christian Pulisic
+1|Alphonso Davies
+1|Achraf Hakimi
 2|Hakim Ziyech
-2|Martin Ødegaard
-2|Khvicha Kvaratskhelia
-2|Florian Wirtz
-2|Lamine Yamal
-2|Cole Palmer
-2|Alexander Isak
-2|Viktor Gyökeres
-2|Rafael Leão
-2|Diogo Jota
-2|Marcus Thuram
-2|Jan Oblak
-2|Pauleta
-2|Nuno Gomes
-2|Mário Jardel
-2|Hulk
+1|Martin Ødegaard
+1|Khvicha Kvaratskhelia
+1|Florian Wirtz
+0|Lamine Yamal
+1|Cole Palmer
+1|Alexander Isak
+1|Viktor Gyökeres
+1|Rafael Leão
+1|Diogo Jota
+1|Marcus Thuram
+1|Jan Oblak
+1|Pauleta
+1|Nuno Gomes
+1|Mário Jardel
+1|Hulk
 2|Ángel Correa
-2|Enner Valencia
-2|Charles De Ketelaere
-2|Kevin Mirallas
-2|Hans Vanaken
-2|Simon Mignolet
+1|Enner Valencia
+1|Charles De Ketelaere
+1|Kevin Mirallas
+1|Hans Vanaken
+1|Simon Mignolet
 2|Thorgan Hazard
-2|Joan Capdevila
-2|Paulinho
-2|Benedikt Höwedes
-2|Arne Friedrich
+1|Joan Capdevila
+1|Paulinho
+1|Benedikt Höwedes
+1|Arne Friedrich
 2|Thomas Meunier
-2|Paul Robinson
-2|William Gallas
-2|Willy Sagnol
-2|Simone Perrotta
-2|Fred
-2|Ashley Young
+1|Paul Robinson
+1|William Gallas
+1|Willy Sagnol
+1|Simone Perrotta
+1|Fred
+1|Ashley Young
 2|Adrien Rabiot
-2|Juan
-2|Zé Roberto
-2|Fabio Grosso
-2|Florent Malouda
-2|Daniel Van Buyten
-2|Miranda
+1|Juan
+1|Zé Roberto
+1|Fabio Grosso
+1|Florent Malouda
+1|Daniel Van Buyten
+1|Miranda
 2|Niklas Süle
-2|Emerson
-2|Owen Hargreaves
-2|Mauro Camoranesi
-2|Luiz Gustavo
-2|Jamie Carragher
-2|Alberto Gilardino
-2|Mousa Dembélé
+1|Emerson
+1|Owen Hargreaves
+1|Mauro Camoranesi
+1|Luiz Gustavo
+1|Jamie Carragher
+1|Alberto Gilardino
+1|Mousa Dembélé
 2|Divock Origi
 2|Nacho
 2|Corentin Tolisso
 2|Julian Draxler
-2|Michael Carrick
-2|Sylvain Wiltord
-2|Juninho Pernambucano
+1|Michael Carrick
+1|Sylvain Wiltord
+1|Juninho Pernambucano
 2|Javi Martínez
-2|Thomas Vermaelen
-2|Santi Cazorla
+1|Thomas Vermaelen
+1|Santi Cazorla
 2|Lucas Vázquez
-2|Rúben Neves
-2|Diogo Costa
-2|Alejandro Balde
-2|Juan Sebastián Verón
-2|Radamel Falcao
-2|Joaquín
-2|Shinji Kagawa
+1|Rúben Neves
+1|Diogo Costa
+1|Alejandro Balde
+1|Juan Sebastián Verón
+1|Radamel Falcao
+1|Joaquín
+1|Shinji Kagawa
+2|Kasper Schmeichel
+2|Saúl Ñíguez
+2|Filipe Luís
+2|Dušan Vlahović
+2|Marcel Sabitzer
+2|Xherdan Shaqiri
+2|Matteo Politano
+2|Lucas Moura
+2|Marcos Alonso
+2|Julian Brandt
+1|David Alaba
+1|Keylor Navas
+2|Ferland Mendy
+1|John Obi Mikel
+1|Thiago Motta
+2|Nemanja Matić
+1|Christian Eriksen
+2|Henrikh Mkhitaryan
+1|Jorginho
+1|Pierre-Emerick Aubameyang
+2|Nicolas Pépé
+2|David Raya
+2|Gabriel Magalhães
+2|Gonzalo Montiel
+2|Éder
+2|André Schürrle
+2|Édouard Mendy
+2|Ben Chilwell
+2|Reece James
+1|Pablo Zabaleta
+1|Gareth Barry
+1|Mario Gómez
+1|Jack Wilshere
+2|Fernando Llorente
+2|Aaron Ramsey
+1|Javier Hernández
+1|Wojciech Szczęsny
+1|Andrew Robertson
+2|Joel Matip
+2|Dani Ceballos
+2|Douglas Costa
+2|Ander Herrera
+1|Antonio Valencia
+1|Luis Díaz
+2|Renato Sanches
+2|Anthony Martial
+1|Alexandre Pato
+1|Anderson
+2|Antony
+2|Andriy Lunin
+2|Dominik Szoboszlai
+2|Luka Jović
+2|Nacho Monreal
+1|Nuri Şahin
+1|Aleksandar Kolarov
+2|Claudio Bravo
+1|Víctor Valdés
+2|Dimitri Payet
+2|Wes Morgan
+2|Danny Drinkwater
+2|Shinji Okazaki
+1|Adam Lallana
+1|Alberto Moreno
+1|Alex Oxlade-Chamberlain
+1|Bacary Sagna
+1|Branislav Ivanović
+1|Christian Fuchs
+1|Ciro Immobile
+1|Claudio Marchisio
+1|Clément Lenglet
+1|Daniel Agger
+1|Danny Rose
+1|Danny Simpson
+1|Danny Welbeck
+1|Dante
+1|David Raum
+1|Diego López
+1|Diego Milito
+1|Eliaquim Mangala
+1|Emerson Palmieri
+1|Emre Can
+1|Eric Dier
+1|Erik Lamela
+1|Esteban Cambiasso
+1|Fabián Ruiz
+1|Federico Chiesa
+1|Fernando
+1|Filippo Inzaghi
+1|Fábio Coentrão
+1|Gabi
+1|Gary Cahill
+1|Giovanni Di Lorenzo
+1|Harry Winks
+1|Héctor Bellerín
+1|John Arne Riise
+1|Jonathan Tah
+1|Jérémy Doku
+1|Kalvin Phillips
+1|Kobbie Mainoo
+1|Lassana Diarra
+1|Laurent Koscielny
+1|Lorenzo Insigne
+1|Loris Karius
+1|Marc Albrighton
+1|Marc Cucurella
+1|Marc Guéhi
+1|Martin Škrtel
+1|Mike Maignan
+1|Mikel Oyarzabal
+1|Miralem Pjanić
+1|Moussa Sissoko
+1|Nathaniel Clyne
+1|Nemanja Vidić
+1|Nicolò Barella
+1|Pablo Sarabia
+1|Park Ji-sung
+1|Presnel Kimpembe
+1|Rafael Márquez
+1|Randal Kolo Muani
+1|Robert Huth
+1|Robin Le Normand
+1|Ryan Giggs
+1|Sergi Roberto
+1|Stefan Savić
+1|Stephan Lichtsteiner
+1|Theo Walcott
+1|William Saliba
+1|Dani Parejo
+1|Alexandre Lacazette
+1|Iago Aspas
+1|Aritz Aduriz
+1|Nacer Chadli
+1|Emmanuel Adebayor
+1|Daniel Sturridge
+1|Willian José
+1|Dejan Kulusevski
+1|Łukasz Fabiański
+1|Victor Lindelöf
+1|Scott McTominay
+1|Gerard Moreno
+1|Raúl García
+1|Cristhian Stuani
+1|Ben Davies
+1|Mason Greenwood
+1|Callum Wilson
+1|Chris Smalling
+1|Iñaki Williams
+1|Iñigo Martínez
+1|James Ward-Prowse
+1|Óscar de Marcos
+1|Rafael van der Vaart
+1|Sergio Reguilón
+1|Roberto Soldado
+1|Victor Moses
+1|Ollie Watkins
+1|Granit Xhaka

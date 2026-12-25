@@ -1,23 +1,20 @@
 import { pairs, paths, beginnerPairs } from "../catalog.js";
-import { compatible, club } from "../engine.js";
+import { bankFor, club, modes } from "../engine.js";
 import assert from "node:assert/strict";
 import db from "../public/db.json" with { type: "json" };
-for (const pool of [...beginnerPairs, ...pairs]) {
-  function count(a, start) {
-    if (a.length === 5) return 1;
-    let n = 0;
-    for (let i = start; i < pool.length; i++)
-      if (a.every((x) => compatible(x, pool[i])))
-        n += count([...a, pool[i]], i + 1);
-    return n;
-  }
-  console.log(pool.length, "pairs, boards", count([], 0));
-}
+for (const [level, pools] of [beginnerPairs, pairs].entries())
+  for (const [i, pool] of pools.entries())
+    console.log(
+      modes[6 + i],
+      pool.length,
+      "pairs, playable boards",
+      bankFor(db, 6 + i, level).length,
+    );
 for (const [p, ...steps] of paths) {
   assert(steps.length >= 3);
   assert(
     steps.every(
-      (x) => Number(x.slice(0, 4)) >= 1998 && db.clubs.includes(club(x)),
+      (x) => Number(x.slice(0, 4)) >= 1980 && db.clubs.includes(club(x)),
     ),
     p,
   );
@@ -44,5 +41,5 @@ console.log("distinct link players", new Set(db.links.map((x) => x[0])).size);
 console.log("distinct matches", new Set(db.pitch.map((x) => x[1] + x[2])).size);
 console.log(
   "distinct rankings by ordered results",
-  new Set(db.rank.map((x) => JSON.stringify(x[3]))).size,
+  new Set(bankFor(db, 0).map(({ q }) => JSON.stringify(q[3]))).size,
 );

@@ -2060,15 +2060,6 @@
   "terms": "https://creativecommons.org/licenses/by-sa/4.0",
   "credit": ""
  },
- "Thiago Alcântara": {
-  "id": "Q17493",
-  "club": 0,
-  "file": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Thiago_Alcantara_13_(cropped).jpg",
-  "artist": "Rolandhino1",
-  "license": "CC BY-SA 4.0",
-  "terms": "https://creativecommons.org/licenses/by-sa/4.0",
-  "credit": ""
- },
  "Unai Simón": {
   "id": "Q23908113",
   "club": 0,
@@ -3714,15 +3705,6 @@
   "artist": "Fotografías Archimadrid.es",
   "license": "CC BY 2.0",
   "terms": "https://creativecommons.org/licenses/by/2.0",
-  "credit": ""
- },
- "Andy Robertson": {
-  "id": "Q15915040",
-  "club": 0,
-  "file": "https://commons.wikimedia.org/wiki/File:Andy_Robertson_Scotland_v_Bolivia_6_June_2026-43.jpg",
-  "artist": "Bryan Berlin",
-  "license": "CC BY-SA 4.0",
-  "terms": "https://creativecommons.org/licenses/by-sa/4.0",
   "credit": ""
  },
  "Anthony Martial": {
@@ -5512,6 +5494,96 @@
   "club": 0,
   "file": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Thiago_Alcantara_13_(cropped).jpg",
   "artist": "Rolandhino1",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": ""
+ },
+ "Adriano": {
+  "id": "Q170452",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Adriano_%22Imperador%22_(3511839448)_(cropped).jpg",
+  "artist": "Original: Alex Carvalho from Rio de Janeiro, Brasil Derivative work: Danyele",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+  "credit": "Alex Carvalho from Rio de Janeiro, Brasil"
+ },
+ "Diego López": {
+  "id": "Q314617",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Diego_L%C3%B3pez_-_RCD_Espanyol_-_WMES_04_(cropped).jpg",
+  "artist": "Harpagornis",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": ""
+ },
+ "Fernando": {
+  "id": "Q973416",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Fernando_Francisco_Reges.jpg",
+  "artist": "Amarhgil",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": ""
+ },
+ "Giorgio Chiellini": {
+  "id": "Q80306",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Giorgio_Chiellini_(Juventus).jpg",
+  "artist": "Станислав Ведмидь",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Football.ua"
+ },
+ "Luis Suárez": {
+  "id": "Q26517",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Luis_Su%C3%A1rez_NE_Revolution_Inter_Miami_7.9.25-053_(cropped).jpg",
+  "artist": "Bryan Berlin",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": ""
+ },
+ "Paul Robinson": {
+  "id": "Q215824",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Paul_Robinson_vs_ManUtd.jpg",
+  "artist": "Paolo Camera",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0",
+  "credit": ""
+ },
+ "Raúl García": {
+  "id": "Q316772",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Ra%C3%BAl_Garc%C3%ADa_-_01_(cropped).jpg",
+  "artist": "Carlos Delgado",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Carlos Delgado"
+ },
+ "Xavi": {
+  "id": "Q17500",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Xavi_13981129001173637176666027076571.jpg",
+  "artist": "Mehdi Zare",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0",
+  "credit": "Fars Media Corporation"
+ },
+ "Lorenzo Insigne": {
+  "id": "Q1756086",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_SSC_Napoli_(UEFA_Euroleague_Achtelfinalr%C3%BCckspiel_14._M%C3%A4rz_2019)_22.jpg",
+  "artist": "Werner100359",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": ""
+ },
+ "Andrew Robertson": {
+  "id": "Q15915040",
+  "club": 0,
+  "file": "https://commons.wikimedia.org/wiki/File:Andy_Robertson_Scotland_v_Bolivia_6_June_2026-43.jpg",
+  "artist": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
   "terms": "https://creativecommons.org/licenses/by-sa/4.0",
   "credit": ""

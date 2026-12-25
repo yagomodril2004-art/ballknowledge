@@ -1,0 +1,46 @@
+# StatsBomb open match IDs used to check the selected matches against match reports
+22912|Пенальти на второй минуте и шестой Кубок чемпионов Liverpool|A second-minute penalty and Liverpool’s sixth European Cup
+18245|Удар через себя и дубль Bale в Киеве|Bale’s bicycle kick and brace in Kyiv
+18244|Первый клуб, защитивший титул в эпоху ЛЧ|The first successful title defence in the Champions League era
+18243|Мадридское дерби решилось в серии пенальти 5–3|Madrid derby decided 5–3 on penalties
+18242|Второй требл Barcelona|Barcelona’s second treble
+18241|Гол Ramos в добавленное время спас мечту о десятом кубке|Ramos kept La Décima alive in stoppage time
+18240|Победный гол Robben в немецком финале|Robben won the all-German final
+18237|Chelsea впервые выиграл ЛЧ, победив в серии 4–3 в Мюнхене|Chelsea won their first title 4–3 on penalties in Munich
+18236|Три гола линии атаки Barcelona на «Уэмбли»|All three Barcelona forwards scored at Wembley
+18235|Дубль Milito принёс Inter Milan требл|Milito’s brace sealed Inter Milan’s treble
+3750201|Гол Messi головой и первый требл Barcelona|Messi’s header secured Barcelona’s first treble
+3750200|Дубль Inzaghi и реванш за Стамбул|Inzaghi scored twice to avenge Istanbul
+2302764|Liverpool отыгрался с 0–3 и выиграл по пенальти 3–2|Liverpool came back from 0–3 to win 3–2 on penalties
+9736|Три безответных мяча на «Бернабеу» после перерыва|Three unanswered second-half goals at the Bernabéu
+267569|Победный гол Messi стал его 500-м за клуб|Messi’s winner was his 500th goal for the club
+3825700|Десять голов Real Madrid, четыре из них забил Bale|Real Madrid hit ten including four by Bale
+266424|Дубль Suárez в гостевом разгроме в Класико|Suárez struck twice in an away Clásico rout
+265857|Хет-трик Messi в Класико с семью голами|Messi’s hat-trick in a seven-goal Clásico
+69299|Пять голов в первом Класико Mourinho|Five goals in Mourinho’s first Clásico
+69249|Шесть голов на «Бернабеу» на пути к треблу|Six at the Bernabéu on the way to the treble
+68335|Первый хет-трик Messi в Класико|Messi’s first Clásico hat-trick
+68319|Мадрид аплодировал дублю Ronaldinho|Madrid applauded Ronaldinho’s brace
+3754079|Agüero забил пять за двадцать минут|Agüero hit five in twenty minutes
+3754174|Хет-трик Sánchez и первое поражение будущих чемпионов|A Sánchez hat-trick inflicted the future champions’ first defeat
+3754208|Первая крупная выездная победа Klopp над Manchester City в АПЛ|Klopp’s first Premier League rout at Manchester City
+3754294|Четыре гола в первом мерсисайдском дерби Klopp|Four goals in Klopp’s first Merseyside derby
+3749448|Хет-трик Henry сохранил беспроигрышную серию Arsenal|Henry’s hat-trick kept Arsenal unbeaten
+3754092|Ничья в лондонском дерби сделала Leicester City чемпионом|The London derby draw crowned Leicester City champions
+3754239|Дубль Rashford в дебютном матче АПЛ|Rashford’s double on his Premier League debut
+3754261|Победный гол Welbeck на последних секундах против лидера|Welbeck’s last-gasp winner against the league leaders
+3754290|Дубль Huth укрепил лидерство Leicester City|Huth’s double consolidated Leicester City’s lead
+3942227|Англия реализовала все пять пенальти в серии|England converted all five penalties in the shootout
+3942819|Watkins вывел Англию в финал на 90-й минуте|Watkins sent England through in the 90th minute
+3943043|Рекордный четвёртый титул Испании|Spain’s record fourth European title
+3942752|Yamal стал самым молодым автором гола на Евро|Yamal became the youngest ever EURO scorer
+3942349|Франция прошла по пенальти 5–3 без голов в игре|France advanced 5–3 on penalties after a goalless draw
+3942226|Гол Merino на 119-й минуте выбил хозяев|Merino knocked out the hosts in the 119th minute
+3795107|Италия выбила лидера рейтинга ФИФА|Italy knocked out the world’s top-ranked side
+3795187|Четыре мяча Англии в Риме и дубль Kane|England hit four in Rome including two by Kane
+3795220|Удар Jorginho решил серию пенальти в пользу Италии|Jorginho settled the shootout for Italy
+3795506|Италия выиграла на «Уэмбли» по пенальти 3–2|Italy won 3–2 on penalties at Wembley
+3795221|Первый выход Англии в финал Евро|England reached their first EURO final
+3941017|Удар Bellingham через себя спас Англию в добавленное время|Bellingham’s stoppage-time bicycle kick saved England
+3794686|Восемь голов и победа Испании в дополнительное время|Eight goals and an extra-time win for Spain
+3794691|Швейцария отыгралась с 1–3 и прошла по пенальти|Switzerland came back from 1–3 and advanced on penalties

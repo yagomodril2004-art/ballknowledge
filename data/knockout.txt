@@ -1,0 +1,18 @@
+2019-05-07|Liverpool|semi-finals|Камбэк с 0–3 и быстрый розыгрыш углового|A comeback from 0–3 capped by a quick corner
+2017-03-08|Barcelona|round of 16|Первый в ЛЧ камбэк после поражения 0–4|The first Champions League comeback from a four-goal deficit
+2018-04-10|Roma|quarter-finals|Roma отыгрался после 1–4 благодаря выездному голу|Roma overturned a 1–4 deficit on away goals
+2019-05-08|Ajax|semi-finals|Хет-трик Lucas Moura и решающий гол в добавленное время|Lucas Moura’s hat-trick and stoppage-time winner
+2022-05-04|Real Madrid|semi-finals|Два поздних гола Rodrygo и победа в дополнительное время|Two late Rodrygo goals followed by extra-time victory
+2020-08-14|Barcelona|quarter-finals|Восемь мячей Bayern Munich в одном четвертьфинале|Bayern Munich scored eight in a single quarter-final
+2021-05-29|Manchester City|final|Первый гол Havertz в ЛЧ принёс кубок Chelsea|Havertz’s first Champions League goal won Chelsea the trophy
+2022-05-28|Liverpool|final|Девять сейвов Courtois в Париже|Nine saves by Courtois in Paris
+2023-06-10|Manchester City|final|Гол Rodri принёс Manchester City первый титул ЛЧ и требл|Rodri secured Manchester City’s first Champions League title and the treble
+2023-03-05|Liverpool|league|Рекордный разгром Manchester United в этом противостоянии|Liverpool’s biggest ever victory over Manchester United
+2021-10-24|Manchester United|league|Хет-трик Salah на «Олд Траффорд»|Salah’s hat-trick at Old Trafford
+2019-04-17|Manchester City|quarter-finals|Семь голов и отменённый VAR гол в добавленное время|Seven goals and a stoppage-time VAR reversal
+2022-04-26|Manchester City|semi-finals|Семь голов и «паненка» Benzema|Seven goals including a Benzema Panenka
+2019-03-05|Real Madrid|round of 16|Ajax выбил победителя трёх последних розыгрышей|Ajax eliminated the three-time defending champions
+2023-05-17|Manchester City|semi-finals|Дубль Bernardo Silva и разгром действующего чемпиона|Bernardo Silva’s brace in a rout of the holders
+2014-03-22|Chelsea|league|Шесть голов в тысячном матче Wenger во главе Arsenal|Six goals in Wenger’s 1,000th game in charge of Arsenal
+2014-04-27|Liverpool|league|Ошибка Gerrard резко изменила чемпионскую гонку|Gerrard’s slip changed the title race
+2020-08-23|Paris Saint-Germain|final|Coman забил бывшему клубу и завершил требл|Coman beat his former club to complete the treble

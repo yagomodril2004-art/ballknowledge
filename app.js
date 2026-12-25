@@ -3,13 +3,21 @@ import "@fontsource-variable/unbounded";
 import "./style.css";
 import { colors, graphic } from "./art.js";
 import { copy, descriptions, rules } from "./lang.js";
-import { modes, generate, check, shuffle, label } from "./engine.js";
-import { firstCoach, coachRankings } from "./rankings.js";
+import {
+  modes,
+  generate,
+  check,
+  shuffle,
+  label,
+  nextRound,
+  remember,
+} from "./engine.js";
+import { firstCoach } from "./rankings.js";
 import { index } from "./search.js";
 const $ = (x) => document.querySelector(x),
   root = $("#app"),
   dialog = $("dialog");
-const version = "bk2";
+const version = "bk3";
 const storageKey = "bk1";
 const defaults = () => ({
   en: 0,
@@ -75,19 +83,15 @@ function toast(key) {
 function header() {
   return `<header><nav><button data-act="home" class="brand"><img src="./ball.svg" alt="">Ball<span>Knowledge</span></button><div class="langs">${["RU", "EN"].map((x, i) => btn("lang", x, i, i === s.en ? "active" : "")).join("")}</div>${icon("stats", '<path d="M5 20V10M12 20V4M19 20v-7"/>')}${icon("settings", '<path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>')}${icon("share", '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4M9 13l6 4"/>')}</nav></header>`;
 }
-function resumable(m) {
-  const game = s.active[m];
-  return game && !game.done && game.d === s.d;
-}
 function home() {
   const a = stats("all");
-  return `<main><section class="intro"><div><div class="tag"><i></i>${t("tag")}</div><h1>${t("title")}<em>.</em></h1></div><button class="numbers" data-act="stats">${["games", "wins", "run"].map((k) => `<div><b>${a[k]}</b>${t(k)}</div>`).join("")}</button></section><section class="levels" aria-label="${t("difficulty")}">${[0, 1, 2].map((i) => btn("difficulty", diff(i), i, s.d === i ? "active" : "")).join("")}</section><section class="cards">${modes.map((x, i) => btn("game", `<div style="--c:${colors[i]}"><small>${resumable(i) ? "● " + t("play") : String(i + 1).padStart(2, "0")}</small><h2>${x}</h2><p>${descriptions[i][s.en]}</p><b><svg width="21" height="21" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2"/></svg></b>${graphic(i)}</div>`, i, "card")).join("")}</section></main>`;
+  return `<main><section class="intro"><div><div class="tag"><i></i>${t("tag")}</div><h1>${t("title")}<em>.</em></h1></div><button class="numbers" data-act="stats">${["games", "wins", "run"].map((k) => `<div><b>${a[k]}</b>${t(k)}</div>`).join("")}</button></section><section class="levels" aria-label="${t("difficulty")}">${[0, 1, 2].map((i) => btn("difficulty", diff(i), i, s.d === i ? "active" : "")).join("")}</section><section class="cards">${modes.map((x, i) => btn("game", `<div style="--c:${colors[i]}"><small>${String(i + 1).padStart(2, "0")}</small><h2>${x}</h2><p>${descriptions[i][s.en]}</p><b><svg width="21" height="21" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2"/></svg></b>${graphic(i)}</div>`, i, "card")).join("")}</section></main>`;
 }
 function game() {
   const { m, done, errors, max, hints, found, answers } = r;
   const tries = [2, 4, 8, 9].includes(m);
-  return `<main class="game"><div class="bar">${btn("home", "← " + t("back"))}${btn("rules", "ⓘ " + t("rules"))}</div><h1>${modes[m]}</h1>${m === 0 ? "" : `<p>${descriptions[m][s.en]}</p><div class="bar meter"><span>${diff(r.d)}</span><span>${found.length} / ${answers.length}</span><span>${tries && !done ? t("left") + " " + (max - errors) : t("errors") + " " + errors + (max && !done ? " · " + t("allow") + " " + (max - 1) : "")}</span></div>`}
-${done ? `<section class="result"><h2>${t(done === 1 ? "won" : "lost")}</h2><p>${m === 0 ? "" : t("hints") + " · " + hints + "　"}${t("run")} · ${stats("all").run}</p>${btn("next", t("next"), "", "primary")}${btn("result", t("shareResult"))}</section>` : ""}
+  return `<main class="game"><div class="bar game-nav">${btn("home", "← " + t("back"))}${btn("next", '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 2v6h-6"/></svg>' + t("next"), "", "fresh")}${btn("rules", "ⓘ " + t("rules"))}</div><h1>${modes[m]}</h1>${m === 0 ? "" : `<p>${descriptions[m][s.en]}</p><div class="bar meter"><span>${diff(r.d)}</span><span>${found.length} / ${answers.length}</span><span>${tries && !done ? t("left") + " " + (max - errors) : t("errors") + " " + errors + (max && !done ? " · " + t("allow") + " " + (max - 1) : "")}</span></div>`}
+${done ? `<section class="result"><h2>${t(done === 1 ? "won" : "lost")}</h2><p>${m === 0 ? "" : t("hints") + " · " + hints + "　"}${t("run")} · ${stats("all").run}</p>${btn("result", t("shareResult"))}</section>` : ""}
 <section class="board">${board(r, db, t, s.en, btn, esc)}</section><div class="actions">${done ? btn("next", t("next"), "", "primary") : btn("give", t("give"))}${btn("challenge", t("challenge"))}</div></main>`;
 }
 function render() {
@@ -130,7 +134,7 @@ function modal(k) {
       btn("reset", t("reset"));
   if (k === "rules") html = rules[r.m][s.en];
   if (k === "foot")
-    html = `<p>${t("credit")} · <a href="https://github.com/jfjelstul/worldcup">The Fjelstul World Cup Database</a> © 2023 Joshua C. Fjelstul, Ph.D. · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://github.com/openfootball/clubs">OpenFootball CC0</a></p><a href="./manrope.txt">Manrope</a> · <a href="./unbounded.txt">Unbounded</a> · OFL · <a href="./flags/LICENSE.txt">flag-icons MIT</a>`;
+    html = `<p>${t("credit")} · <a href="https://github.com/jfjelstul/worldcup">The Fjelstul World Cup Database</a> © 2023 Joshua C. Fjelstul, Ph.D. · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://github.com/openfootball/clubs">OpenFootball CC0</a></p><a href="./manrope.txt">Manrope</a> · <a href="./unbounded.txt">Unbounded</a> · OFL · <a href="./flags/LICENSE.txt">flag-icons MIT</a><p><a href="./credits.html">${t("media")}</a></p><p><a href="https://github.com/dcaribou/transfermarkt-datasets">Transfermarkt datasets</a> · <a href="https://github.com/statsbomb/open-data"><img width="112" height="28" src="./statsbomb.jpg" alt="StatsBomb Open Data" loading="lazy"></a> · <a href="https://github.com/yagomodril2004-art/ballknowledge/blob/main/SOURCES.md">${t("foot")}</a></p>`;
   if (k === "stats") {
     const a = stats("all");
     html =
@@ -186,7 +190,7 @@ let loading;
 async function load() {
   if (!loading)
     loading = Promise.all([
-      fetch("./db.json?v=2").then((x) => x.json()),
+      fetch("./db.json?v=3").then((x) => x.json()),
       import("./board.js"),
     ]).then(([data, mod]) => {
       db = data;
@@ -194,45 +198,8 @@ async function load() {
     });
   return loading;
 }
-function fresh(m) {
-  const past = (s.recent[m] ??= []);
-  // Lead with the two coach questions and reintroduce them after the recent list rotates.
-  const nextCoach =
-    m === 0
-      ? coachRankings.findIndex(
-          (q) => !past.includes(JSON.stringify(q.slice(0, 3))),
-        )
-      : -1;
-  let a, key;
-  for (let i = 0; i < 64; i++) {
-    a = generate(
-      db,
-      m,
-      nextCoach >= 0
-        ? firstCoach + nextCoach
-        : crypto.getRandomValues(new Uint32Array(1))[0],
-      s.d,
-      s.n,
-    );
-    key = JSON.stringify(
-      m >= 8
-        ? a.person
-        : m === 1
-          ? a.groups.map((g) => g.label).sort()
-          : m === 6 || m === 7
-            ? a.q.map((x) => x[0]).sort()
-            : m === 2
-              ? a.q[0]
-              : a.q.slice(0, 3),
-    );
-    if (!past.includes(key)) break;
-  }
-  past.unshift(key);
-  past.length = Math.min(
-    past.length,
-    m === 4 ? 5 : m === 9 ? 3 : m === 3 ? 7 : m >= 8 ? 12 : 15,
-  );
-  return a;
+function fresh(m, n = s.n) {
+  return nextRound(db, s.recent, m, s.d, n);
 }
 function navigate(a) {
   r = a;
@@ -242,33 +209,42 @@ function navigate(a) {
   scrollTo(0, 0);
 }
 async function route() {
-  const h = location.hash.slice(1);
+  let h = location.hash.slice(1);
+  // Only legacy fixtures whose exact mapping is still guaranteed are migrated.
+  const legacy = h.match(/^bk2-([04])-(\d{1,10})-([012])-([13])$/);
+  if (
+    legacy &&
+    (legacy[1] === "4" || [firstCoach, firstCoach + 1].includes(+legacy[2]))
+  ) {
+    h = [
+      version,
+      legacy[1],
+      legacy[1] === "4" ? +legacy[2] % 6 : legacy[2],
+      legacy[3],
+      legacy[4],
+    ].join("-");
+    history.replaceState(null, "", "#" + h);
+  }
   if (!h) {
     r = null;
     render();
     return;
   }
-  if (!/^bk2-[0-9]-\d{1,10}-[012]-[13]$/.test(h)) {
+  if (!/^bk3-[0-9]-\d{1,10}-[012]-[13]$/.test(h)) {
     navigate(null);
     toast("old");
     return;
   }
   const [, m, seed, d, n] = h.split("-").map(Number);
   await load();
+  if (location.hash !== "#" + h) return;
   r =
     s.active[m] && hash(s.active[m]) === h
       ? s.active[m]
       : JSON.parse(localStorage.getItem(h) || "null") ||
         generate(db, m, seed, d, n);
   s.active[m] = r;
-  if (m === 0 && r.q[4]) {
-    // A direct challenge should also count as recent when picking its successor.
-    const key = JSON.stringify(r.q.slice(0, 3));
-    s.recent[0] = [
-      key,
-      ...(s.recent[0] ?? []).filter((item) => item !== key),
-    ].slice(0, 15);
-  }
+  remember(s.recent, r);
   render();
 }
 function finish() {
@@ -368,7 +344,7 @@ document.addEventListener("click", async (e) => {
         el.disabled = true;
         await load();
       }
-      navigate(resumable(i) ? s.active[i] : fresh(i));
+      if (el.isConnected) navigate(fresh(i));
     } catch (err) {
       console.error(err);
       loading = null;
@@ -378,7 +354,7 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (!r) return;
-  if (a === "next" || a === "pass") return navigate(fresh(r.m));
+  if (a === "next" || a === "pass") return navigate(fresh(r.m, r.n));
   if (r.done) return;
   if (a === "give") {
     r.done = -1;
@@ -393,7 +369,11 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (a === "pick") return answer(v);
-  if (a === "skip" || a === "hint") r.hints++;
+  if (
+    (a === "skip" && r.errors + r.hints < 4) ||
+    (a === "hint" && r.errors === 4 && !r.hints)
+  )
+    r.hints++;
   if (a === "clear") r.sel = [];
   if (a === "select") {
     if (r.sel.includes(v)) r.sel = r.sel.filter((x) => x !== v);
@@ -427,6 +407,14 @@ document.addEventListener("click", async (e) => {
     );
   render();
 });
+document.addEventListener(
+  "error",
+  (event) => {
+    const img = event.target;
+    if (img.matches?.(".avatar img, .badge img")) img.remove();
+  },
+  true,
+);
 const indexes = {};
 let cursor = -1;
 document.addEventListener("input", (e) => {

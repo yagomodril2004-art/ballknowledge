@@ -1,26 +1,38 @@
+import { pictures } from "./media.js";
 import { positions } from "./lang.js";
 import { question, flagCode } from "./rankings.js";
 import { club } from "./engine.js";
 export function board(r, db, t, en, btn, esc) {
   const { m, q, answers, found, order, sel, done, errors } = r;
-  const name = (id) => esc(db.players[id]);
+  const { person, teams } = pictures(db, esc, en);
+  const name = (id) => person(db.players[id]);
   const reveal = (id) => done || found.includes(id);
   const who = (id) => (found.includes(id) ? "yes" : done ? "answer" : "");
   const line = (a, b, c = "") =>
     `<div class="line ${c}"><span>${a}</span><strong>${b}</strong></div>`;
   const title = (x) => "<h2>" + x + "</h2>";
   const list = (a) => a.join("");
-  const team = (x) => x[1] + " · " + x[2] + " · " + t("wc") + " · " + t(x[3]);
+  const team = (x) =>
+    teams(x[1]) +
+    " · " +
+    x[2] +
+    " · " +
+    t(x[6]) +
+    (x[6] === "Euro" && x[2].startsWith("2021") ? " 2020" : "") +
+    " · " +
+    t(x[3]) +
+    (done ? " · " + x[5] + "<br>" + teams(x[7][en]) : "");
   const search = () =>
     done
       ? ""
       : `<div class="search"><input autocomplete="off" aria-label="${t(m === 8 ? "club" : "search")}" placeholder="⌕　${t(m === 8 ? "club" : "search")}…" id="query"><div id="options"></div></div>`;
   const step = (x) =>
-    esc(club(x)) + (x.includes("*") ? " <small>" + t("loan") + "</small>" : "");
+    teams(club(x)) +
+    (x.includes("*") ? " <small>" + t("loan") + "</small>" : "");
   switch (m) {
     case 0:
       return (
-        title(question(q, en)) +
+        title(teams(question(q, en))) +
         search() +
         '<ol class="ranking">' +
         list(
@@ -34,9 +46,11 @@ export function board(r, db, t, en, btn, esc) {
     case 1:
       return (
         list(
-          r.groups.map(({ ids, label }, i) =>
-            reveal(i) ? line(label, ids.map(name).join(" · "), who(i)) : "",
-          ),
+          r.groups.map(({ ids, label, index }, i) => {
+            if (!reveal(i)) return "";
+            const rule = db.criteria[index];
+            return `<section class="solved ${who(i)}"><h3>${teams(label[en])}</h3><div>${ids.map((id) => `<div>${name(id)}<small>${teams(rule.proof[id])}</small></div>`).join("")}</div></section>`;
+          }),
         ) +
         (done
           ? ""
@@ -60,11 +74,14 @@ export function board(r, db, t, en, btn, esc) {
       return (
         (done ? title(name(q[0])) : search()) +
         list(
-          q[1].map(([id, why], i) =>
+          q[1].map(([id, side, date, , , comp], i) =>
             line(
               i + 1,
               done || i <= errors + r.hints
-                ? name(id) + (done ? " · " + why : "")
+                ? name(id) +
+                    (done
+                      ? `<small class="proof">${t(comp === "WC" ? "national" : "clubLink")} · ${teams(side)} · ${date}</small>`
+                      : "")
                 : "?",
             ),
           ),
@@ -73,7 +90,7 @@ export function board(r, db, t, en, btn, esc) {
       );
     case 3:
       return (
-        title(t("line") + " · " + q[0]) +
+        title(t("line") + " · " + teams(q[0])) +
         "<p>" +
         team(q) +
         '</p><div class="grid two">' +
@@ -98,9 +115,16 @@ export function board(r, db, t, en, btn, esc) {
       return (
         (done ? title(name(q[0]) + " · " + q[4]) : "") +
         `<video controls muted playsinline loop preload="auto" src="./${r.index}.mp4"></video><p>${t("video")}</p>` +
-        (done || r.hints ? title(q[1] + " · " + q[2]) : "") +
+        (done || r.hints ? title(teams(q[1]) + " · " + q[2]) : "") +
         (done
-          ? t("wc") + " · " + q[3]
+          ? t(q[5]) +
+            " · " +
+            t(q[7]) +
+            " · " +
+            q[3] +
+            "<p>" +
+            teams(q[6][en]) +
+            "</p>"
           : '<section id="ready" hidden>' +
             search() +
             (errors === 4 && !r.hints ? btn("hint", t("hint")) : "") +
@@ -128,7 +152,7 @@ export function board(r, db, t, en, btn, esc) {
               .map((i) => btn("hide", i, i, r.n === i ? "active" : ""))
               .join("") +
             "</div>") +
-        title(q[0]) +
+        title(teams(q[0])) +
         "<p>" +
         team(q) +
         "</p>" +
@@ -160,7 +184,9 @@ export function board(r, db, t, en, btn, esc) {
         title(t(m === 6 ? "teams" : "coach")) +
         list(
           q.map(([a, b, c], i) =>
-            reveal(i) ? line(a + " + " + b, c, who(i)) : "",
+            reveal(i)
+              ? line(person(a) + " + " + person(b), teams(c), who(i))
+              : "",
           ),
         ) +
         (done
@@ -176,7 +202,7 @@ export function board(r, db, t, en, btn, esc) {
                       .map((i) =>
                         btn(
                           "pair",
-                          q[i][s],
+                          person(q[i][s]),
                           s + "-" + i,
                           sel[s] === i ? "active" : "",
                         ),
@@ -189,7 +215,7 @@ export function board(r, db, t, en, btn, esc) {
       );
     case 8:
       return (
-        title(done || errors >= 2 ? r.person : "?") +
+        title(done || errors >= 2 ? person(r.person) : "?") +
         "<p>" +
         t("part") +
         "</p>" +
@@ -207,7 +233,7 @@ export function board(r, db, t, en, btn, esc) {
       );
     case 9:
       return (
-        title(r.person) +
+        title(person(r.person)) +
         (r.fragment ? "<p>" + t("part") + "</p>" : "") +
         list(
           (done ? answers : order).map(

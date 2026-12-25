@@ -4,14 +4,15 @@
   "description": "Football trivia games for true football fans",
   "main": "index.js",
   "scripts": {
-    "test": "node tools/test.js",
+    "test": "node tools/test.js && node tools/audit.js",
     "dev": "vite",
     "build": "vite build --base=./ && python tools/cache.py",
     "preview": "vite preview",
     "data:import": "bash tools/import.sh",
-    "data:validate": "node tools/test.js",
+    "data:validate": "npm test",
     "data:build": "npm run data:import",
-    "test:e2e": "python tools/browser.py && python tools/scenarios.py"
+    "test:e2e": "python tools/easy_ui.py && python tools/reentry.py && python tools/solutions.py && python tools/scenarios.py && python tools/browser.py && python tools/portable.py",
+    "audit:report": "node tools/audit.js --write"
   },
   "repository": {
     "type": "git",
