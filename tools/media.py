@@ -1,4 +1,4 @@
-"""Reproducible, fail-closed Commons importer. Only consume Wikidata P18/P154 claims."""
+"""Import attributed Commons thumbnails. Discovery candidates are kept separate for manual review."""
 
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
@@ -82,7 +82,7 @@ def clean(value):
     return " ".join(unescape(re.sub("<[^>]+>", " ", value)).split())
 
 
-def download(info, subject):
+def download(info, subject, candidate=None):
     name, q, kind = subject
     if not re.fullmatch("Q[0-9]+", q):
         return
@@ -132,8 +132,9 @@ def download(info, subject):
         return
     img = ImageOps.exif_transpose(img).convert("RGBA")
     img.thumbnail((160, 160) if kind else (220, 330))
-    img.save(out / (q + ".webp"), quality=85)
-    result[name] = dict(
+    filename = candidate or q
+    img.save(out / (filename + ".webp"), quality=85)
+    entry = dict(
         id=q,
         club=kind,
         file=info["descriptionurl"],
@@ -143,6 +144,9 @@ def download(info, subject):
         credit=attr("Attribution"),
     )
     print(name, q, license, flush=True)
+    if candidate:
+        return entry
+    result[name] = entry
 
 
 errors = []
@@ -278,44 +282,141 @@ def alternative():
                         yield "File:" + image.replace("_", " "), (name, q, 0)
 
 
-todo = dict(alternative())
-todo.update(redirects())
-todo.update(articles())
-summary["wiki"] = len(todo)
-wd = dict(sources())
-summary["wikidata"] = len(wd)
-todo.update(wd)
-summary["claims"] = todo
-summary["files"] = {}
-summary["errors"] = errors
-print("Claims", len(todo))
-for chunk in batch(list(todo), 15):
-    data = api(
-        "commons.wikimedia.org",
-        action="query",
-        titles="|".join(chunk),
-        prop="imageinfo",
-        iiprop="url|extmetadata|size",
-        iiextmetadatafilter="LicenseShortName|LicenseUrl|Artist|Attribution|Restrictions",
-        iiurlwidth=250,
+def update():
+    todo = dict(alternative())
+    todo.update(redirects())
+    todo.update(articles())
+    summary["wiki"] = len(todo)
+    wd = dict(sources())
+    summary["wikidata"] = len(wd)
+    todo.update(wd)
+    summary["claims"] = todo
+    summary["files"] = {}
+    summary["errors"] = errors
+    print("Claims", len(todo))
+    for chunk in batch(list(todo), 15):
+        data = api(
+            "commons.wikimedia.org",
+            action="query",
+            titles="|".join(chunk),
+            prop="imageinfo",
+            iiprop="url|extmetadata|size",
+            iiextmetadatafilter="LicenseShortName|LicenseUrl|Artist|Attribution|Restrictions",
+            iiurlwidth=250,
+        )
+        for page in data.get("query", {}).get("pages", {}).values():
+            summary["files"][page["title"]] = [
+                page.get("imageinfo", [{}])[0]
+                .get("extmetadata", {})
+                .get(k, {})
+                .get("value", "")
+                for k in ("LicenseShortName", "LicenseUrl")
+            ]
+            if (
+                page["title"] in todo
+                and "imageinfo" in page
+                and todo[page["title"]][0] not in result
+            ):
+                try:
+                    download(page["imageinfo"][0], todo[page["title"]])
+                except Exception as err:
+                    errors.append(str(err)[:120])
+        (out / "credits.json").write_text(
+            json.dumps(result, ensure_ascii=False, indent=1)
+        )
+    print("Imported", len(result))
+    (out / "review.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
+
+
+def discover():
+    # Keep search results separate. A match in a title is not proof of identity.
+    subjects = json.loads(Path("tools/subjects.json").read_text())
+    review = {}
+    seen = set()
+    for kind, group in enumerate(subjects):
+        names = {
+            title: name
+            for name, title in group.items()
+            if name not in skip
+            and (kind or name in {"Nicolas Anelka", "Matteo Politano"})
+        }
+        for chunk in batch(list(names), 30):
+            pages = api(
+                "en.wikipedia.org",
+                action="query",
+                titles="|".join(chunk),
+                redirects=1,
+                prop="pageprops",
+                ppprop="wikibase_item|disambiguation",
+            ).get("query", {})
+            redirects = {x["to"]: x["from"] for x in pages.get("redirects", [])}
+            for p in pages.get("pages", {}).values():
+                props = p.get("pageprops", {})
+                identity = props.get("wikibase_item")
+                title = redirects.get(p["title"], p["title"])
+                if not identity or "disambiguation" in props or title not in names:
+                    continue
+                name = names[title]
+                term = {
+                    "Barcelona": "FC Barcelona",
+                    "Lyon": "Olympique Lyonnais",
+                    "Monaco": "AS Monaco",
+                    "Atlético Madrid": "Atlético de Madrid",
+                    "Salzburg": "Red Bull Salzburg",
+                    "Ajax": "AFC Ajax",
+                    "Paris Saint-Germain": "Paris Saint-Germain",
+                }.get(name, name)
+                search = f'intitle:"{term}"'
+                if kind:
+                    search += " filetype:drawing -intitle:Kit"
+                found = (
+                    api(
+                        "commons.wikimedia.org",
+                        action="query",
+                        generator="search",
+                        gsrsearch=search,
+                        gsrnamespace=6,
+                        gsrlimit=25,
+                        prop="imageinfo",
+                        iiprop="url|extmetadata|size",
+                        iiextmetadatafilter="LicenseShortName|LicenseUrl|Artist|Attribution|Restrictions",
+                        iiurlwidth=250,
+                    )
+                    .get("query", {})
+                    .get("pages", {})
+                )
+                limit = 5 if kind else 8
+                for file in sorted(found.values(), key=lambda p: p["index"]):
+                    if limit == 0:
+                        break
+                    key = "candidate-" + str(file["pageid"])
+                    if key in seen or not file.get("imageinfo"):
+                        continue
+                    if kind and not re.search(
+                        r"logo|crest|badge|escudo|emblem|shield|blason|insignia|wordmark|wappen|coat of arms|symbol|signet|mark|scudetto|escut|19[0-5]",
+                        file["title"],
+                        re.I,
+                    ):
+                        continue
+                    seen.add(key)
+                    try:
+                        entry = download(
+                            file["imageinfo"][0], (name, identity, kind), key
+                        )
+                        if entry:
+                            review[key] = [name, entry]
+                            limit -= 1
+                    except Exception as err:
+                        print("Skipping", key, str(err)[:80])
+    (out / "candidates.json").write_text(
+        json.dumps(review, ensure_ascii=False, indent=1)
     )
-    for page in data.get("query", {}).get("pages", {}).values():
-        summary["files"][page["title"]] = [
-            page.get("imageinfo", [{}])[0]
-            .get("extmetadata", {})
-            .get(k, {})
-            .get("value", "")
-            for k in ("LicenseShortName", "LicenseUrl")
-        ]
-        if (
-            page["title"] in todo
-            and "imageinfo" in page
-            and todo[page["title"]][0] not in result
-        ):
-            try:
-                download(page["imageinfo"][0], todo[page["title"]])
-            except Exception as err:
-                errors.append(str(err)[:120])
-    (out / "credits.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
-print("Imported", len(result))
-(out / "review.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    import sys
+
+    if "--discover" in sys.argv:
+        discover()
+    else:
+        update()
