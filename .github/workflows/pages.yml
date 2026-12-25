@@ -20,7 +20,7 @@ jobs:
         run: |
           curl -fsS --retry 4 --retry-all-errors "$BASE_URL" -o /tmp/home.html
           grep -q '<title>BallKnowledge</title>' /tmp/home.html
-          for file in db.json ball.svg credits.html media/credits.json media/Q615.webp media/Q11571.webp {0..19}.mp4; do
+          for file in db.json ball.svg credits.html media/credits.json media/Q615.webp media/Q11571.webp media/Q1939.webp media/Q6789694.webp media/Q8682.webp media/Q9617.webp {0..19}.mp4; do
             curl -fsS --retry 3 "$BASE_URL$file" -o /tmp/remote-file
             cmp "public/$file" /tmp/remote-file
           done

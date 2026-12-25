@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { writeFileSync, existsSync } from "node:fs";
 import db from "../public/db.json" with { type: "json" };
 import images from "../public/media/credits.json" with { type: "json" };
+import assets from "../assets.json" with { type: "json" };
+import frames from "../portraits.json" with { type: "json" };
 import tm from "../data/club-facts.json" with { type: "json" };
 import {
   bankFor,
@@ -114,7 +116,13 @@ for (const [target, clues] of db.links) {
   );
 }
 assert.equal(over, 0);
-for (const meta of Object.values(images)) {
+assert.equal(Object.keys(images).length, Object.keys(assets).length);
+for (const [subject, meta] of Object.entries(images)) {
+  assert.equal(assets[subject], meta.id);
+  if (!meta.club && frames[meta.id]) {
+    const [w, x, y] = frames[meta.id];
+    assert(w >= 100 && x <= 0 && y <= 0 && w + x >= 99.8, subject);
+  }
   assert(
     meta.artist &&
       meta.license &&
@@ -298,6 +306,34 @@ const mixed = runs[2].filter((r) => clubs(r).length === 4).length;
 line(
   `В банке ${db.links.length} заданий и ${new Set(db.links.map((r) => r[0])).size} целей. В серии 5+0 — ${100 - mixed}, 4+1 — ${mixed}. Нарушений ограничения на сборную во всём банке — ${over}. Разных клубов в серии — ${new Set(runs[2].flatMap(clubs)).size}. Количество клубов на пятёрку и частота — ${summary(runs[2].map((r) => new Set(clubs(r)).size))}. Пересечение проверено в пределах графа известных выходов на поле.`,
 );
+line(
+  "Дополнительная проверка Link на каждом уровне. По 1 000 показов с начальным состоянием генератора 311, 312 и 313. Проверены повторы цели подряд и повтор задания среди последних 30 показов.",
+);
+table(
+  [
+    "Уровень",
+    "5 + 0",
+    "4 + 1",
+    "Повторов цели подряд",
+    "Повторов задания за 30 показов",
+  ],
+  ["Лёгкий", "Средний", "Эксперт"].map((label, d) => {
+    const history = {},
+      random = randomSource(311 + d);
+    let mixed = 0;
+    const recent = [];
+    for (let i = 0; i < 1000; i++) {
+      const r = nextRound(db, history, 2, d, 1, random);
+      mixed += Number(clubs(r).length === 4);
+      assert(!recent.some((x) => x.key === r.key));
+      assert.notEqual(recent[0]?.topic, r.topic);
+      recent.unshift(r);
+      if (recent.length > 30) recent.pop();
+    }
+    assert(mixed >= 175 && mixed <= 225);
+    return [label, 1000 - mixed, mixed, 0, 0];
+  }),
+);
 for (const r of [
   generate(db, 2, 0, 0),
   ...runs[2].filter((r) => clubs(r).length === 5).slice(0, 3),
@@ -350,7 +386,7 @@ table(
   ].map(([k, a]) => [k, a.filter((x) => images[x]).length, a.length]),
 );
 line(
-  "Здесь учтены только локальные файлы с подтверждённым источником. Клубная графика включает официальные словесные знаки и исторические версии. Заглушки в числителе отсутствуют. [Авторы и лицензии](https://yagomodril2004-art.github.io/ballknowledge/credits.html).",
+  "Здесь учтены только локальные файлы с подтверждённым источником. Клубная графика включает словесные знаки, исторические версии (в том числе Real Madrid и Arsenal) и упрощённые изображения (Paris Saint-Germain). Заглушки в числителе отсутствуют. [Авторы и лицензии](https://yagomodril2004-art.github.io/ballknowledge/credits.html).",
 );
 if (process.argv.includes("--write")) {
   writeFileSync("REPORT.md", output.join("\n"));

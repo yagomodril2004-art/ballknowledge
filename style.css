@@ -847,6 +847,11 @@ dialog .bar {
 .badge:has(img)::before {
   display: none;
 }
+.avatar img.portrait {
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
 .badge img {
   object-fit: contain;
   object-position: center;

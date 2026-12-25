@@ -1,4 +1,5 @@
 import media from "./assets.json" with { type: "json" };
+import portraits from "./portraits.json" with { type: "json" };
 const countries = {
   "Saudi Arabia": "Саудовская Аравия",
   "United States": "США",
@@ -51,7 +52,11 @@ const countries = {
 export function pictures(db, esc, en) {
   function image(name, club = false) {
     const id = media[name];
-    return `<i class="${club ? "badge" : "avatar"}" aria-hidden="true">${id ? `<img alt="" loading="lazy" decoding="async" width="48" height="48" src="./media/${id}.webp">` : ""}</i>`;
+    const frame = !club && portraits[id];
+    const crop = frame
+      ? ` class="portrait" style="width:${frame[0]}%;left:${frame[1]}%;top:${frame[2]}%"`
+      : "";
+    return `<i class="${club ? "badge" : "avatar"}" aria-hidden="true">${id ? `<img${crop} alt="" loading="lazy" decoding="async" width="48" height="48" src="./media/${id}.webp">` : ""}</i>`;
   }
   const person = (name) => image(name) + esc(name);
   const pattern = new RegExp(
