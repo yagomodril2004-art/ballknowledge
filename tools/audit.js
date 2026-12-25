@@ -1,3 +1,4 @@
+import { question } from "../rankings.js";
 import assert from "node:assert/strict";
 import { writeFileSync, existsSync } from "node:fs";
 import db from "../public/db.json" with { type: "json" };
@@ -9,12 +10,13 @@ import {
   bankFor,
   nextRound,
   modes,
+  modeIds,
   randomSource,
   generate,
   club,
   check,
 } from "../engine.js";
-import { paths, pairs, beginnerPairs } from "../catalog.js";
+import { paths, pairs, conflicts } from "../catalog.js";
 const name = (p) => db.players[p] || p;
 const count = (arr) => {
   const c = new Map();
@@ -27,7 +29,7 @@ const summary = (arr, n) =>
     .map(([v, i]) => v + " × " + i)
     .join(", ");
 const url = (r) =>
-  "https://yagomodril2004-art.github.io/ballknowledge/play.html#bk3-" +
+  "https://yagomodril2004-art.github.io/ballknowledge/play.html#bk4-" +
   [r.m, r.seed, r.d, r.n].join("-");
 const output = [];
 const line = (s) => output.push(s, "");
@@ -136,15 +138,13 @@ for (const mode of [6, 7])
     for (const { q } of bankFor(db, mode, d))
       for (const [p, b] of q)
         for (const [, alt] of q)
-          if (alt !== b) assert(!db.cross[p]?.includes(alt));
+          if (alt !== b) assert(!conflicts[p]?.includes(alt));
   }
 let repeat = generate(db, 1, 11);
 const wrong = [...repeat.groups[0].ids.slice(0, 3), repeat.groups[1].ids[0]];
 assert.equal(check(repeat, wrong), "one");
 assert.equal(check(repeat, wrong.reverse()), "repeat");
 assert.equal(repeat.errors, 1);
-for (const [i, x] of db.clips.entries())
-  assert(x[6].every(Boolean) && existsSync("public/" + i + ".mp4"));
 const runs = [],
   report = [],
   detail = {};
@@ -164,15 +164,15 @@ const themes = (m, r) => {
     return [{ "Premier League": "PL", "La Liga": "Liga" }[r.q[5]] || r.q[5]];
   if (m === 1) return r.groups.map((g) => db.criteria[g.index].family);
   if (m === 2) return [r.q[1].some((x) => x.at(-1) === "WC") ? "4+1" : "5+0"];
-  if (m <= 5) return [r.q[m === 4 ? 5 : 6]];
+  if (m <= 5) return [r.q[6]];
   if (m <= 7) return r.q.map((x) => x[2].split(/ \d{4}/)[0]);
   return [m === 8 ? club(r.q[r.index]) : r.person];
 };
 line("# BallKnowledge · контрольный прогон");
 line(
-  "По 100 последовательных показов через тот же выборщик, что и в меню. Лёгкий уровень, начальное состояние генератора 301 плюс номер режима с нуля. Для Missing Players выполнены две серии. История заполнена при показе. Уникальность считается по составу задания, порядок карточек не учитывается.",
+  "По 100 последовательных показов через тот же выборщик, что и в меню. Лёгкий уровень, начальное состояние генератора 301 плюс постоянный ID режима. Для Missing Players выполнены две серии. История заполнена при показе. Уникальность считается по составу задания, порядок карточек не учитывается.",
 );
-for (let m = 0; m < 10; m++)
+for (const m of modeIds)
   for (const n of m === 5 ? [1, 3] : [1]) {
     const history = {},
       rand = randomSource(301 + m);
@@ -186,16 +186,14 @@ for (let m = 0; m < 10; m++)
       if (bank.length > 30)
         assert(!rounds.slice(-30).some((x) => x.key === r.key));
       assert.notEqual(rounds.at(-1)?.key, r.key);
-      if (m === 4)
-        assert(
-          !rounds.slice(i - (i % bank.length)).some((x) => x.key === r.key),
-        );
       if ([0, 2, 3, 5, 8, 9].includes(m))
         assert.notEqual(rounds.at(-1)?.topic, r.topic, modes[m]);
       assert.deepEqual(
         JSON.parse(JSON.stringify(r)),
         JSON.parse(JSON.stringify(generate(db, m, r.seed, r.d, n))),
       );
+      if (m === 1 && rounds.length && themes(m, r).includes("GOAL_RECORD"))
+        assert(!themes(m, rounds.at(-1)).includes("GOAL_RECORD"));
       rounds.push(r);
       topics.push(...themes(m, r));
       people.push(
@@ -248,11 +246,11 @@ table(
   report,
 );
 line(
-  "В столбце тем учитывается клуб или предмет рейтинга, набор признаков, цель Link, матч, автор гола, набор пар или карьера. Варианты скрытых игроков считаются отдельно. В банках разных уровней есть пересечения. Складывать их размеры нельзя.",
+  "В столбце тем учитывается клуб или предмет рейтинга, набор признаков, цель Link, матч, набор пар или карьера. Варианты скрытых игроков считаются отдельно. В банках разных уровней есть пересечения. Складывать их размеры нельзя.",
 );
 line("## Темы, периоды и частота");
 line(
-  "Первые пять тем и три частых участника в каждом режиме. Для составов считаются все 11 игроков. В парах учитываются обе колонки. В рейтингах используется начало периода. Для групп, связей, пар и карьер считаются датированные факты, поэтому сумма бывает больше ста. Ранние даты относятся к ЧМ-1998 и этапам карьеры. Полная выборка находится в [audit.json](data/audit.json).",
+  "Первые пять тем и три частых участника в каждом режиме. Для составов считаются все 11 игроков. В парах учитываются обе колонки. В рейтингах используется начало периода. Для групп, связей, пар и карьер считаются датированные факты, поэтому сумма бывает больше ста. Ранние даты относятся к ЧМ-1998, победителям «Золотого мяча» и этапам карьеры. Полная выборка находится в [audit.json](data/audit.json).",
 );
 table(
   ["Режим", "Темы", "Периоды", "Участники"],
@@ -263,6 +261,62 @@ table(
     ),
   ]),
 );
+line("## Top 10");
+line(
+  "В активном наборе 39 тематических десяток и два клубных рейтинга тренеров. Вопрос о двух трофеях открывается первым. В заданиях с повторными победителями год обозначает последнюю победу за указанный период. У составов и серий пенальти места служат номерами строк.",
+);
+table(
+  ["Задание", "Тема"],
+  bankFor(db, 0).map(({ q }, seed) => [
+    "[" +
+      question(q, 0) +
+      "](https://yagomodril2004-art.github.io/ballknowledge/play.html#bk4-0-" +
+      seed +
+      "-0-1)",
+    q[4] ? "coach" : q[5],
+  ]),
+);
+line("## Неожиданные пары");
+for (const [i, rows] of pairs.entries()) {
+  const m = 6 + i;
+  const seen = new Set(
+    runs[m].flatMap((r) => r.q.map(([a, b]) => a + "|" + b)),
+  );
+  const repeats = runs[m]
+    .slice(1)
+    .filter((r, j) =>
+      r.people.some((p) => runs[m][j].people.includes(p)),
+    ).length;
+  line(
+    "### [" +
+      modes[m] +
+      "](https://yagomodril2004-art.github.io/ballknowledge/play.html#bk4-" +
+      m +
+      "-3600-0-1)",
+  );
+  line(
+    "В 100 партиях показано " +
+      seen.size +
+      " из " +
+      rows.length +
+      " разных связей. Раунды с повтором участника предыдущей игры — " +
+      repeats +
+      ". В каждой сетке пять разных клубов. Для каждой связи указан один подтверждающий матч.",
+  );
+  table(
+    ["Игрок", i ? "Тренер" : "Одноклубник", "Команда и дата", "Протокол"],
+    rows.map(([a, b, e, id]) => [
+      a,
+      b,
+      e,
+      "[" +
+        id +
+        "](https://www.transfermarkt.com/spielbericht/index/spielbericht/" +
+        id +
+        ")",
+    ]),
+  );
+}
 line("## Connections");
 line(
   `Проверены все ${db.boards.length} сеток. В них использовано ${used.size} из ${db.criteria.length} признаков. Повтор семейств в одной сетке — ${invalid}. Несколько групп по матчам — ${multi}. Неоднозначные разбиения по каталогу — ${ambiguous}. Для каждой сетки проверены пересечения со всеми критериями, затем независимый перебор разбиений по битовым маскам. На поле всегда ровно четыре подходящие четвёрки.`,
@@ -361,9 +415,7 @@ for (const r of [
 }
 line("## Реальные изображения");
 const pool = Object.values(db.players);
-const coaches = [
-  ...new Set([...pairs[1], ...beginnerPairs[1]].map((x) => x[1])),
-];
+const coaches = [...new Set([...pairs[1]].map((x) => x[1]))];
 const shownClubs = [
   ...new Set([
     ...paths.flatMap((x) => x.slice(1).map(club)),

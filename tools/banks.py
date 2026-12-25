@@ -16,6 +16,9 @@ def connections(criteria, levels, rng, limit=1200):
         families = [rng.choice(list(choices[d])) for d in (1, 2, 2, 3)]
         if len(set(families)) != 4:
             continue
+        # Leave more space for career, award and achievement clues.
+        if "GOAL_RECORD" in families and rng.random() < 0.72:
+            continue
         plan = [rng.choice(choices[d][f]) for d, f in zip((1, 2, 2, 3), families)]
         groups = []
         board = set()

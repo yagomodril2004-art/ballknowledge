@@ -26,7 +26,7 @@ const art = [
     ring(53, 70, 44, 76) +
     "</g>",
   shirt("?", 36, 29, "url(#grad3)"),
-  '<rect x="12" y="29" width="129" height="96" rx="21" fill="url(#grad4)"/><rect x="22" y="39" width="109" height="76" rx="14" fill="#0c3835"/><path d="M66 54L100 77 66 99Z" fill="#80ffbc"/><path d="M35 107H116" stroke="#5daa86" stroke-width="3"/><circle cx="70" cy="107" r="4" fill="white"/>',
+  null,
   '<rect x="29" y="8" width="93" height="134" rx="9" fill="#345caa" stroke="#98caff" stroke-width="3"/><path d="M28 73H122M49 9V32H102V9M49 141V117H102V141" stroke="#98caff" stroke-width="3" fill="none"/><circle cx="75" cy="73" r="18" fill="none" stroke="#98caff" stroke-width="3"/>' +
     [
       [51, 45],

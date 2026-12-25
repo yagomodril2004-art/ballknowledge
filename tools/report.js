@@ -1,15 +1,14 @@
-import { pairs, paths, beginnerPairs } from "../catalog.js";
+import { pairs, paths } from "../catalog.js";
 import { bankFor, club, modes } from "../engine.js";
 import assert from "node:assert/strict";
 import db from "../public/db.json" with { type: "json" };
-for (const [level, pools] of [beginnerPairs, pairs].entries())
-  for (const [i, pool] of pools.entries())
-    console.log(
-      modes[6 + i],
-      pool.length,
-      "pairs, playable boards",
-      bankFor(db, 6 + i, level).length,
-    );
+for (const [i, pool] of pairs.entries())
+  console.log(
+    modes[6 + i],
+    pool.length,
+    "pairs, playable boards",
+    bankFor(db, 6 + i, 0).length,
+  );
 for (const [p, ...steps] of paths) {
   assert(steps.length >= 3);
   assert(

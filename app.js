@@ -5,6 +5,7 @@ import { colors, graphic } from "./art.js";
 import { copy, descriptions, rules } from "./lang.js";
 import {
   modes,
+  modeIds,
   generate,
   check,
   shuffle,
@@ -17,7 +18,7 @@ import { index } from "./search.js";
 const $ = (x) => document.querySelector(x),
   root = $("#app"),
   dialog = $("dialog");
-const version = "bk3";
+const version = "bk4";
 const storageKey = "bk1";
 const defaults = () => ({
   en: 0,
@@ -42,7 +43,9 @@ if (s.edition !== version) {
     en: s.en,
     motion: s.motion,
     stats: s.stats,
-    history: s.history,
+    history: s.history.filter((x) => modeIds.includes(x.m)),
+    d: s.d ?? 0,
+    n: s.n ?? 1,
   };
 }
 const save = () => localStorage.setItem(storageKey, JSON.stringify(s));
@@ -85,11 +88,11 @@ function header() {
 }
 function home() {
   const a = stats("all");
-  return `<main><section class="intro"><div><div class="tag"><i></i>${t("tag")}</div><h1>${t("title")}<em>.</em></h1></div><button class="numbers" data-act="stats">${["games", "wins", "run"].map((k) => `<div><b>${a[k]}</b>${t(k)}</div>`).join("")}</button></section><section class="levels" aria-label="${t("difficulty")}">${[0, 1, 2].map((i) => btn("difficulty", diff(i), i, s.d === i ? "active" : "")).join("")}</section><section class="cards">${modes.map((x, i) => btn("game", `<div style="--c:${colors[i]}"><small>${String(i + 1).padStart(2, "0")}</small><h2>${x}</h2><p>${descriptions[i][s.en]}</p><b><svg width="21" height="21" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2"/></svg></b>${graphic(i)}</div>`, i, "card")).join("")}</section></main>`;
+  return `<main><section class="intro"><div><div class="tag"><i></i>${t("tag")}</div><h1>${t("title")}<em>.</em></h1></div><button class="numbers" data-act="stats">${["games", "wins", "run"].map((k) => `<div><b>${a[k]}</b>${t(k)}</div>`).join("")}</button></section><section class="levels" aria-label="${t("difficulty")}">${[0, 1, 2].map((i) => btn("difficulty", diff(i), i, s.d === i ? "active" : "")).join("")}</section><section class="cards">${modeIds.map((i, order) => btn("game", `<div style="--c:${colors[i]}"><small>${String(order + 1).padStart(2, "0")}</small><h2>${modes[i]}</h2><p>${descriptions[i][s.en]}</p><b><svg width="21" height="21" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2"/></svg></b>${graphic(i)}</div>`, i, "card")).join("")}</section></main>`;
 }
 function game() {
   const { m, done, errors, max, hints, found, answers } = r;
-  const tries = [2, 4, 8, 9].includes(m);
+  const tries = [2, 8, 9].includes(m);
   return `<main class="game"><div class="bar game-nav">${btn("home", "← " + t("back"))}${btn("next", '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 2v6h-6"/></svg>' + t("next"), "", "fresh")}${btn("rules", "ⓘ " + t("rules"))}</div><h1>${modes[m]}</h1>${m === 0 ? "" : `<p>${descriptions[m][s.en]}</p><div class="bar meter"><span>${diff(r.d)}</span><span>${found.length} / ${answers.length}</span><span>${tries && !done ? t("left") + " " + (max - errors) : t("errors") + " " + errors + (max && !done ? " · " + t("allow") + " " + (max - 1) : "")}</span></div>`}
 ${done ? `<section class="result"><h2>${t(done === 1 ? "won" : "lost")}</h2><p>${m === 0 ? "" : t("hints") + " · " + hints + "　"}${t("run")} · ${stats("all").run}</p>${btn("result", t("shareResult"))}</section>` : ""}
 <section class="board">${board(r, db, t, s.en, btn, esc)}</section><div class="actions">${done ? btn("next", t("next"), "", "primary") : btn("give", t("give"))}${btn("challenge", t("challenge"))}</div></main>`;
@@ -103,18 +106,6 @@ function render() {
     "<footer>BallKnowledge · " +
     btn("foot", t("foot")) +
     "</footer>";
-  const v = $("video");
-  if (v) {
-    v.onloadeddata = () => {
-      if ($("#ready")) $("#ready").hidden = false;
-    };
-    v.onerror = () => {
-      if ($("#broken")) {
-        $("#broken").hidden = false;
-        $("#ready").hidden = true;
-      }
-    };
-  }
   save();
 }
 function modal(k) {
@@ -149,11 +140,11 @@ function modal(k) {
       " / " +
       t("games") +
       "</h3>" +
-      modes
+      modeIds
         .map(
-          (x, i) =>
+          (i) =>
             '<div class="line">' +
-            x +
+            modes[i] +
             "<b>" +
             stats(i).wins +
             " / " +
@@ -190,7 +181,7 @@ let loading;
 async function load() {
   if (!loading)
     loading = Promise.all([
-      fetch("./db.json?v=3").then((x) => x.json()),
+      fetch("./db.json?v=4").then((x) => x.json()),
       import("./board.js"),
     ]).then(([data, mod]) => {
       db = data;
@@ -211,18 +202,15 @@ function navigate(a) {
 async function route() {
   let h = location.hash.slice(1);
   // Only legacy fixtures whose exact mapping is still guaranteed are migrated.
-  const legacy = h.match(/^bk2-([04])-(\d{1,10})-([012])-([13])$/);
+  const legacy = h.match(/^bk([23])-([0-9])-(\d{1,10})-([012])-([13])$/);
   if (
     legacy &&
-    (legacy[1] === "4" || [firstCoach, firstCoach + 1].includes(+legacy[2]))
+    ((legacy[2] === "0" && [firstCoach, firstCoach + 1].includes(+legacy[3])) ||
+      (legacy[1] === "3" &&
+        ([3, 5, 8, 9].includes(+legacy[2]) ||
+          (legacy[2] === "2" && legacy[3] === "0"))))
   ) {
-    h = [
-      version,
-      legacy[1],
-      legacy[1] === "4" ? +legacy[2] % 6 : legacy[2],
-      legacy[3],
-      legacy[4],
-    ].join("-");
+    h = h.replace(/^bk[23]/, version);
     history.replaceState(null, "", "#" + h);
   }
   if (!h) {
@@ -230,7 +218,7 @@ async function route() {
     render();
     return;
   }
-  if (!/^bk3-[0-9]-\d{1,10}-[012]-[13]$/.test(h)) {
+  if (!/^bk4-[0-35-9]-\d{1,10}-[012]-[13]$/.test(h)) {
     navigate(null);
     toast("old");
     return;
@@ -354,7 +342,7 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (!r) return;
-  if (a === "next" || a === "pass") return navigate(fresh(r.m, r.n));
+  if (a === "next") return navigate(fresh(r.m, r.n));
   if (r.done) return;
   if (a === "give") {
     r.done = -1;
@@ -369,11 +357,7 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (a === "pick") return answer(v);
-  if (
-    (a === "skip" && r.errors + r.hints < 4) ||
-    (a === "hint" && r.errors === 4 && !r.hints)
-  )
-    r.hints++;
+  if (a === "skip" && r.m === 2 && r.errors + r.hints < 4) r.hints++;
   if (a === "clear") r.sel = [];
   if (a === "select") {
     if (r.sel.includes(v)) r.sel = r.sel.filter((x) => x !== v);

@@ -8,7 +8,7 @@ files = sorted(
     x
     for x in root.rglob("*")
     if x.is_file()
-    and x.suffix not in (".mp4", ".webp", ".jpg")
+    and x.suffix not in (".webp", ".jpg")
     and "media" not in x.parts
     and x.name != "credits.html"
     and x.name != "sw.js"

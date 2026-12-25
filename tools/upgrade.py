@@ -1,4 +1,4 @@
-"""Simulate a returning visitor. Pass a directory containing the previous bk2 static release."""
+"""Simulate a returning visitor. Pass a directory containing the previous bk2 or bk3 static release."""
 
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os, sys, threading
@@ -43,7 +43,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Serve) as server, sync_playwright() a
     act("home")
     p.locator('[data-act=lang][data-v="1"]').click()
     old = p.evaluate("JSON.parse(localStorage.bk1)")
-    assert old["edition"] == "bk2" and old["stats"]["all"]["games"] == 1
+    assert old["edition"] in ("bk2", "bk3") and old["stats"]["all"]["games"] == 1
     root = Path("dist").resolve()
     p.evaluate("""() => new Promise(async (resolve,reject)=>{
         const timeout=setTimeout(()=>reject(new Error('Upgrade did not activate')),30000)
@@ -57,7 +57,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Serve) as server, sync_playwright() a
     p.wait_for_selector(".cards")
     new = p.evaluate("JSON.parse(localStorage.bk1)")
     assert (
-        new["edition"] == "bk3"
+        new["edition"] == "bk4"
         and new["stats"] == old["stats"]
         and new["en"] == old["en"]
     )
@@ -71,7 +71,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Serve) as server, sync_playwright() a
         == 1
     )
     print(
-        "bk2 to bk3 upgrade with a fresh HTTP cache, retained stats and language, offline game passed"
+        "bk2/bk3 to bk4 upgrade with a fresh HTTP cache, retained stats and language, offline game passed"
     )
     browser.close()
     server.shutdown()

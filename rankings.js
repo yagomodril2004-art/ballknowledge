@@ -41,30 +41,12 @@ export const coachRankings = [
   ],
 ];
 
-export function question([side, period, metric, , manager, league], en) {
+export function question([side, period, , , manager, league, prompt], en) {
   if (manager)
     return en
       ? `Who made the most ${league} appearances for ${side} under ${manager} (${period})?`
       : `Кто сыграл больше всего матчей за ${side} под руководством ${manager} в ${league} (${period})?`;
-  const scope = side === "★" ? "" : (en ? " for " : " за ") + side;
-  const competition = {
-    WC: ["на чемпионате мира", "at the World Cup"],
-    UCL: ["в Лиге чемпионов УЕФА", "in the UEFA Champions League"],
-    PL: ["в АПЛ", "in the Premier League"],
-    Liga: ["в Ла Лиге", "in La Liga"],
-  }[league];
-  const note =
-    metric === 3
-      ? en
-        ? " · Transfermarkt assists"
-        : " · ассисты по Transfermarkt"
-      : "";
-  return (
-    (en
-      ? `Who ${["made the most appearances", "made the most starts", "scored the most goals", "provided the most assists"][metric]}${scope} ${competition[1]} (${period})?`
-      : `Кто ${["сыграл больше всего матчей", "чаще всего выходил в старте", "забил больше всего голов", "отдал больше всего голевых передач"][metric]}${scope} ${competition[0]} (${period})?`) +
-    note
-  );
+  return prompt[Number(en)];
 }
 
 export function flagCode(flag) {

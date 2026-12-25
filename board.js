@@ -22,6 +22,11 @@ export function board(r, db, t, en, btn, esc) {
     " · " +
     t(x[3]) +
     (done ? " · " + x[5] + "<br>" + teams(x[7][en]) : "");
+  const resultValue = (v) => {
+    if (q[5] !== "honours" || !String(v).includes(" · ")) return v;
+    const [year, ...titles] = v.split(" · ");
+    return year + titles.map((x) => `<small>${teams(x)}</small>`).join("");
+  };
   const search = () =>
     done
       ? ""
@@ -38,7 +43,7 @@ export function board(r, db, t, en, btn, esc) {
         list(
           q[3].map(
             ([id, v, flag], i) =>
-              `<li class="${who(id)}"><span>${i + 1}</span><img width="28" height="21" src="./flags/${flagCode(flag)}.svg" alt="${flag}">${reveal(id) ? `<strong>${name(id)}</strong><b>${v}</b>` : ""}</li>`,
+              `<li class="${who(id)}"><span>${i + 1}</span><img width="28" height="21" src="./flags/${flagCode(flag)}.svg" alt="${flag}">${reveal(id) ? `<strong>${name(id)}</strong><b>${resultValue(v)}</b>` : ""}</li>`,
           ),
         ) +
         "</ol>"
@@ -110,28 +115,6 @@ export function board(r, db, t, en, btn, esc) {
           ),
         ) +
         "</div>"
-      );
-    case 4:
-      return (
-        (done ? title(name(q[0]) + " · " + q[4]) : "") +
-        `<video controls muted playsinline loop preload="auto" src="./${r.index}.mp4"></video><p>${t("video")}</p>` +
-        (done || r.hints ? title(teams(q[1]) + " · " + q[2]) : "") +
-        (done
-          ? t(q[5]) +
-            " · " +
-            t(q[7]) +
-            " · " +
-            q[3] +
-            "<p>" +
-            teams(q[6][en]) +
-            "</p>"
-          : '<section id="ready" hidden>' +
-            search() +
-            (errors === 4 && !r.hints ? btn("hint", t("hint")) : "") +
-            '</section><section id="broken" hidden>' +
-            t("broken") +
-            btn("pass", t("next")) +
-            "</section>")
       );
     case 5: {
       const rows = [

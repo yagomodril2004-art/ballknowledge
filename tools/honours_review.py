@@ -6,43 +6,7 @@ import json, re
 from pathlib import Path
 
 out = {}
-for title in [
-    "2025_Ballon_d'Or",
-    "2024_Ballon_d'Or",
-    "2023_Ballon_d'Or",
-    "2019_Ballon_d'Or",
-    "2010_FIFA_Ballon_d'Or",
-    "2007_Ballon_d'Or",
-    "Ballon_d'Or",
-    "Golden_Boy_(award)",
-    "Premier_League_Player_of_the_Season",
-    "Premier_League_Young_Player_of_the_Season",
-    "PFA_Players%27_Player_of_the_Year",
-    "Premier_League_Playmaker_of_the_Season",
-    "UEFA_Champions_League_Player_of_the_Season",
-    "UEFA_Men's_Player_of_the_Year_Award",
-    "List_of_UEFA_Champions_League_finals",
-    "List_of_UEFA_European_Championship_finals",
-    "List_of_FIFA_World_Cup_finals",
-    "FIFA_Puskás_Award",
-    "2025_UEFA_Champions_League_final",
-    "2026_UEFA_Champions_League_final",
-    "2025_FIFA_Club_World_Cup_final",
-    "2025_UEFA_Europa_League_final",
-    "2025_UEFA_Nations_League_final",
-    "2026_UEFA_Europa_League_final",
-    "2025–26_Premier_League",
-    "2024–25_Premier_League",
-    "2025–26_La_Liga",
-    "2024–25_La_Liga",
-    "2025–26_UEFA_Champions_League",
-    "2024–25_UEFA_Champions_League",
-    "2026_FIFA_World_Cup_final",
-    "FIFA_World_Cup_awards",
-    "UEFA_European_Championship_awards",
-    "List_of_UEFA_Champions_League_hatricks",
-]:
-    title = title.replace("%27", "'")
+for title in json.loads(Path("data/editions.json").read_text()):
     try:
         result = api(
             "en.wikipedia.org",
@@ -56,9 +20,7 @@ for title in [
         for tag in doc.select("sup,style,script,.sortkey"):
             tag.decompose()
         tables = []
-        for table in doc.select(
-            "table.wikitable, table.plainrowheaders"
-        ):
+        for table in doc.select("table.wikitable, table.plainrowheaders"):
             rows = []
             for tr in table.find_all("tr"):
                 vals = [
@@ -81,7 +43,6 @@ for title in [
                     "nation",
                     "position",
                     "club",
-                    "team",
                     "team",
                     "date",
                     "coach",

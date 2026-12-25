@@ -57,15 +57,6 @@ export const copy = {
   repeat: ["Уже проверено", "Already checked"],
   one: ["Один игрок лишний", "One player off"],
   skip: ["Открыть следующего", "Reveal next"],
-  hint: ["Показать матч и год", "Show match and year"],
-  video: [
-    "Схематическая реконструкция • без звука",
-    "Tactical reconstruction • silent",
-  ],
-  broken: [
-    "Видео недоступно. Можно сменить задание без штрафа.",
-    "Video unavailable. Skip without penalty.",
-  ],
   hide: ["Скрыть игроков", "Hidden players"],
   loan: ["Аренда", "Loan"],
   part: ["Фрагмент карьеры", "Career segment"],
@@ -101,24 +92,24 @@ export const copy = {
 copy["quarter-final"] = copy["quarter-finals"];
 copy["semi-final"] = copy["semi-finals"];
 export const descriptions = [
-  ["Вспомни десятку лидеров рейтинга", "Name the top ten in a ranking"],
+  ["Назови десять игроков по условию", "Name ten players who fit the clue"],
   ["Найди четыре группы по четыре игрока", "Find four groups of four players"],
   ["Угадай игрока по его партнёрам", "Identify a player by his teammates"],
   [
     "Выбери пятерых, кто подходит под условие",
     "Pick the five who fit the clue",
   ],
-  ["Узнай автора гола по видео", "Identify the scorer from a clip"],
+  null,
   ["Восстанови стартовый состав", "Complete the starting XI"],
-  ["Соедини бывших одноклубников", "Match former club teammates"],
-  ["Сопоставь игроков и тренеров", "Match players to coaches"],
+  ["Кто успел сыграть за один клуб?", "Match former club teammates"],
+  ["У кого они успели поиграть?", "Match players to coaches"],
   ["Найди пропущенный клуб в карьере", "Find the missing club"],
   ["Расставь клубы по порядку", "Put the clubs in order"],
 ];
 export const rules = [
   [
-    "Открой все десять имён в любом порядке. Число ошибок не ограничено. При равенстве места определяет полное имя по алфавиту.",
-    "Reveal all ten in any order. Unlimited errors. Ties are ordered by full name.",
+    "Открой все десять имён в любом порядке. Число ошибок не ограничено. Для повторных побед указан последний год в заданном периоде.",
+    "Reveal all ten in any order. Unlimited errors. For repeat winners we show the latest year in the stated period.",
   ],
   [
     "Выбери четыре карточки и проверь группу. У каждой группы своя связь. Шестая ошибка завершает раунд.",
@@ -132,10 +123,7 @@ export const rules = [
     "Найди пятерых игроков стартового состава указанной команды. Вторая ошибка завершает игру.",
     "Find five starters for the indicated team. The second mistake ends the game.",
   ],
-  [
-    "Смотри повтор сколько угодно. Перед последней попыткой можно открыть матч и год.",
-    "Replay as often as needed. Reveal the fixture before your last attempt.",
-  ],
+  null,
   [
     "Введи имена скрытых футболистов в любом порядке. Выбор числа игроков начинает новый раунд.",
     "Name the missing players in any order. Changing the count starts a new round.",

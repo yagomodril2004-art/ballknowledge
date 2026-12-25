@@ -68,113 +68,88 @@ Keylor Navas|2011 *Levante|2012 Levante|2014 Real Madrid|2019 Paris Saint-Germai
     .trim()
     .split("\n")
     .map((s) => s.split("|"));
-// Each block contains one link per player. Cross-links are excluded below.
-const parse = (block) => block.split("\n").map((x) => x.split("|"));
-export const beginnerPairs = [
-  parse(`Lionel Messi|Neymar|Barcelona 2013–17
-Cristiano Ronaldo|Karim Benzema|Real Madrid 2009–18
-Mohamed Salah|Sadio Mané|Liverpool 2017–22
-Erling Haaland|Kevin De Bruyne|Manchester City 2022–25
-Harry Kane|Son Heung-min|Tottenham Hotspur 2015–23
-Robert Lewandowski|Manuel Neuer|Bayern Munich 2014–22
-Wayne Rooney|David de Gea|Manchester United 2011–17
-Frank Lampard|John Terry|Chelsea 2001–14
-Andrea Pirlo|Gianluigi Buffon|Juventus 2011–15
-Antoine Griezmann|Jan Oblak|Atlético Madrid 2014–19
-Jamie Vardy|Riyad Mahrez|Leicester City 2014–18
-Luka Modrić|Gareth Bale|Real Madrid 2013–20
-Olivier Giroud|Eden Hazard|Chelsea 2018–19
-Sergio Agüero|David Silva|Manchester City 2011–20`),
-  parse(`Lionel Messi|Pep Guardiola|Barcelona 2008–12
-Cristiano Ronaldo|Zinedine Zidane|Real Madrid 2016–18
-Mohamed Salah|Jürgen Klopp|Liverpool 2017–24
-Antoine Griezmann|Diego Simeone|Atlético Madrid 2014–19
-Thierry Henry|Arsène Wenger|Arsenal 2000–07
-Wayne Rooney|Alex Ferguson|Manchester United 2004–13
-Harry Kane|Mauricio Pochettino|Tottenham Hotspur 2014–19
-Luka Modrić|Carlo Ancelotti|Real Madrid 2013–15
-Frank Lampard|José Mourinho|Chelsea 2004–07
-Thomas Müller|Hansi Flick|Bayern Munich 2019–21
-Jamie Vardy|Claudio Ranieri|Leicester City 2015–17
-Didier Drogba|Carlo Ancelotti|Chelsea 2009–11
-Kylian Mbappé|Thomas Tuchel|Paris Saint-Germain 2018–20
-Sergio Busquets|Luis Enrique|Barcelona 2014–17
-Andrea Pirlo|Antonio Conte|Juventus 2011–14`),
-];
-export const pairs = [
-  parse(`Harry Kane|Jamie Vardy|Leicester City 2013
-Isco|Ruud van Nistelrooy|Málaga 2011–12
-Luis Suárez|Edgar Davids|Ajax 2007–08
-Mohamed Salah|Joaquín|Fiorentina 2015
-Manuel Neuer|Raúl|Schalke 04 2010–11
-David Villa|Frank Lampard|New York City 2015–16
-Robert Lewandowski|Shinji Kagawa|Borussia Dortmund 2010–12
-Sergio Agüero|Diego Forlán|Atlético Madrid 2007–11
-Eden Hazard|Joe Cole|Lille 2011–12
-Wayne Rooney|Radamel Falcao|Manchester United 2014–15
-Son Heung-min|Hakan Çalhanoğlu|Bayer Leverkusen 2014–15
-Juninho Pernambucano|Karim Benzema|Lyon 2005–09
-Carlos Tevez|Andrea Pirlo|Juventus 2013–15
-Thierry Henry|Gianluca Zambrotta|Barcelona 2007–08
-Kevin De Bruyne|Ivan Perišić|Wolfsburg 2014–15
-Ángel Di María|David Luiz|Benfica 2007–10
-Olivier Giroud|Eden Hazard|Chelsea 2018–19
-Ivan Rakitić|Manuel Neuer|Schalke 04 2007–11`),
-  parse(`Isco|Manuel Pellegrini|Málaga 2011–13
-Luis Suárez|Martin Jol|Ajax 2009–10
-Mohamed Salah|Vincenzo Montella|Fiorentina 2015
-Manuel Neuer|Felix Magath|Schalke 04 2009–11
-Wayne Rooney|David Moyes|Everton 2002–04
-Zlatan Ibrahimović|Ronald Koeman|Ajax 2001–04
-David Villa|Patrick Vieira|New York City 2016–18
-Gareth Bale|Harry Redknapp|Tottenham Hotspur 2008–12
-David Silva|Unai Emery|Valencia 2008–10
-Sergio Agüero|Quique Sánchez Flores|Atlético Madrid 2009–11
-Eden Hazard|Rudi Garcia|Lille 2008–12
-Thierry Henry|Arsène Wenger|Arsenal 2000–07
-Kevin De Bruyne|José Mourinho|Chelsea 2013
-Jamie Vardy|Claudio Ranieri|Leicester City 2015–17
-Philippe Coutinho|Rafael Benítez|Inter Milan 2010
-Robert Lewandowski|Jürgen Klopp|Borussia Dortmund 2010–14`),
-];
-export const conflicts = `Frank Lampard|Claudio Ranieri,Kevin De Bruyne
-Andrea Pirlo|Carlo Ancelotti
-Lionel Messi|Mauricio Pochettino
-Olivier Giroud|David Luiz
-Eden Hazard|David Luiz
-Ángel Di María|Karim Benzema,Radamel Falcao
-Kevin De Bruyne|Frank Lampard,David Luiz,Eden Hazard
-Gareth Bale|Rafael Benítez,José Mourinho
-Didier Drogba|José Mourinho
-Lionel Messi|Luis Enrique
-Cristiano Ronaldo|Gareth Bale,David de Gea,Alex Ferguson,Carlo Ancelotti,José Mourinho
-Lionel Messi|Mauricio Pochettino
-Mohamed Salah|John Terry,José Mourinho
-Erling Haaland|Pep Guardiola
-Robert Lewandowski|Pep Guardiola,Jürgen Klopp,Carlo Ancelotti,Hansi Flick
-Harry Kane|Manuel Neuer,José Mourinho
-Wayne Rooney|José Mourinho
-Frank Lampard|Carlo Ancelotti
-Andrea Pirlo|Carlo Ancelotti
-Thomas Müller|Pep Guardiola,Carlo Ancelotti
-Ronaldinho|Andrea Pirlo,Lilian Thuram,Maxwell,Edgar Davids,Gianluca Zambrotta
-Harry Kane|Jermain Defoe,Niko Kranjčar,Harry Redknapp
-Isco|Rafael Benítez,Karim Benzema,Joaquín,Raúl,Unai Emery
-Luis Suárez|Joe Cole,Takumi Minamino,Maxwell,Ronald Koeman
-Mohamed Salah|Radamel Falcao,Takumi Minamino,Frank Lampard,Joe Cole,Rudi Garcia
-Manuel Neuer|Shinji Kagawa
-Zlatan Ibrahimović|Lilian Thuram,Hakan Çalhanoğlu,Andrea Pirlo,Edgar Davids,Gianluca Zambrotta,Frank Lampard,Ole Gunnar Solskjær
-David Villa|Andrea Pirlo,Maxwell,Diego Forlán,Unai Emery,Quique Sánchez Flores
-Luka Modrić|Zinedine Zidane,José Mourinho,Karim Benzema,Jermain Defoe,Ruud van Nistelrooy,Harry Redknapp,Manuel Pellegrini,Martin Jol
-Robert Lewandowski|Takumi Minamino,Ivan Perišić
-David Silva|Frank Lampard,Manuel Pellegrini,Quique Sánchez Flores
-Sergio Agüero|Frank Lampard,Manuel Pellegrini,Unai Emery
-Eden Hazard|Radamel Falcao,Karim Benzema,Frank Lampard,Diego Forlán
-Thierry Henry|Pep Guardiola,Lilian Thuram,Maxwell,Edgar Davids,Frank Lampard,Martin Jol
-Gareth Bale|Karim Benzema,Niko Kranjčar,Juande Ramos,Martin Jol
-Wayne Rooney|Shinji Kagawa,Ruud van Nistelrooy,Ole Gunnar Solskjær
-Son Heung-min|Jermain Defoe
-Carlos Tevez|Frank Lampard
-Gianluigi Buffon|Andrea Pirlo,Edgar Davids,Gianluca Zambrotta,Ronald Koeman`
-  .split("\n")
-  .map((x) => x.split("|"));
+// Every row includes an actual date of appearance and a match report ID.
+import verified from "./data/rare.json" with { type: "json" };
+export const pairs = [verified.teammates, verified.coaches];
+export const conflicts = verified.cross;
+// Clubs outside the snapshot, including seasons before 2012 and after 2024.
+for (const [a, others] of Object.entries({
+  "Arjen Robben": [
+    "John Terry",
+    "Didier Drogba",
+    "Ashley Cole",
+    "William Gallas",
+    "Iker Casillas",
+    "Pepe",
+  ],
+  "Nicolas Anelka": [
+    "Didier Drogba",
+    "John Terry",
+    "Ashley Cole",
+    "William Gallas",
+    "Carlo Ancelotti",
+    "Arsène Wenger",
+  ],
+  "Joe Hart": ["Yaya Touré"],
+  "Zlatan Ibrahimović": [
+    "Sergio Busquets",
+    "Víctor Valdés",
+    "Patrick Vieira",
+    "Xavi",
+    "Ronald Koeman",
+  ],
+  "David Beckham": ["Iker Casillas", "Rio Ferdinand", "Carlo Ancelotti"],
+  "Wayne Rooney": [
+    "Patrice Evra",
+    "David Moyes",
+    "Rio Ferdinand",
+    "Cristiano Ronaldo",
+  ],
+  "Paul Pogba": ["Patrice Evra", "Rio Ferdinand"],
+  "Rafael Leão": ["Théo Hernandez"],
+  "Sergio Ramos": ["Pepe", "Iker Casillas", "Mesut Özil", "Ángel Di María"],
+  "Sergio Agüero": ["Yaya Touré", "Diego Costa"],
+  "Mikel Merino": ["Mikel Arteta", "Bukayo Saka"],
+  "Joshua Zirkzee": ["Bruno Fernandes", "Casemiro", "Harry Maguire"],
+  "Kylian Mbappé": ["Carlo Ancelotti", "Thibaut Courtois"],
+  "Philippe Coutinho": ["Rafael Benítez"],
+  Pepe: ["Iker Casillas", "Ángel Di María", "Fábio Coentrão", "Mesut Özil"],
+  "Toni Kroos": ["Mario Gómez"],
+  "Lamine Yamal": ["Hansi Flick"],
+  "Ivan Perišić": ["Jürgen Klopp"],
+  "Théo Hernandez": ["Zinedine Zidane"],
+  "Rio Ferdinand": ["David Moyes", "Harry Redknapp"],
+  "Emre Can": ["Jürgen Klopp"],
+  "Douglas Costa": ["Pep Guardiola"],
+  "Ashley Cole": [
+    "Carlo Ancelotti",
+    "Claudio Ranieri",
+    "José Mourinho",
+    "Arsène Wenger",
+  ],
+  Casemiro: ["José Mourinho"],
+  "Víctor Valdés": ["Pep Guardiola", "Louis van Gaal"],
+  "Jack Wilshere": ["Arsène Wenger"],
+  "Harry Kane": ["Harry Redknapp"],
+  "Mesut Özil": ["José Mourinho"],
+  "Bacary Sagna": ["Arsène Wenger"],
+  "Miroslav Klose": ["Louis van Gaal"],
+  "N'Golo Kanté": ["Claudio Ranieri"],
+  "Sergio Reguilón": ["José Mourinho"],
+  Alisson: ["Jürgen Klopp"],
+  "Mohamed Salah": ["Jürgen Klopp"],
+  "Bukayo Saka": ["Mikel Arteta"],
+  Fabinho: ["Jürgen Klopp"],
+  "Antoine Griezmann": ["Diego Simeone"],
+  "João Félix": ["Diego Simeone"],
+  "Romelu Lukaku": ["John Terry", "Didier Drogba", "Ashley Cole"],
+  "Luis Suárez": ["Nuri Şahin"],
+  "Kevin De Bruyne": ["Pep Guardiola"],
+  "Jamal Musiala": ["Thomas Tuchel"],
+  "Robert Lewandowski": ["Shinji Kagawa", "Jürgen Klopp"],
+  "Martin Ødegaard": ["Mikel Arteta"],
+}))
+  for (const b of others) {
+    (conflicts[a] ??= []).push(b);
+    (conflicts[b] ??= []).push(a);
+  }

@@ -72,10 +72,14 @@ export function pictures(db, esc, en) {
     esc(localize(text)).replace(pattern, (name) => image(name, true) + name);
   function localize(text) {
     if (en) return text;
-    return text.replace(
-      new RegExp(Object.keys(countries).join("|"), "g"),
-      (x) => countries[x] || x,
-    );
+    return text
+      .replace(/\bWC (?=\d{4})/g, "ЧМ ")
+      .replace(/\bEURO (?=\d{4})/g, "Евро ")
+      .replace(/\bUCL (?=\d{4})/g, "ЛЧ ")
+      .replace(
+        new RegExp(Object.keys(countries).join("|"), "g"),
+        (x) => countries[x] || x,
+      );
   }
   return { person, teams };
 }

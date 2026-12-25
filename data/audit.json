@@ -2,211 +2,263 @@
  "Top 10": {
   "themes": [
    [
-    "PL",
-    53
-   ],
-   [
-    "Liga",
-    25
-   ],
-   [
-    "UCL",
+    "national-xi",
     16
    ],
    [
-    "WC",
+    "ballot",
+    11
+   ],
+   [
+    "team-year",
+    11
+   ],
+   [
+    "club-xi",
+    9
+   ],
+   [
+    "honours",
+    7
+   ],
+   [
+    "penalties",
     6
+   ],
+   [
+    "world-awards",
+    6
+   ],
+   [
+    "youth",
+    5
+   ],
+   [
+    "final-goals",
+    5
+   ],
+   [
+    "double-start",
+    4
+   ],
+   [
+    "numbers",
+    3
+   ],
+   [
+    "Liga",
+    3
+   ],
+   [
+    "mvp",
+    3
+   ],
+   [
+    "league-awards",
+    3
+   ],
+   [
+    "keepers",
+    3
+   ],
+   [
+    "captains",
+    3
+   ],
+   [
+    "PL",
+    2
    ]
   ],
   "years": [
    [
     "2010–19",
-    90
+    43
    ],
    [
     "2020+",
-    7
+    41
    ],
    [
     "2000–09",
-    3
+    14
+   ],
+   [
+    "до 2000",
+    2
    ]
   ],
   "participants": [
    [
     "Lionel Messi",
-    31
+    32
    ],
    [
-    "Luis Suárez",
-    24
-   ],
-   [
-    "Harry Kane",
-    24
-   ],
-   [
-    "Cristiano Ronaldo",
-    24
-   ],
-   [
-    "Karim Benzema",
-    22
-   ],
-   [
-    "Mohamed Salah",
-    22
-   ],
-   [
-    "Raheem Sterling",
-    21
-   ],
-   [
-    "Antoine Griezmann",
-    18
-   ],
-   [
-    "Kevin De Bruyne",
-    16
-   ],
-   [
-    "Neymar",
-    16
+    "Rodri",
+    23
    ],
    [
     "Kylian Mbappé",
-    15
+    23
    ],
    [
-    "Olivier Giroud",
-    14
+    "Cristiano Ronaldo",
+    20
    ],
    [
-    "Sadio Mané",
-    14
+    "Virgil van Dijk",
+    20
    ],
    [
     "Luka Modrić",
-    13
-   ],
-   [
-    "Son Heung-min",
-    13
-   ],
-   [
-    "Robert Lewandowski",
-    13
-   ],
-   [
-    "Sergio Agüero",
-    13
-   ],
-   [
-    "Toni Kroos",
-    12
-   ],
-   [
-    "Thomas Müller",
-    12
-   ],
-   [
-    "Jordan Henderson",
-    11
-   ],
-   [
-    "Vinícius Júnior",
-    10
-   ],
-   [
-    "Lucas Vázquez",
-    10
-   ],
-   [
-    "Christian Eriksen",
-    10
-   ],
-   [
-    "Mesut Özil",
-    10
+    17
    ],
    [
     "Erling Haaland",
-    10
+    16
    ],
    [
-    "İlkay Gündoğan",
-    9
+    "Sergio Ramos",
+    15
    ],
    [
-    "Hugo Lloris",
-    9
+    "Ousmane Dembélé",
+    14
    ],
    [
-    "César Azpilicueta",
-    9
+    "Dani Carvajal",
+    14
    ],
    [
-    "James Milner",
-    9
+    "Karim Benzema",
+    14
    ],
    [
-    "Juan Mata",
-    9
+    "Lamine Yamal",
+    13
    ],
    [
-    "Riyad Mahrez",
-    8
+    "Vinícius Júnior",
+    12
    ],
    [
-    "Dele Alli",
-    8
-   ],
-   [
-    "Erik Lamela",
-    8
-   ],
-   [
-    "Aaron Ramsey",
-    8
-   ],
-   [
-    "Bukayo Saka",
-    8
-   ],
-   [
-    "Alexandre Lacazette",
-    8
-   ],
-   [
-    "Kyle Walker",
-    8
-   ],
-   [
-    "Koke",
-    8
-   ],
-   [
-    "Roberto Firmino",
-    8
-   ],
-   [
-    "Andrew Robertson",
-    8
-   ],
-   [
-    "Eden Hazard",
-    8
-   ],
-   [
-    "David Silva",
-    8
+    "Manuel Neuer",
+    12
    ],
    [
     "Thibaut Courtois",
+    12
+   ],
+   [
+    "Mohamed Salah",
+    12
+   ],
+   [
+    "Andrés Iniesta",
+    12
+   ],
+   [
+    "Enzo Fernández",
+    12
+   ],
+   [
+    "Kevin De Bruyne",
+    11
+   ],
+   [
+    "Toni Kroos",
+    10
+   ],
+   [
+    "Achraf Hakimi",
+    10
+   ],
+   [
+    "Marquinhos",
+    10
+   ],
+   [
+    "Désiré Doué",
+    9
+   ],
+   [
+    "Nuno Mendes",
+    9
+   ],
+   [
+    "Vitinha",
+    9
+   ],
+   [
+    "Iker Casillas",
+    9
+   ],
+   [
+    "N'Golo Kanté",
+    8
+   ],
+   [
+    "Kaká",
     7
    ],
    [
-    "Ederson",
+    "Jude Bellingham",
+    7
+   ],
+   [
+    "Cole Palmer",
+    7
+   ],
+   [
+    "Declan Rice",
+    7
+   ],
+   [
+    "Gerard Piqué",
+    7
+   ],
+   [
+    "Fernando Torres",
+    6
+   ],
+   [
+    "Leonardo Bonucci",
+    6
+   ],
+   [
+    "Lautaro Martínez",
+    6
+   ],
+   [
+    "Harry Kane",
+    6
+   ],
+   [
+    "Juan Mata",
+    6
+   ],
+   [
+    "Eden Hazard",
+    6
+   ],
+   [
+    "Thomas Müller",
+    6
+   ],
+   [
+    "David Villa",
+    6
+   ],
+   [
+    "Fabián Ruiz",
+    6
+   ],
+   [
+    "Marc Cucurella",
+    6
+   ],
+   [
+    "Jordan Henderson",
     6
    ],
    [
@@ -214,367 +266,179 @@
     6
    ],
    [
-    "Rodri",
+    "Julián Álvarez",
     6
    ],
    [
-    "Phil Foden",
-    6
-   ],
-   [
-    "Ivan Rakitić",
-    6
-   ],
-   [
-    "Gareth Bale",
-    6
-   ],
-   [
-    "Alexis Sánchez",
-    6
-   ],
-   [
-    "Martin Ødegaard",
-    6
-   ],
-   [
-    "Theo Walcott",
-    6
-   ],
-   [
-    "David de Gea",
-    6
-   ],
-   [
-    "Ángel Correa",
-    6
-   ],
-   [
-    "Diego Costa",
-    6
-   ],
-   [
-    "Yannick Carrasco",
-    6
-   ],
-   [
-    "Saúl Ñíguez",
-    6
-   ],
-   [
-    "Trent Alexander-Arnold",
-    6
-   ],
-   [
-    "Marcus Rashford",
-    6
-   ],
-   [
-    "Anthony Martial",
-    6
-   ],
-   [
-    "Romelu Lukaku",
-    6
-   ],
-   [
-    "Dani Carvajal",
-    6
-   ],
-   [
-    "Isco",
-    6
-   ],
-   [
-    "Marcelo",
-    6
-   ],
-   [
-    "Raphaël Varane",
-    6
-   ],
-   [
-    "Willian",
-    6
-   ],
-   [
-    "Marcos Alonso",
-    6
-   ],
-   [
-    "Cesc Fàbregas",
-    6
-   ],
-   [
-    "Gabriel Jesus",
-    6
-   ],
-   [
-    "Lucas Moura",
+    "Ronaldinho",
     5
-   ],
-   [
-    "Dejan Kulusevski",
-    5
-   ],
-   [
-    "Granit Xhaka",
-    5
-   ],
-   [
-    "Ángel Di María",
-    5
-   ],
-   [
-    "Iago Aspas",
-    5
-   ],
-   [
-    "Ben Davies",
-    5
-   ],
-   [
-    "Philippe Coutinho",
-    5
-   ],
-   [
-    "Steven Gerrard",
-    5
-   ],
-   [
-    "Federico Valverde",
-    4
-   ],
-   [
-    "Rodrygo",
-    4
-   ],
-   [
-    "Eduardo Camavinga",
-    4
-   ],
-   [
-    "Antonio Rüdiger",
-    4
-   ],
-   [
-    "Aurélien Tchouaméni",
-    4
-   ],
-   [
-    "Sergio Busquets",
-    4
-   ],
-   [
-    "Gerard Piqué",
-    4
-   ],
-   [
-    "Jordi Alba",
-    4
-   ],
-   [
-    "Marc-André ter Stegen",
-    4
-   ],
-   [
-    "Sergi Roberto",
-    4
-   ],
-   [
-    "Andrés Iniesta",
-    4
-   ],
-   [
-    "Javier Mascherano",
-    4
-   ],
-   [
-    "Edinson Cavani",
-    4
-   ],
-   [
-    "Rúben Dias",
-    3
-   ],
-   [
-    "Jack Grealish",
-    3
-   ],
-   [
-    "João Cancelo",
-    3
-   ],
-   [
-    "Emmanuel Adebayor",
-    3
-   ],
-   [
-    "Nacer Chadli",
-    3
-   ],
-   [
-    "Santi Cazorla",
-    3
-   ],
-   [
-    "James Ward-Prowse",
-    3
-   ],
-   [
-    "Łukasz Fabiański",
-    3
    ],
    [
     "Álvaro Morata",
-    3
+    5
    ],
    [
     "Radamel Falcao",
-    3
-   ],
-   [
-    "Fernando Torres",
-    3
-   ],
-   [
-    "Alisson",
-    3
-   ],
-   [
-    "Virgil van Dijk",
-    3
-   ],
-   [
-    "Georginio Wijnaldum",
-    3
-   ],
-   [
-    "Miroslav Klose",
-    3
-   ],
-   [
-    "Ronaldo",
-    3
-   ],
-   [
-    "David Villa",
-    3
-   ],
-   [
-    "Bruno Fernandes",
-    3
-   ],
-   [
-    "Wayne Rooney",
-    3
-   ],
-   [
-    "Robin van Persie",
-    3
-   ],
-   [
-    "Paul Pogba",
-    3
-   ],
-   [
-    "Mason Greenwood",
-    3
-   ],
-   [
-    "Jesse Lingard",
-    3
-   ],
-   [
-    "Nacho",
-    3
-   ],
-   [
-    "Sergio Ramos",
-    3
-   ],
-   [
-    "Joshua Kimmich",
-    3
-   ],
-   [
-    "Leroy Sané",
-    3
-   ],
-   [
-    "N'Golo Kanté",
-    3
-   ],
-   [
-    "Gary Cahill",
-    3
-   ],
-   [
-    "Branislav Ivanović",
-    3
+    5
    ],
    [
     "Jorginho",
-    3
+    5
    ],
    [
-    "Mateo Kovačić",
-    3
+    "Didier Drogba",
+    5
    ],
    [
-    "Ivan Perišić",
-    3
+    "Antonio Rüdiger",
+    5
    ],
    [
-    "Dejan Lovren",
-    3
+    "Isco",
+    5
    ],
    [
-    "Thiago Silva",
-    3
+    "Cesc Fàbregas",
+    5
    ],
    [
-    "Yaya Touré",
-    3
+    "Kingsley Coman",
+    5
    ],
    [
-    "Gerard Moreno",
-    3
+    "Nico Williams",
+    5
    ],
    [
-    "Aritz Aduriz",
-    3
+    "Mikel Oyarzabal",
+    5
    ],
    [
-    "Cristhian Stuani",
-    3
+    "Jordi Alba",
+    5
    ],
    [
-    "Willian José",
-    3
+    "Phil Foden",
+    5
    ],
    [
-    "Luke Shaw",
-    3
+    "Rúben Dias",
+    5
    ],
    [
-    "Victor Lindelöf",
-    3
+    "Antoine Griezmann",
+    5
    ],
    [
-    "Scott McTominay",
-    3
+    "Gianluigi Donnarumma",
+    5
    ],
    [
-    "Chris Smalling",
-    3
+    "Ederson",
+    5
    ],
    [
-    "Antonio Valencia",
-    3
+    "Alisson",
+    5
    ],
    [
-    "Ashley Young",
+    "Gabriel Magalhães",
+    5
+   ],
+   [
+    "Khvicha Kvaratskhelia",
+    5
+   ],
+   [
+    "İlkay Gündoğan",
+    5
+   ],
+   [
+    "Gonzalo Montiel",
+    5
+   ],
+   [
+    "Paul Pogba",
+    5
+   ],
+   [
+    "Sadio Mané",
+    5
+   ],
+   [
+    "Xavi",
+    5
+   ],
+   [
+    "Xabi Alonso",
+    5
+   ],
+   [
+    "Sergio Busquets",
+    5
+   ],
+   [
+    "Raphinha",
+    4
+   ],
+   [
+    "Dani Olmo",
+    4
+   ],
+   [
+    "Aymeric Laporte",
+    4
+   ],
+   [
+    "Kai Havertz",
+    4
+   ],
+   [
+    "Riyad Mahrez",
+    4
+   ],
+   [
+    "João Cancelo",
+    4
+   ],
+   [
+    "Nicolás Tagliafico",
+    4
+   ],
+   [
+    "Rodrigo De Paul",
+    4
+   ],
+   [
+    "Cristian Romero",
+    4
+   ],
+   [
+    "Alexis Mac Allister",
+    4
+   ],
+   [
+    "Robert Lewandowski",
+    4
+   ],
+   [
+    "Dani Alves",
+    4
+   ],
+   [
+    "Marcelo",
+    4
+   ],
+   [
+    "Raphaël Varane",
+    4
+   ],
+   [
+    "Casemiro",
+    4
+   ],
+   [
+    "Liam Delap",
     3
    ],
    [
@@ -582,43 +446,151 @@
     3
    ],
    [
-    "Gabriel Martinelli",
+    "Romelu Lukaku",
     3
    ],
    [
-    "Oscar",
+    "Tammy Abraham",
     3
    ],
    [
-    "Mason Mount",
+    "Gonzalo Higuaín",
     3
    ],
    [
-    "Pedro",
+    "Franco Di Santo",
     3
    ],
    [
-    "Fernandinho",
+    "Steve Sidwell",
     3
    ],
    [
-    "Jan Oblak",
+    "Ciro Immobile",
     3
    ],
    [
-    "Stefan Savić",
+    "Lorenzo Insigne",
     3
    ],
    [
-    "José Giménez",
+    "Federico Chiesa",
     3
    ],
    [
-    "Diego Godín",
+    "Marco Verratti",
     3
    ],
    [
-    "Filipe Luís",
+    "Nicolò Barella",
+    3
+   ],
+   [
+    "Emerson Palmieri",
+    3
+   ],
+   [
+    "Giorgio Chiellini",
+    3
+   ],
+   [
+    "Giovanni Di Lorenzo",
+    3
+   ],
+   [
+    "Philipp Lahm",
+    3
+   ],
+   [
+    "Mario Gómez",
+    3
+   ],
+   [
+    "David Luiz",
+    3
+   ],
+   [
+    "Frank Lampard",
+    3
+   ],
+   [
+    "Ivica Olić",
+    3
+   ],
+   [
+    "Ashley Cole",
+    3
+   ],
+   [
+    "Bastian Schweinsteiger",
+    3
+   ],
+   [
+    "Federico Valverde",
+    3
+   ],
+   [
+    "Rodrygo",
+    3
+   ],
+   [
+    "Eduardo Camavinga",
+    3
+   ],
+   [
+    "Lucas Vázquez",
+    3
+   ],
+   [
+    "Aurélien Tchouaméni",
+    3
+   ],
+   [
+    "Mario Götze",
+    3
+   ],
+   [
+    "Mario Balotelli",
+    3
+   ],
+   [
+    "Alexandre Pato",
+    3
+   ],
+   [
+    "Anderson",
+    3
+   ],
+   [
+    "Sergio Agüero",
+    3
+   ],
+   [
+    "Wayne Rooney",
+    3
+   ],
+   [
+    "Rafael van der Vaart",
+    3
+   ],
+   [
+    "Gareth Bale",
+    3
+   ],
+   [
+    "Luke Shaw",
+    3
+   ],
+   [
+    "Éder",
+    3
+   ],
+   [
+    "David Silva",
+    3
+   ],
+   [
+    "Bruno Fernandes",
     3
    ],
    [
@@ -626,265 +598,521 @@
     3
    ],
    [
-    "Callum Wilson",
+    "Arjen Robben",
     3
    ],
    [
-    "Eric Dier",
+    "Diego Forlán",
     3
    ],
    [
-    "Jan Vertonghen",
+    "Wesley Sneijder",
     3
    ],
    [
-    "Mousa Dembélé",
+    "Édouard Mendy",
     3
    ],
    [
-    "Danny Rose",
+    "Keylor Navas",
+    3
+   ],
+   [
+    "Marc-André ter Stegen",
+    3
+   ],
+   [
+    "Petr Čech",
+    3
+   ],
+   [
+    "Marcos Llorente",
+    3
+   ],
+   [
+    "Michael Olise",
+    3
+   ],
+   [
+    "Nacho",
+    3
+   ],
+   [
+    "César Azpilicueta",
+    3
+   ],
+   [
+    "Steven Berghuis",
+    3
+   ],
+   [
+    "Leandro Paredes",
+    3
+   ],
+   [
+    "Teun Koopmeiners",
+    3
+   ],
+   [
+    "Wout Weghorst",
+    3
+   ],
+   [
+    "Luuk de Jong",
+    3
+   ],
+   [
+    "Andriy Shevchenko",
+    3
+   ],
+   [
+    "Luís Figo",
+    3
+   ],
+   [
+    "Emiliano Martínez",
+    3
+   ],
+   [
+    "Gianluigi Buffon",
+    3
+   ],
+   [
+    "Lukas Podolski",
+    3
+   ],
+   [
+    "Roberto Firmino",
+    3
+   ],
+   [
+    "Georginio Wijnaldum",
+    3
+   ],
+   [
+    "Fabinho",
+    3
+   ],
+   [
+    "Andrew Robertson",
+    3
+   ],
+   [
+    "Joel Matip",
+    3
+   ],
+   [
+    "Trent Alexander-Arnold",
+    3
+   ],
+   [
+    "Carles Puyol",
+    3
+   ],
+   [
+    "Joan Capdevila",
+    3
+   ],
+   [
+    "Pedro",
+    3
+   ],
+   [
+    "Fabio Cannavaro",
     2
    ],
    [
-    "Dani Parejo",
+    "Ronaldo",
     2
    ],
    [
-    "Laurent Koscielny",
+    "Rivaldo",
     2
    ],
    [
-    "Héctor Bellerín",
+    "Zinedine Zidane",
     2
    ],
    [
-    "Nacho Monreal",
+    "Alessandro Bastoni",
     2
    ],
    [
-    "Per Mertesacker",
+    "Robin Le Normand",
     2
    ],
    [
-    "Daniel Sturridge",
+    "Andrea Pirlo",
     2
    ],
    [
-    "Diogo Jota",
-    2
-   ],
-   [
-    "Divock Origi",
+    "Ruud van Nistelrooy",
     2
    ],
    [
     "Zlatan Ibrahimović",
     2
+   ],
+   [
+    "Robinho",
+    2
+   ],
+   [
+    "Francesco Totti",
+    2
+   ],
+   [
+    "Gavi",
+    2
+   ],
+   [
+    "Pedri",
+    2
+   ],
+   [
+    "João Félix",
+    2
+   ],
+   [
+    "Matthijs de Ligt",
+    2
+   ],
+   [
+    "Renato Sanches",
+    2
+   ],
+   [
+    "Cristhian Mosquera",
+    2
+   ],
+   [
+    "William Saliba",
+    2
+   ],
+   [
+    "Piero Hincapié",
+    2
+   ],
+   [
+    "Myles Lewis-Skelly",
+    2
+   ],
+   [
+    "Bukayo Saka",
+    2
+   ],
+   [
+    "Martin Ødegaard",
+    2
+   ],
+   [
+    "Leandro Trossard",
+    2
+   ],
+   [
+    "Jack Grealish",
+    2
+   ],
+   [
+    "Ángel Di María",
+    2
+   ],
+   [
+    "Nicolás Otamendi",
+    2
+   ],
+   [
+    "Nahuel Molina",
+    2
+   ],
+   [
+    "Malo Gusto",
+    2
+   ],
+   [
+    "Trevoh Chalobah",
+    2
+   ],
+   [
+    "Levi Colwill",
+    2
+   ],
+   [
+    "Reece James",
+    2
+   ],
+   [
+    "Moisés Caicedo",
+    2
+   ],
+   [
+    "Pedro Neto",
+    2
+   ],
+   [
+    "João Pedro",
+    2
+   ],
+   [
+    "Franck Ribéry",
+    2
+   ],
+   [
+    "Pedro Porro",
+    2
+   ],
+   [
+    "Pau Cubarsí",
+    2
+   ],
+   [
+    "Álex Baena",
+    2
+   ],
+   [
+    "Luis Suárez",
+    2
+   ],
+   [
+    "Neymar",
+    2
+   ],
+   [
+    "Ivan Rakitić",
+    2
+   ],
+   [
+    "Javier Mascherano",
+    2
+   ],
+   [
+    "Willian Pacho",
+    2
+   ],
+   [
+    "João Neves",
+    2
+   ],
+   [
+    "Benjamin Pavard",
+    2
+   ],
+   [
+    "Samuel Umtiti",
+    2
+   ],
+   [
+    "Olivier Giroud",
+    2
+   ],
+   [
+    "Blaise Matuidi",
+    2
+   ],
+   [
+    "Lucas Hernandez",
+    2
+   ],
+   [
+    "Victor Osimhen",
+    2
+   ],
+   [
+    "Lisandro Martínez",
+    2
+   ],
+   [
+    "Nicolás González",
+    2
    ]
   ],
   "seeds": [
-   5000000000,
-   5000000001,
-   1971462249,
-   935174906,
-   364507637,
-   1801857557,
-   69312256,
-   1329193735,
-   3310511491,
-   1470798686,
-   646601098,
-   3542793433,
-   3144918705,
-   2587677491,
-   124949379,
-   3461381840,
-   362281584,
-   3519186795,
-   3713351202,
-   3164706059,
-   2174351620,
-   429105995,
-   3405261466,
-   2936366772,
-   283333881,
-   2781797516,
-   2124366818,
-   2171616637,
-   3045984243,
-   3529402458,
-   757476748,
-   3868345290,
-   2429618705,
-   983756623,
-   3442243185,
-   248396180,
-   3939739380,
-   1096472086,
-   103344280,
-   2863978165,
-   3592545775,
-   2840838070,
-   3312769466,
-   1573289845,
-   716004818,
-   1340220791,
-   4239527744,
-   3626521923,
-   2480140243,
-   2877932777,
-   3629611361,
-   2394089843,
-   3711627732,
-   1501046667,
-   3548188752,
-   2235932794,
-   3784346612,
-   4099750466,
-   1170370689,
-   825753078,
-   1392835900,
-   2603499321,
-   3328513357,
-   838550908,
-   2832388971,
-   2839941225,
-   2822703008,
-   2500014708,
-   3884701877,
-   1993100658,
-   4026263682,
-   1592218330,
-   2845551802,
-   3492875587,
-   2851988545,
-   1012536503,
-   1471535003,
-   3551985062,
-   1300619743,
-   1507646185,
-   2281021360,
-   180822026,
-   1664426611,
-   2166764655,
-   1485619187,
-   3896595380,
-   1616539980,
-   2085449014,
-   3979883606,
-   2431714469,
-   3018025617,
-   2431455560,
-   331168020,
-   3810713310,
-   167504356,
-   2924075128,
-   2531261313,
-   2292893492,
-   1916785209,
-   2818831248
+   3708638315,
+   1126281252,
+   2697282407,
+   3400233381,
+   436907945,
+   3772304630,
+   2685061395,
+   1813003278,
+   2049648306,
+   2717914994,
+   4213015443,
+   1940558459,
+   2915774867,
+   874848972,
+   765675064,
+   1313925507,
+   433624827,
+   1273990883,
+   615272735,
+   4159837777,
+   4122574504,
+   737650568,
+   3563962264,
+   3962702522,
+   3868345278,
+   983756599,
+   3303753381,
+   632322970,
+   1348751813,
+   3387831771,
+   2359978356,
+   1067864854,
+   988006803,
+   1573289824,
+   3294400292,
+   1416580830,
+   847173318,
+   1908588192,
+   2335527523,
+   4239527732,
+   2292492357,
+   3770966777,
+   3034582783,
+   663655486,
+   2192346807,
+   4227717719,
+   2842268506,
+   980817339,
+   1392835899,
+   2739873236,
+   1037588311,
+   2839941184,
+   2500014712,
+   2155358265,
+   3332071107,
+   2772521818,
+   265459013,
+   2700803937,
+   251218564,
+   996053601,
+   1664426589,
+   2166764665,
+   1485619143,
+   3896595387,
+   1616539989,
+   2085449047,
+   3979883594,
+   2431714457,
+   3018025547,
+   2431455548,
+   331167989,
+   3810713296,
+   1643173316,
+   104521205,
+   1741489454,
+   282583178,
+   4229302085,
+   495407503,
+   1916785199,
+   2437150159,
+   1011670876,
+   2818831259,
+   305120292,
+   2725460985,
+   4069955341,
+   2498187617,
+   2736006916,
+   4789260,
+   3398128658,
+   2839428642,
+   2765326145,
+   2018428897,
+   3564337555,
+   479500969,
+   1311650019,
+   1020707955,
+   3602037299,
+   3240271963,
+   74899020,
+   3760365215
   ]
  },
  "Connections": {
   "themes": [
    [
     "HISTORIC_MATCH",
-    53
+    57
    ],
    [
     "NATIONAL_TEAM",
-    52
-   ],
-   [
-    "GOAL_RECORD",
-    45
+    53
    ],
    [
     "TEAM_ACHIEVEMENT",
-    44
-   ],
-   [
-    "CLUB_HISTORY",
-    44
-   ],
-   [
-    "SHIRT_NUMBER",
-    41
-   ],
-   [
-    "SPECIAL_FACT",
-    33
+    51
    ],
    [
     "INDIVIDUAL_AWARD",
-    33
+    50
+   ],
+   [
+    "SHIRT_NUMBER",
+    48
+   ],
+   [
+    "CLUB_HISTORY",
+    48
+   ],
+   [
+    "SPECIAL_FACT",
+    34
    ],
    [
     "TRANSFER",
-    29
+    24
    ],
    [
     "COACH",
-    26
+    22
+   ],
+   [
+    "GOAL_RECORD",
+    13
    ]
   ],
   "years": [
    [
     "2010–19",
-    770
+    717
    ],
    [
     "2020+",
-    367
-   ],
-   [
-    "без года",
-    236
+    432
    ],
    [
     "2000–09",
-    222
+    256
+   ],
+   [
+    "без года",
+    192
    ],
    [
     "до 2000",
-    5
+    3
    ]
   ],
   "participants": [
-   [
-    "Kingsley Coman",
-    18
-   ],
-   [
-    "Mohamed Salah",
-    17
-   ],
-   [
-    "Danny Drinkwater",
-    16
-   ],
-   [
-    "Robert Lewandowski",
-    15
-   ],
    [
     "Lionel Messi",
     15
    ],
    [
-    "Filipe Luís",
+    "Sergio Ramos",
     14
    ],
    [
-    "Kasper Schmeichel",
+    "Robert Lewandowski",
     14
    ],
    [
-    "Kai Havertz",
+    "Emmanuel Adebayor",
     13
    ],
    [
-    "Neymar",
+    "Mohamed Salah",
     13
    ],
    [
@@ -892,19 +1120,19 @@
     13
    ],
    [
+    "Kasper Schmeichel",
+    13
+   ],
+   [
+    "İlkay Gündoğan",
+    12
+   ],
+   [
     "Cristiano Ronaldo",
     12
    ],
    [
-    "Gerard Piqué",
-    12
-   ],
-   [
-    "Gareth Bale",
-    12
-   ],
-   [
-    "Roberto Soldado",
+    "Ousmane Dembélé",
     12
    ],
    [
@@ -912,75 +1140,51 @@
     12
    ],
    [
-    "Xherdan Shaqiri",
+    "Harry Kane",
     12
+   ],
+   [
+    "Philippe Coutinho",
+    12
+   ],
+   [
+    "Luka Modrić",
+    12
+   ],
+   [
+    "Jamie Vardy",
+    11
+   ],
+   [
+    "Fernando Torres",
+    11
+   ],
+   [
+    "Gareth Bale",
+    11
    ],
    [
     "Sergio Reguilón",
-    12
+    11
    ],
    [
-    "Serge Gnabry",
-    12
+    "Zlatan Ibrahimović",
+    11
+   ],
+   [
+    "Marcos Alonso",
+    11
    ],
    [
     "César Azpilicueta",
-    12
-   ],
-   [
-    "Achraf Hakimi",
     11
    ],
    [
-    "Sergio Ramos",
+    "Kingsley Coman",
     11
    ],
    [
-    "Leon Goretzka",
-    11
-   ],
-   [
-    "Kylian Mbappé",
-    11
-   ],
-   [
-    "Mario Götze",
-    11
-   ],
-   [
-    "Ronaldo",
-    11
-   ],
-   [
-    "Wes Morgan",
-    11
-   ],
-   [
-    "Shinji Okazaki",
-    11
-   ],
-   [
-    "N'Golo Kanté",
-    10
-   ],
-   [
-    "Christian Fuchs",
-    10
-   ],
-   [
-    "Memphis Depay",
-    10
-   ],
-   [
-    "Alexis Sánchez",
-    10
-   ],
-   [
-    "Miralem Pjanić",
-    10
-   ],
-   [
-    "Ángel Di María",
+    "Nacho",
     10
    ],
    [
@@ -988,15 +1192,11 @@
     10
    ],
    [
-    "Thibaut Courtois",
+    "Álvaro Morata",
     10
    ],
    [
-    "Diego Forlán",
-    10
-   ],
-   [
-    "Fernando Torres",
+    "Petr Čech",
     10
    ],
    [
@@ -1008,11 +1208,35 @@
     10
    ],
    [
-    "Luka Modrić",
+    "Daniel Sturridge",
     10
    ],
    [
-    "Rodrygo",
+    "Benjamin Pavard",
+    10
+   ],
+   [
+    "Neymar",
+    10
+   ],
+   [
+    "Thibaut Courtois",
+    10
+   ],
+   [
+    "Saúl Ñíguez",
+    10
+   ],
+   [
+    "Keylor Navas",
+    10
+   ],
+   [
+    "Cesc Fàbregas",
+    10
+   ],
+   [
+    "Shinji Okazaki",
     10
    ],
    [
@@ -1020,55 +1244,83 @@
     10
    ],
    [
-    "Mason Mount",
+    "Xherdan Shaqiri",
     10
+   ],
+   [
+    "Mario Götze",
+    10
+   ],
+   [
+    "Filipe Luís",
+    10
+   ],
+   [
+    "Danny Drinkwater",
+    9
+   ],
+   [
+    "Radamel Falcao",
+    9
+   ],
+   [
+    "Iker Casillas",
+    9
+   ],
+   [
+    "Manuel Neuer",
+    9
+   ],
+   [
+    "Ángel Di María",
+    9
+   ],
+   [
+    "David Luiz",
+    9
+   ],
+   [
+    "David Beckham",
+    9
+   ],
+   [
+    "Eric Dier",
+    9
    ],
    [
     "Ivan Perišić",
-    10
+    9
    ],
    [
     "Erling Haaland",
-    10
-   ],
-   [
-    "Leroy Sané",
-    10
-   ],
-   [
-    "Marc Albrighton",
     9
    ],
    [
-    "Edinson Cavani",
+    "Achraf Hakimi",
     9
    ],
    [
-    "Divock Origi",
+    "Gerard Piqué",
     9
    ],
    [
-    "Son Heung-min",
+    "Karim Benzema",
     9
    ],
    [
-    "Rafael van der Vaart",
+    "Toni Kroos",
     9
    ],
    [
-    "Álvaro Morata",
+    "Vitinha",
     9
    ],
    [
-    "Gianluigi Buffon",
+    "Kai Havertz",
     9
    ],
    [
-    "Pedro",
-    9
-   ],
-   [
-    "Benjamin Pavard",
+    "Roberto Carlos",
     9
    ],
    [
@@ -1076,31 +1328,19 @@
     9
    ],
    [
-    "Zlatan Ibrahimović",
+    "Miralem Pjanić",
     9
    ],
    [
-    "Keylor Navas",
-    9
-   ],
-   [
-    "Antoine Griezmann",
-    9
-   ],
-   [
-    "Daley Blind",
-    9
-   ],
-   [
-    "João Cancelo",
-    9
-   ],
-   [
-    "Jamie Vardy",
+    "Roberto Soldado",
     8
    ],
    [
-    "Paul Pogba",
+    "Federico Chiesa",
+    8
+   ],
+   [
+    "Michael Owen",
     8
    ],
    [
@@ -1108,43 +1348,11 @@
     8
    ],
    [
-    "Niklas Süle",
+    "Rafael van der Vaart",
     8
    ],
    [
-    "Lucas Hernandez",
-    8
-   ],
-   [
-    "Radamel Falcao",
-    8
-   ],
-   [
-    "Zinedine Zidane",
-    8
-   ],
-   [
-    "Roberto Carlos",
-    8
-   ],
-   [
-    "Willian",
-    8
-   ],
-   [
-    "Luke Shaw",
-    8
-   ],
-   [
-    "Corentin Tolisso",
-    8
-   ],
-   [
-    "Ousmane Dembélé",
-    8
-   ],
-   [
-    "Thierry Henry",
+    "Blaise Matuidi",
     8
    ],
    [
@@ -1152,11 +1360,19 @@
     8
    ],
    [
-    "Javier Hernández",
+    "Cafu",
     8
    ],
    [
-    "Philippe Coutinho",
+    "Memphis Depay",
+    8
+   ],
+   [
+    "Alexis Sánchez",
+    8
+   ],
+   [
+    "Wes Morgan",
     8
    ],
    [
@@ -1164,19 +1380,7 @@
     8
    ],
    [
-    "Leonardo Bonucci",
-    8
-   ],
-   [
-    "Paolo Maldini",
-    8
-   ],
-   [
-    "Thiago Motta",
-    8
-   ],
-   [
-    "Joe Hart",
+    "Bastian Schweinsteiger",
     8
    ],
    [
@@ -1184,67 +1388,23 @@
     8
    ],
    [
-    "Eric Dier",
-    8
-   ],
-   [
-    "Olivier Giroud",
+    "Christian Fuchs",
     7
    ],
    [
-    "Emmanuel Adebayor",
+    "Tammy Abraham",
     7
    ],
    [
-    "Benedikt Höwedes",
+    "Hugo Lloris",
     7
    ],
    [
-    "Marcos Alonso",
+    "Kylian Mbappé",
     7
    ],
    [
-    "Enzo Fernández",
-    7
-   ],
-   [
-    "Marcos Acuña",
-    7
-   ],
-   [
-    "Jordan Henderson",
-    7
-   ],
-   [
-    "İlkay Gündoğan",
-    7
-   ],
-   [
-    "Cesc Fàbregas",
-    7
-   ],
-   [
-    "Danny Simpson",
-    7
-   ],
-   [
-    "Lucas Moura",
-    7
-   ],
-   [
-    "Karim Benzema",
-    7
-   ],
-   [
-    "Raheem Sterling",
-    7
-   ],
-   [
-    "Rodri",
-    7
-   ],
-   [
-    "Vinícius Júnior",
+    "Jérôme Boateng",
     7
    ],
    [
@@ -1252,23 +1412,11 @@
     7
    ],
    [
-    "David Beckham",
+    "Edinson Cavani",
     7
    ],
    [
-    "Diogo Jota",
-    7
-   ],
-   [
-    "Michael Owen",
-    7
-   ],
-   [
-    "Marcus Rashford",
-    7
-   ],
-   [
-    "Bastian Schweinsteiger",
+    "Nathan Aké",
     7
    ],
    [
@@ -1276,31 +1424,91 @@
     7
    ],
    [
-    "Dani Alves",
+    "Deco",
     7
    ],
    [
-    "Marco Materazzi",
+    "Corentin Tolisso",
+    7
+   ],
+   [
+    "N'Golo Kanté",
+    7
+   ],
+   [
+    "Gabriel Magalhães",
+    7
+   ],
+   [
+    "Mason Mount",
+    7
+   ],
+   [
+    "Pierre-Emerick Aubameyang",
+    7
+   ],
+   [
+    "Raheem Sterling",
+    7
+   ],
+   [
+    "Robert Huth",
     6
    ],
    [
-    "Mesut Özil",
+    "Joe Hart",
     6
    ],
    [
-    "Sami Khedira",
+    "Frank Lampard",
     6
    ],
    [
-    "Raúl",
+    "Luis Suárez",
     6
    ],
    [
-    "Gilberto Silva",
+    "Gonzalo Montiel",
     6
    ],
    [
-    "Hakim Ziyech",
+    "Kaká",
+    6
+   ],
+   [
+    "Son Heung-min",
+    6
+   ],
+   [
+    "Pedro",
+    6
+   ],
+   [
+    "Marcus Thuram",
+    6
+   ],
+   [
+    "Diego Forlán",
+    6
+   ],
+   [
+    "Marcos Llorente",
+    6
+   ],
+   [
+    "Riyad Mahrez",
+    6
+   ],
+   [
+    "Danny Simpson",
+    6
+   ],
+   [
+    "Jorginho",
+    6
+   ],
+   [
+    "Jordan Henderson",
     6
    ],
    [
@@ -1308,59 +1516,27 @@
     6
    ],
    [
-    "Petr Čech",
+    "Nuno Mendes",
     6
    ],
    [
-    "William Gallas",
+    "Michael Olise",
     6
    ],
    [
-    "Lukas Podolski",
+    "Liam Delap",
     6
    ],
    [
-    "Wayne Rooney",
+    "Juan Mata",
     6
    ],
    [
-    "Jérôme Boateng",
+    "David Silva",
     6
    ],
    [
-    "Hugo Lloris",
-    6
-   ],
-   [
-    "Daniel Sturridge",
-    6
-   ],
-   [
-    "Raphaël Varane",
-    6
-   ],
-   [
-    "Harry Kane",
-    6
-   ],
-   [
-    "Federico Chiesa",
-    6
-   ],
-   [
-    "Pierre-Emerick Aubameyang",
-    6
-   ],
-   [
-    "Nico Williams",
-    6
-   ],
-   [
-    "Éder",
-    6
-   ],
-   [
-    "Sadio Mané",
+    "Nicolas Anelka",
     6
    ],
    [
@@ -1368,67 +1544,71 @@
     6
    ],
    [
-    "Toni Kroos",
+    "Romelu Lukaku",
     6
    ],
    [
-    "Blaise Matuidi",
+    "Thiago Motta",
     6
    ],
    [
-    "Saúl Ñíguez",
+    "David Alaba",
     6
    ],
    [
-    "Nicolás Tagliafico",
+    "Divock Origi",
     6
    ],
    [
-    "Manuel Neuer",
+    "Rodri",
     6
    ],
    [
-    "Joshua Kimmich",
-    5
+    "Antoine Griezmann",
+    6
    ],
    [
-    "Julián Álvarez",
-    5
-   ],
-   [
-    "Anthony Martial",
-    5
-   ],
-   [
-    "Fabinho",
-    5
-   ],
-   [
-    "David Trezeguet",
-    5
-   ],
-   [
-    "Julian Draxler",
-    5
-   ],
-   [
-    "Lisandro Martínez",
-    5
-   ],
-   [
-    "Jude Bellingham",
-    5
-   ],
-   [
-    "Robin van Persie",
-    5
-   ],
-   [
-    "Cafu",
-    5
+    "Olivier Giroud",
+    6
    ],
    [
     "Virgil van Dijk",
+    6
+   ],
+   [
+    "Alisson",
+    5
+   ],
+   [
+    "Ederson",
+    5
+   ],
+   [
+    "Adrien Rabiot",
+    5
+   ],
+   [
+    "Andrej Kramarić",
+    5
+   ],
+   [
+    "Victor Moses",
+    5
+   ],
+   [
+    "Joe Cole",
+    5
+   ],
+   [
+    "Éder",
+    5
+   ],
+   [
+    "Ashley Cole",
+    5
+   ],
+   [
+    "Gary Cahill",
     5
    ],
    [
@@ -1436,23 +1616,7 @@
     5
    ],
    [
-    "Nahuel Molina",
-    5
-   ],
-   [
-    "Sylvain Wiltord",
-    5
-   ],
-   [
-    "Renato Sanches",
-    5
-   ],
-   [
-    "Luis Suárez",
-    5
-   ],
-   [
-    "Toby Alderweireld",
+    "Rodrigo De Paul",
     5
    ],
    [
@@ -1460,15 +1624,15 @@
     5
    ],
    [
-    "Robert Huth",
+    "Désiré Doué",
     5
    ],
    [
-    "Marcus Thuram",
+    "Andriy Shevchenko",
     5
    ],
    [
-    "Riyad Mahrez",
+    "Kieran Trippier",
     5
    ],
    [
@@ -1476,7 +1640,107 @@
     5
    ],
    [
-    "Rodrigo De Paul",
+    "Gianluigi Buffon",
+    5
+   ],
+   [
+    "Marco Materazzi",
+    5
+   ],
+   [
+    "Daley Blind",
+    5
+   ],
+   [
+    "Enzo Fernández",
+    5
+   ],
+   [
+    "Declan Rice",
+    5
+   ],
+   [
+    "Zinedine Zidane",
+    5
+   ],
+   [
+    "Gilberto Silva",
+    5
+   ],
+   [
+    "Gonzalo Higuaín",
+    5
+   ],
+   [
+    "Lukas Podolski",
+    5
+   ],
+   [
+    "Joel Matip",
+    5
+   ],
+   [
+    "Ivan Rakitić",
+    5
+   ],
+   [
+    "Marc Albrighton",
+    5
+   ],
+   [
+    "Édouard Mendy",
+    5
+   ],
+   [
+    "Khvicha Kvaratskhelia",
+    5
+   ],
+   [
+    "Samuel Umtiti",
+    5
+   ],
+   [
+    "Lucas Hernandez",
+    5
+   ],
+   [
+    "Mauro Camoranesi",
+    4
+   ],
+   [
+    "David Villa",
+    4
+   ],
+   [
+    "Dani Alves",
+    4
+   ],
+   [
+    "Robin van Persie",
+    4
+   ],
+   [
+    "Luís Figo",
+    4
+   ],
+   [
+    "Toby Alderweireld",
+    4
+   ],
+   [
+    "João Pedro",
+    4
+   ],
+   [
+    "Willian",
+    4
+   ],
+   [
+    "Phil Foden",
+    4
+   ],
+   [
+    "Marc-André ter Stegen",
     4
    ],
    [
@@ -1484,63 +1748,67 @@
     4
    ],
    [
-    "Mikel Oyarzabal",
+    "Eden Hazard",
     4
    ],
    [
-    "Nathan Aké",
+    "Sadio Mané",
     4
    ],
    [
-    "Adrien Rabiot",
+    "Lisandro Martínez",
     4
    ],
    [
-    "David Luiz",
+    "Andrea Barzagli",
     4
    ],
    [
-    "Xavi",
+    "Fabio Cannavaro",
     4
    ],
    [
-    "Jesús Navas",
+    "Moisés Caicedo",
     4
    ],
    [
-    "Didier Drogba",
+    "Reece James",
     4
    ],
    [
-    "Victor Moses",
+    "Paul Pogba",
     4
    ],
    [
-    "Joe Cole",
+    "Julian Draxler",
     4
    ],
    [
-    "Douglas Costa",
+    "Wayne Rooney",
     4
    ],
    [
-    "Ivan Rakitić",
+    "Nicolás Tagliafico",
     4
    ],
    [
-    "Kieran Trippier",
+    "Marcos Acuña",
     4
    ],
    [
-    "Dele Alli",
+    "Fabinho",
     4
    ],
    [
-    "Gonzalo Montiel",
+    "Lucas Moura",
     4
    ],
    [
-    "Jorginho",
+    "Gianluigi Donnarumma",
+    4
+   ],
+   [
+    "Vinícius Júnior",
     4
    ],
    [
@@ -1548,39 +1816,19 @@
     4
    ],
    [
-    "Andrej Kramarić",
+    "Douglas Costa",
     4
    ],
    [
-    "Gavi",
+    "Pepe",
     4
    ],
    [
-    "Christian Eriksen",
+    "Julián Álvarez",
     4
    ],
    [
-    "Presnel Kimpembe",
-    4
-   ],
-   [
-    "Philipp Lahm",
-    4
-   ],
-   [
-    "Alexis Mac Allister",
-    4
-   ],
-   [
-    "Eden Hazard",
-    4
-   ],
-   [
-    "Alphonso Davies",
-    4
-   ],
-   [
-    "Emiliano Martínez",
+    "Erik Lamela",
     4
    ],
    [
@@ -1588,39 +1836,19 @@
     4
    ],
    [
-    "Samuel Umtiti",
+    "Lamine Yamal",
     4
    ],
    [
-    "David Alaba",
+    "Joshua Kimmich",
     4
    ],
    [
-    "Miroslav Klose",
-    3
+    "Pepe Reina",
+    4
    ],
    [
-    "Anderson",
-    3
-   ],
-   [
-    "Jesse Lingard",
-    3
-   ],
-   [
-    "Marco Verratti",
-    3
-   ],
-   [
-    "Landon Donovan",
-    3
-   ],
-   [
-    "Alisson",
-    3
-   ],
-   [
-    "Trent Alexander-Arnold",
+    "Aurélien Tchouaméni",
     3
    ],
    [
@@ -1628,47 +1856,19 @@
     3
    ],
    [
-    "Sergio Agüero",
+    "Aleksandar Mitrović",
     3
    ],
    [
-    "Mario Mandžukić",
+    "Francesco Totti",
     3
    ],
    [
-    "Deco",
+    "Sylvain Wiltord",
     3
    ],
    [
-    "Erik Lamela",
-    3
-   ],
-   [
-    "Cristian Romero",
-    3
-   ],
-   [
-    "David Silva",
-    3
-   ],
-   [
-    "Cole Palmer",
-    3
-   ],
-   [
-    "Fabio Cannavaro",
-    3
-   ],
-   [
-    "Gonzalo Higuaín",
-    3
-   ],
-   [
-    "Carles Puyol",
-    3
-   ],
-   [
-    "Andrew Robertson",
+    "Mikel Oyarzabal",
     3
    ],
    [
@@ -1676,95 +1876,183 @@
     3
    ],
    [
-    "Thiago Silva",
-    3
-   ],
-   [
-    "Pedri",
-    3
-   ],
-   [
-    "Nicolas Anelka",
-    3
-   ],
-   [
-    "Kaká",
+    "Leon Goretzka",
     3
    ],
    [
     "Mario Balotelli",
-    2
-   ],
-   [
-    "Roberto Firmino",
-    2
-   ],
-   [
-    "Juan Mata",
-    2
-   ],
-   [
-    "Phil Foden",
-    2
-   ],
-   [
-    "Kyle Walker",
-    2
-   ],
-   [
-    "Antony",
-    2
-   ],
-   [
-    "Matthijs de Ligt",
-    2
+    3
    ],
    [
     "Alexandre Pato",
-    2
+    3
    ],
    [
-    "Ruud van Nistelrooy",
-    2
-   ],
-   [
-    "Mats Hummels",
-    2
-   ],
-   [
-    "Joan Capdevila",
-    2
-   ],
-   [
-    "Casemiro",
-    2
-   ],
-   [
-    "Marcelo",
-    2
-   ],
-   [
-    "Andrea Barzagli",
-    2
-   ],
-   [
-    "Daniele De Rossi",
-    2
+    "Raphaël Varane",
+    3
    ],
    [
     "Ricardo Carvalho",
+    3
+   ],
+   [
+    "Raúl",
+    3
+   ],
+   [
+    "Thierry Henry",
+    3
+   ],
+   [
+    "Arturo Vidal",
+    3
+   ],
+   [
+    "Steve Sidwell",
+    3
+   ],
+   [
+    "Wesley Sneijder",
+    3
+   ],
+   [
+    "Ruud van Nistelrooy",
+    3
+   ],
+   [
+    "Xavi",
+    3
+   ],
+   [
+    "Simone Perrotta",
+    3
+   ],
+   [
+    "Malo Gusto",
+    3
+   ],
+   [
+    "Lucas Paquetá",
+    3
+   ],
+   [
+    "Cristian Romero",
+    3
+   ],
+   [
+    "Jude Bellingham",
+    3
+   ],
+   [
+    "Thomas Meunier",
+    3
+   ],
+   [
+    "Per Mertesacker",
+    3
+   ],
+   [
+    "Jordi Alba",
+    3
+   ],
+   [
+    "Franco Di Santo",
+    3
+   ],
+   [
+    "Rivaldo",
+    3
+   ],
+   [
+    "Trent Alexander-Arnold",
+    3
+   ],
+   [
+    "Jack Wilshere",
+    3
+   ],
+   [
+    "Hulk",
+    3
+   ],
+   [
+    "William Gallas",
+    3
+   ],
+   [
+    "Mateo Kovačić",
+    3
+   ],
+   [
+    "Leroy Sané",
+    3
+   ],
+   [
+    "Luke Shaw",
+    3
+   ],
+   [
+    "Jesse Lingard",
+    3
+   ],
+   [
+    "Serge Gnabry",
+    3
+   ],
+   [
+    "Gennaro Gattuso",
+    3
+   ],
+   [
+    "Daniele De Rossi",
+    3
+   ],
+   [
+    "Thiago Silva",
+    3
+   ],
+   [
+    "Andrew Robertson",
+    3
+   ],
+   [
+    "Hakim Ziyech",
+    3
+   ],
+   [
+    "João Cancelo",
+    3
+   ],
+   [
+    "Renato Sanches",
+    3
+   ],
+   [
+    "Timo Werner",
+    3
+   ],
+   [
+    "Christian Eriksen",
+    3
+   ],
+   [
+    "Rúben Dias",
+    3
+   ],
+   [
+    "Philipp Lahm",
+    3
+   ],
+   [
+    "Alessandro Nesta",
     2
    ],
    [
-    "Ciro Immobile",
+    "Niklas Süle",
     2
    ],
    [
-    "Nicolò Barella",
-    2
-   ],
-   [
-    "Nemanja Matić",
+    "Dirk Kuyt",
     2
    ],
    [
@@ -1772,99 +2060,155 @@
     2
    ],
    [
-    "Jordi Alba",
+    "Alessandro Del Piero",
     2
    ],
    [
-    "James Milner",
+    "Fabio Grosso",
     2
    ],
    [
-    "Arturo Vidal",
+    "Levi Colwill",
     2
    ],
    [
-    "Timo Werner",
+    "Trevoh Chalobah",
     2
-   ],
-   [
-    "Thomas Meunier",
-    2
-   ],
-   [
-    "Federico Valverde",
-    2
-   ],
-   [
-    "Éder Militão",
-    2
-   ],
-   [
-    "Marco Asensio",
-    2
-   ],
-   [
-    "Gennaro Gattuso",
-    2
-   ],
-   [
-    "Simone Perrotta",
-    2
-   ],
-   [
-    "Romelu Lukaku",
-    2
-   ],
-   [
-    "Iker Casillas",
-    2
-   ],
-   [
-    "Bukayo Saka",
-    2
-   ],
-   [
-    "Per Mertesacker",
-    2
-   ],
-   [
-    "Giorgio Chiellini",
-    2
-   ],
-   [
-    "Giovanni Di Lorenzo",
-    2
-   ],
-   [
-    "Ferland Mendy",
-    2
-   ],
-   [
-    "David Villa",
-    2
-   ],
-   [
-    "Joel Matip",
-    2
-   ],
-   [
-    "John Stones",
-    1
-   ],
-   [
-    "Bruno Fernandes",
-    1
-   ],
-   [
-    "David de Gea",
-    1
-   ],
-   [
-    "Harry Winks",
-    1
    ],
    [
     "Júlio César",
+    2
+   ],
+   [
+    "Maicon",
+    2
+   ],
+   [
+    "Aaron Ramsey",
+    2
+   ],
+   [
+    "Benedikt Höwedes",
+    2
+   ],
+   [
+    "Mats Hummels",
+    2
+   ],
+   [
+    "Casemiro",
+    2
+   ],
+   [
+    "Didier Drogba",
+    2
+   ],
+   [
+    "Marco Verratti",
+    2
+   ],
+   [
+    "Landon Donovan",
+    2
+   ],
+   [
+    "Sami Khedira",
+    2
+   ],
+   [
+    "Dele Alli",
+    2
+   ],
+   [
+    "Emiliano Martínez",
+    2
+   ],
+   [
+    "John Obi Mikel",
+    2
+   ],
+   [
+    "Nahuel Molina",
+    2
+   ],
+   [
+    "Presnel Kimpembe",
+    2
+   ],
+   [
+    "Darwin Núñez",
+    2
+   ],
+   [
+    "Paolo Maldini",
+    2
+   ],
+   [
+    "Alexis Mac Allister",
+    2
+   ],
+   [
+    "Anderson",
+    2
+   ],
+   [
+    "Sergio Busquets",
+    2
+   ],
+   [
+    "Miroslav Klose",
+    2
+   ],
+   [
+    "Unai Simón",
+    2
+   ],
+   [
+    "Pedri",
+    2
+   ],
+   [
+    "Georginio Wijnaldum",
+    2
+   ],
+   [
+    "Alphonso Davies",
+    2
+   ],
+   [
+    "Peter Crouch",
+    2
+   ],
+   [
+    "Andrea Pirlo",
+    2
+   ],
+   [
+    "Cole Palmer",
+    2
+   ],
+   [
+    "Ronaldo",
+    2
+   ],
+   [
+    "Javier Hernández",
+    2
+   ],
+   [
+    "Kyle Walker",
+    2
+   ],
+   [
+    "Gavi",
+    1
+   ],
+   [
+    "Gianluca Zambrotta",
+    1
+   ],
+   [
+    "Nico Williams",
     1
    ],
    [
@@ -1872,35 +2216,15 @@
     1
    ],
    [
-    "Fernandinho",
+    "Marcelo",
     1
    ],
    [
-    "Hulk",
+    "Frenkie de Jong",
     1
    ],
    [
-    "Frank Lampard",
-    1
-   ],
-   [
-    "Nacho",
-    1
-   ],
-   [
-    "Alessandro Nesta",
-    1
-   ],
-   [
-    "Harry Maguire",
-    1
-   ],
-   [
-    "John Obi Mikel",
-    1
-   ],
-   [
-    "Marc-André ter Stegen",
+    "Marco Asensio",
     1
    ],
    [
@@ -1908,43 +2232,23 @@
     1
    ],
    [
-    "Aaron Ramsey",
+    "David de Gea",
     1
    ],
    [
-    "Andrea Pirlo",
+    "Luuk de Jong",
     1
    ],
    [
-    "Kobbie Mainoo",
+    "Luca Toni",
     1
    ],
    [
-    "Marc Guéhi",
+    "Jack Grealish",
     1
    ],
    [
-    "Sergio Busquets",
-    1
-   ],
-   [
-    "Mateo Kovačić",
-    1
-   ],
-   [
-    "Granit Xhaka",
-    1
-   ],
-   [
-    "Mauro Camoranesi",
-    1
-   ],
-   [
-    "Francesco Totti",
-    1
-   ],
-   [
-    "Pepe",
+    "David Trezeguet",
     1
    ],
    [
@@ -1952,35 +2256,75 @@
     1
    ],
    [
-    "Gabriel Jesus",
+    "Pedro Neto",
     1
    ],
    [
-    "Declan Rice",
+    "Mesut Özil",
     1
    ],
    [
-    "Aleksandar Mitrović",
+    "Antony",
     1
    ],
    [
-    "Isco",
+    "Bruno Fernandes",
     1
    ],
    [
-    "Eric Abidal",
+    "Marcus Rashford",
     1
    ],
    [
-    "Jack Wilshere",
+    "Mario Mandžukić",
     1
    ],
    [
-    "Aymeric Laporte",
+    "Ibrahima Konaté",
+    1
+   ],
+   [
+    "Joan Capdevila",
+    1
+   ],
+   [
+    "Jesús Navas",
     1
    ],
    [
     "Fabián Ruiz",
+    1
+   ],
+   [
+    "Robin Le Normand",
+    1
+   ],
+   [
+    "Luiz Gustavo",
+    1
+   ],
+   [
+    "James Milner",
+    1
+   ],
+   [
+    "Roberto Firmino",
+    1
+   ],
+   [
+    "Fred",
+    1
+   ],
+   [
+    "Jules Koundé",
+    1
+   ],
+   [
+    "Federico Valverde",
+    1
+   ],
+   [
+    "Ferland Mendy",
     1
    ],
    [
@@ -1992,15 +2336,23 @@
     1
    ],
    [
-    "Fabio Grosso",
+    "Gabriel Jesus",
     1
    ],
    [
-    "Luca Toni",
+    "Moussa Sissoko",
     1
    ],
    [
-    "Shinji Kagawa",
+    "Éder Militão",
+    1
+   ],
+   [
+    "Anthony Martial",
+    1
+   ],
+   [
+    "Leonardo Bonucci",
     1
    ],
    [
@@ -2008,161 +2360,157 @@
     1
    ],
    [
-    "Peter Crouch",
+    "Aymeric Laporte",
     1
    ],
    [
-    "Wesley Sneijder",
+    "Granit Xhaka",
     1
    ],
    [
-    "Jack Grealish",
-    1
-   ],
-   [
-    "Gary Cahill",
+    "Mousa Dembélé",
     1
    ]
   ],
   "seeds": [
-   2590229045,
-   1798480200,
-   700262752,
-   2997347133,
-   1509004968,
-   898125263,
-   1762083546,
-   91799377,
-   691941509,
-   297146230,
-   3762231036,
-   164255752,
-   368232666,
-   2380978828,
-   1321167335,
-   2851590179,
-   2502327937,
-   357992994,
-   4064852958,
-   4267271470,
-   1504733665,
-   3168936135,
-   2029267413,
-   1297252375,
-   2936385125,
-   1401743639,
-   1231034221,
-   3602341686,
-   435218486,
-   2135281776,
-   1002558986,
-   1949611049,
-   3294288821,
-   1358182138,
-   11506012,
-   1272620476,
-   2754615280,
-   2166484750,
-   1788617360,
-   4218144829,
-   1566372750,
-   1826900700,
-   435161549,
-   2040992156,
-   3323048683,
-   4271606842,
-   3327136613,
-   4154963337,
-   1130917424,
-   1788585804,
-   2031520060,
-   3499376401,
-   3525916255,
-   1066962320,
-   3201639230,
-   2569836569,
-   247139667,
-   558274991,
-   1968650136,
-   3608286505,
-   1253179583,
-   568311168,
-   2203651326,
-   2869415885,
-   3689909434,
-   148201079,
-   1825815037,
-   911712094,
-   4079935074,
-   3739379383,
-   376928287,
-   4174260887,
-   236058738,
-   2097200053,
-   3058397729,
-   1856589506,
-   2837509281,
-   1958034630,
-   624617197,
-   31974593,
-   1872384808,
-   4285396221,
-   3421304517,
-   2921206730,
-   3548087312,
-   3279228652,
-   297882346,
-   2537794769,
-   1498930088,
-   253663906,
-   2940686043,
-   678460225,
-   352337809,
-   1804644165,
-   1723978374,
-   1811449845,
-   821750173,
-   439005715,
-   4272190545,
-   3544584685
+   4281726142,
+   700261843,
+   3282999739,
+   1562556358,
+   2300190951,
+   3715753076,
+   3529816305,
+   1380921868,
+   1450736981,
+   165654795,
+   2220842280,
+   3031669255,
+   137411717,
+   322270914,
+   1964266739,
+   1817762225,
+   1677626675,
+   106431116,
+   2328260656,
+   2582535596,
+   2249521847,
+   458449828,
+   669904600,
+   2033876125,
+   1214920867,
+   788393221,
+   4014312249,
+   3365642017,
+   418588996,
+   1468284222,
+   2788957420,
+   1759866533,
+   722575936,
+   2194149725,
+   1084197150,
+   1061479295,
+   260954722,
+   2579327185,
+   2773955324,
+   1689584119,
+   2945883962,
+   3035497992,
+   3092777150,
+   3776569075,
+   766243549,
+   3803102988,
+   1983970349,
+   781708673,
+   3095881952,
+   1928322681,
+   3622783840,
+   2455444471,
+   1366722866,
+   1615691755,
+   2461197131,
+   2137197818,
+   2827668200,
+   3767367890,
+   3916618210,
+   4089710156,
+   1993798544,
+   2951755527,
+   3468454463,
+   3162116377,
+   3340932925,
+   3746788342,
+   122931785,
+   3354273775,
+   2397058997,
+   1697087718,
+   1071456360,
+   1786788077,
+   3356316557,
+   1895785307,
+   3999945400,
+   1175780130,
+   3479433980,
+   1234092629,
+   586009123,
+   444075248,
+   204909615,
+   4238013098,
+   428475217,
+   3058644697,
+   4056139243,
+   4164772708,
+   3404348235,
+   2830081143,
+   1942233205,
+   1200254332,
+   2782151401,
+   3749836519,
+   1159176106,
+   446513999,
+   206632277,
+   763310358,
+   1524787818,
+   4293371180,
+   2546739759,
+   2920557013
   ]
  },
  "Link": {
   "themes": [
    [
     "5+0",
-    79
+    80
    ],
    [
     "4+1",
-    21
+    20
    ]
   ],
   "years": [
    [
     "2010–19",
-    267
+    274
    ],
    [
     "2020+",
-    233
+    226
    ]
   ],
   "participants": [
    [
+    "Sergio Ramos",
+    9
+   ],
+   [
+    "Lionel Messi",
+    8
+   ],
+   [
+    "Achraf Hakimi",
+    7
+   ],
+   [
     "André Schürrle",
-    7
-   ],
-   [
-    "Vitinha",
-    7
-   ],
-   [
-    "Radamel Falcao",
-    7
-   ],
-   [
-    "Cristiano Ronaldo",
     6
    ],
    [
@@ -2170,75 +2518,43 @@
     6
    ],
    [
-    "Neymar",
+    "Zlatan Ibrahimović",
     6
    ],
    [
-    "Achraf Hakimi",
+    "Leandro Paredes",
     6
    ],
    [
-    "Lionel Messi",
+    "Thibaut Courtois",
     6
    ],
    [
-    "Ángel Di María",
-    6
+    "Marcos Acuña",
+    5
+   ],
+   [
+    "Jesús Navas",
+    5
+   ],
+   [
+    "Cristiano Ronaldo",
+    5
+   ],
+   [
+    "Kevin De Bruyne",
+    5
+   ],
+   [
+    "Toni Kroos",
+    5
    ],
    [
     "Henrikh Mkhitaryan",
-    6
-   ],
-   [
-    "Robert Lewandowski",
     5
    ],
    [
-    "Sergio Ramos",
-    5
-   ],
-   [
-    "Álvaro Morata",
-    5
-   ],
-   [
-    "Claudio Bravo",
-    5
-   ],
-   [
-    "Hugo Lloris",
-    5
-   ],
-   [
-    "Keylor Navas",
-    5
-   ],
-   [
-    "Mohamed Salah",
-    5
-   ],
-   [
-    "Thomas Vermaelen",
-    5
-   ],
-   [
-    "Edinson Cavani",
-    5
-   ],
-   [
-    "Ousmane Dembélé",
-    5
-   ],
-   [
-    "Alex Sandro",
-    5
-   ],
-   [
-    "Éder Militão",
-    5
-   ],
-   [
-    "Gareth Bale",
+    "Thomas Meunier",
     5
    ],
    [
@@ -2246,59 +2562,51 @@
     5
    ],
    [
-    "Philippe Coutinho",
+    "Kylian Mbappé",
     5
    ],
    [
-    "Aaron Ramsey",
-    4
+    "Georginio Wijnaldum",
+    5
    ],
    [
-    "Kevin De Bruyne",
-    4
+    "Radamel Falcao",
+    5
+   ],
+   [
+    "Philippe Coutinho",
+    5
    ],
    [
     "Frank Lampard",
     4
    ],
    [
-    "Jesús Navas",
+    "Raheem Sterling",
     4
    ],
    [
-    "Lucas Moura",
+    "Robert Lewandowski",
     4
    ],
    [
-    "Kylian Mbappé",
+    "Ángel Di María",
     4
    ],
    [
-    "Kingsley Coman",
+    "Nemanja Matić",
     4
    ],
    [
-    "Marcos Alonso",
+    "Nacho",
     4
    ],
    [
-    "Toni Kroos",
+    "Raphaël Varane",
     4
    ],
    [
-    "Thomas Meunier",
-    4
-   ],
-   [
-    "César Azpilicueta",
-    4
-   ],
-   [
-    "Iker Casillas",
-    4
-   ],
-   [
-    "Son Heung-min",
+    "Eden Hazard",
     4
    ],
    [
@@ -2306,27 +2614,187 @@
     4
    ],
    [
-    "Kevin Mirallas",
-    4
-   ],
-   [
-    "Jorginho",
-    4
-   ],
-   [
-    "Dimitri Payet",
-    4
-   ],
-   [
-    "Ivan Perišić",
-    4
-   ],
-   [
     "Marco Reus",
     4
    ],
    [
-    "Raphinha",
+    "Neymar",
+    4
+   ],
+   [
+    "Adrien Rabiot",
+    4
+   ],
+   [
+    "Alexis Sánchez",
+    4
+   ],
+   [
+    "Iker Casillas",
+    4
+   ],
+   [
+    "Álvaro Morata",
+    4
+   ],
+   [
+    "Éder Militão",
+    4
+   ],
+   [
+    "Gareth Bale",
+    4
+   ],
+   [
+    "Pedro",
+    4
+   ],
+   [
+    "Mateo Kovačić",
+    4
+   ],
+   [
+    "Mauro Icardi",
+    4
+   ],
+   [
+    "Edinson Cavani",
+    4
+   ],
+   [
+    "João Félix",
+    4
+   ],
+   [
+    "Matthijs de Ligt",
+    4
+   ],
+   [
+    "Manuel Neuer",
+    4
+   ],
+   [
+    "Gianluigi Donnarumma",
+    4
+   ],
+   [
+    "Keylor Navas",
+    3
+   ],
+   [
+    "César Azpilicueta",
+    3
+   ],
+   [
+    "Javi Martínez",
+    3
+   ],
+   [
+    "Pierre-Emerick Aubameyang",
+    3
+   ],
+   [
+    "Lucas Paquetá",
+    3
+   ],
+   [
+    "Thiago Silva",
+    3
+   ],
+   [
+    "Ashley Young",
+    3
+   ],
+   [
+    "Alex Sandro",
+    3
+   ],
+   [
+    "David de Gea",
+    3
+   ],
+   [
+    "Pepe",
+    3
+   ],
+   [
+    "Ivan Perišić",
+    3
+   ],
+   [
+    "Federico Valverde",
+    3
+   ],
+   [
+    "Mario Götze",
+    3
+   ],
+   [
+    "Mohamed Salah",
+    3
+   ],
+   [
+    "Alberto Gilardino",
+    3
+   ],
+   [
+    "Cesc Fàbregas",
+    3
+   ],
+   [
+    "Marco Verratti",
+    3
+   ],
+   [
+    "Antoine Griezmann",
+    3
+   ],
+   [
+    "Wayne Rooney",
+    3
+   ],
+   [
+    "Kevin Mirallas",
+    3
+   ],
+   [
+    "Patrice Evra",
+    3
+   ],
+   [
+    "Jude Bellingham",
+    3
+   ],
+   [
+    "Samuel Umtiti",
+    3
+   ],
+   [
+    "Ander Herrera",
+    3
+   ],
+   [
+    "Mario Balotelli",
+    3
+   ],
+   [
+    "Andrea Pirlo",
+    3
+   ],
+   [
+    "Son Heung-min",
+    3
+   ],
+   [
+    "Harry Kane",
+    3
+   ],
+   [
+    "David Luiz",
+    3
+   ],
+   [
+    "Marc-André ter Stegen",
     3
    ],
    [
@@ -2338,39 +2806,11 @@
     3
    ],
    [
-    "Georginio Wijnaldum",
-    3
-   ],
-   [
-    "Marcos Acuña",
-    3
-   ],
-   [
-    "Simon Mignolet",
-    3
-   ],
-   [
-    "Zlatan Ibrahimović",
-    3
-   ],
-   [
-    "Nemanja Matić",
-    3
-   ],
-   [
-    "Hakan Çalhanoğlu",
-    3
-   ],
-   [
-    "Ricardo Carvalho",
-    3
-   ],
-   [
-    "Harry Kane",
-    3
-   ],
-   [
     "Toby Alderweireld",
+    3
+   ],
+   [
+    "Luka Modrić",
     3
    ],
    [
@@ -2378,83 +2818,63 @@
     3
    ],
    [
-    "Mateo Kovačić",
+    "João Moutinho",
     3
    ],
    [
-    "Ander Herrera",
+    "Diego Godín",
     3
    ],
    [
-    "Jude Bellingham",
+    "Kieran Trippier",
     3
    ],
    [
-    "Axel Witsel",
+    "Juan Mata",
     3
    ],
    [
-    "Erling Haaland",
+    "Diogo Costa",
     3
    ],
    [
-    "Petr Čech",
+    "Marquinhos",
     3
    ],
    [
-    "Rúben Neves",
+    "Shinji Kagawa",
     3
    ],
    [
-    "Wayne Rooney",
+    "Marouane Fellaini",
     3
    ],
    [
-    "Thiago Silva",
+    "Ricardo Quaresma",
     3
    ],
    [
-    "İlkay Gündoğan",
+    "Nani",
     3
    ],
    [
-    "Ashley Young",
+    "Youri Tielemans",
     3
    ],
    [
-    "Kai Havertz",
+    "Antonio Rüdiger",
     3
    ],
    [
-    "Pepe Reina",
+    "Sergio Busquets",
     3
    ],
    [
-    "Antoine Griezmann",
+    "Théo Hernandez",
     3
    ],
    [
-    "Filipe Luís",
-    3
-   ],
-   [
-    "Pepe",
-    3
-   ],
-   [
-    "Nacho Monreal",
-    3
-   ],
-   [
-    "Andrés Iniesta",
-    3
-   ],
-   [
-    "Mario Götze",
-    3
-   ],
-   [
-    "Gareth Barry",
+    "Oscar",
     3
    ],
    [
@@ -2462,19 +2882,27 @@
     3
    ],
    [
-    "Mesut Özil",
+    "Jordi Alba",
     3
    ],
    [
-    "Diogo Jota",
+    "Sami Khedira",
     3
    ],
    [
-    "Steven Gerrard",
+    "Mario Mandžukić",
     3
    ],
    [
-    "Daley Blind",
+    "Lucas Moura",
+    3
+   ],
+   [
+    "Jorginho",
+    3
+   ],
+   [
+    "Christian Eriksen",
     3
    ],
    [
@@ -2482,227 +2910,19 @@
     3
    ],
    [
-    "Paulo Dybala",
-    3
-   ],
-   [
-    "Gerard Piqué",
-    3
-   ],
-   [
-    "Jérôme Boateng",
-    2
-   ],
-   [
-    "Nuri Şahin",
-    2
-   ],
-   [
-    "Jules Koundé",
-    2
-   ],
-   [
-    "Philipp Lahm",
-    2
-   ],
-   [
-    "Raphaël Varane",
-    2
-   ],
-   [
-    "Dani Carvajal",
-    2
-   ],
-   [
-    "Paul Pogba",
-    2
-   ],
-   [
-    "Lisandro Martínez",
-    2
-   ],
-   [
-    "Yannick Carrasco",
-    2
-   ],
-   [
     "Jordan Henderson",
+    3
+   ],
+   [
+    "Nuno Mendes",
     2
    ],
    [
-    "Federico Valverde",
+    "Mesut Özil",
     2
    ],
    [
-    "Leandro Paredes",
-    2
-   ],
-   [
-    "Leon Goretzka",
-    2
-   ],
-   [
-    "John Stones",
-    2
-   ],
-   [
-    "Antonio Rüdiger",
-    2
-   ],
-   [
-    "Alberto Gilardino",
-    2
-   ],
-   [
-    "Javi Martínez",
-    2
-   ],
-   [
-    "Isco",
-    2
-   ],
-   [
-    "Rodrygo",
-    2
-   ],
-   [
-    "Renato Sanches",
-    2
-   ],
-   [
-    "Frenkie de Jong",
-    2
-   ],
-   [
-    "Andriy Lunin",
-    2
-   ],
-   [
-    "Xabi Alonso",
-    2
-   ],
-   [
-    "Sami Khedira",
-    2
-   ],
-   [
-    "Casemiro",
-    2
-   ],
-   [
-    "Adrien Rabiot",
-    2
-   ],
-   [
-    "Julian Draxler",
-    2
-   ],
-   [
-    "Andrea Pirlo",
-    2
-   ],
-   [
-    "Édouard Mendy",
-    2
-   ],
-   [
-    "Nani",
-    2
-   ],
-   [
-    "Fernandinho",
-    2
-   ],
-   [
-    "David Alaba",
-    2
-   ],
-   [
-    "Florian Wirtz",
-    2
-   ],
-   [
-    "Gonzalo Higuaín",
-    2
-   ],
-   [
-    "Danilo",
-    2
-   ],
-   [
-    "Carlos Vela",
-    2
-   ],
-   [
-    "Rodri",
-    2
-   ],
-   [
-    "Olivier Giroud",
-    2
-   ],
-   [
-    "Pedro",
-    2
-   ],
-   [
-    "Marcelo",
-    2
-   ],
-   [
-    "Mario Mandžukić",
-    2
-   ],
-   [
-    "João Moutinho",
-    2
-   ],
-   [
-    "Ferran Torres",
-    2
-   ],
-   [
-    "Yaya Touré",
-    2
-   ],
-   [
-    "Wojciech Szczęsny",
-    2
-   ],
-   [
-    "Cesc Fàbregas",
-    2
-   ],
-   [
-    "Dani Alves",
-    2
-   ],
-   [
-    "Marc-André ter Stegen",
-    2
-   ],
-   [
-    "Enner Valencia",
-    2
-   ],
-   [
-    "Arda Güler",
-    2
-   ],
-   [
-    "Virgil van Dijk",
-    2
-   ],
-   [
-    "Miranda",
-    2
-   ],
-   [
-    "Luka Modrić",
-    2
-   ],
-   [
-    "Matthijs de Ligt",
+    "Jack Wilshere",
     2
    ],
    [
@@ -2710,23 +2930,31 @@
     2
    ],
    [
-    "Marquinhos",
+    "Fernandinho",
     2
    ],
    [
-    "Théo Hernandez",
+    "José Giménez",
     2
    ],
    [
-    "Alexis Sánchez",
+    "Andrés Iniesta",
     2
    ],
    [
-    "Sergio Busquets",
+    "Nuri Şahin",
     2
    ],
    [
-    "Antonio Valencia",
+    "Joshua Kimmich",
+    2
+   ],
+   [
+    "Paul Pogba",
+    2
+   ],
+   [
+    "Danilo",
     2
    ],
    [
@@ -2734,19 +2962,55 @@
     2
    ],
    [
-    "Timo Werner",
+    "Renato Sanches",
     2
    ],
    [
-    "Samuel Umtiti",
+    "Sergio Romero",
     2
    ],
    [
-    "Christian Eriksen",
+    "Axel Witsel",
     2
    ],
    [
-    "Manuel Neuer",
+    "Rodrygo",
+    2
+   ],
+   [
+    "Dimitri Payet",
+    2
+   ],
+   [
+    "Rúben Neves",
+    2
+   ],
+   [
+    "Douglas Costa",
+    2
+   ],
+   [
+    "Dele Alli",
+    2
+   ],
+   [
+    "Hugo Lloris",
+    2
+   ],
+   [
+    "İlkay Gündoğan",
+    2
+   ],
+   [
+    "Rúben Dias",
+    2
+   ],
+   [
+    "Pedri",
+    2
+   ],
+   [
+    "Pepe Reina",
     2
    ],
    [
@@ -2754,51 +3018,19 @@
     2
    ],
    [
-    "Gabriel Jesus",
+    "Gonzalo Higuaín",
     2
    ],
    [
-    "Gabriel Martinelli",
+    "Hakim Ziyech",
     2
    ],
    [
-    "Oscar",
+    "Anderson",
     2
    ],
    [
-    "David Luiz",
-    2
-   ],
-   [
-    "Mario Balotelli",
-    2
-   ],
-   [
-    "Nahuel Molina",
-    2
-   ],
-   [
-    "Marco Asensio",
-    2
-   ],
-   [
-    "Javier Mascherano",
-    2
-   ],
-   [
-    "Per Mertesacker",
-    2
-   ],
-   [
-    "Ivan Rakitić",
-    2
-   ],
-   [
-    "Marcus Rashford",
-    2
-   ],
-   [
-    "Thiago",
+    "Leroy Sané",
     2
    ],
    [
@@ -2806,15 +3038,75 @@
     2
    ],
    [
-    "Joel Matip",
+    "Emiliano Martínez",
     2
    ],
    [
-    "Youri Tielemans",
+    "Vitinha",
     2
    ],
    [
-    "Pierre-Emerick Aubameyang",
+    "Rui Patrício",
+    2
+   ],
+   [
+    "Richarlison",
+    2
+   ],
+   [
+    "Mats Hummels",
+    2
+   ],
+   [
+    "Thomas Vermaelen",
+    2
+   ],
+   [
+    "Serge Gnabry",
+    2
+   ],
+   [
+    "Yannick Carrasco",
+    2
+   ],
+   [
+    "Dayot Upamecano",
+    2
+   ],
+   [
+    "Petr Čech",
+    2
+   ],
+   [
+    "Sergio Agüero",
+    2
+   ],
+   [
+    "Anthony Martial",
+    2
+   ],
+   [
+    "John Terry",
+    2
+   ],
+   [
+    "Hakan Çalhanoğlu",
+    2
+   ],
+   [
+    "Thorgan Hazard",
+    2
+   ],
+   [
+    "Dani Carvajal",
+    2
+   ],
+   [
+    "Diogo Jota",
+    2
+   ],
+   [
+    "Christian Pulisic",
     2
    ],
    [
@@ -2822,255 +3114,55 @@
     2
    ],
    [
-    "Gianluigi Donnarumma",
+    "Alisson",
     2
    ],
    [
-    "Pablo Zabaleta",
-    1
+    "Paulinho",
+    2
    ],
    [
-    "Rafael Leão",
-    1
+    "Marcelo",
+    2
    ],
    [
-    "Thiago Motta",
-    1
-   ],
-   [
-    "Kyle Walker",
-    1
-   ],
-   [
-    "Dejan Lovren",
-    1
-   ],
-   [
-    "Daniel Van Buyten",
-    1
-   ],
-   [
-    "Jordi Alba",
-    1
-   ],
-   [
-    "Joe Hart",
-    1
-   ],
-   [
-    "Sergio Agüero",
-    1
-   ],
-   [
-    "Juan Mata",
-    1
-   ],
-   [
-    "Patrice Evra",
-    1
-   ],
-   [
-    "Eduardo Camavinga",
-    1
-   ],
-   [
-    "David Raya",
-    1
-   ],
-   [
-    "Enzo Fernández",
-    1
-   ],
-   [
-    "Declan Rice",
-    1
-   ],
-   [
-    "Jan Oblak",
-    1
-   ],
-   [
-    "Luis Díaz",
-    1
-   ],
-   [
-    "Jamal Musiala",
-    1
-   ],
-   [
-    "Riyad Mahrez",
-    1
-   ],
-   [
-    "Daniele De Rossi",
-    1
-   ],
-   [
-    "Danny Drinkwater",
-    1
-   ],
-   [
-    "Arturo Vidal",
-    1
-   ],
-   [
-    "Niklas Süle",
-    1
-   ],
-   [
-    "Lautaro Martínez",
-    1
-   ],
-   [
-    "Sadio Mané",
-    1
-   ],
-   [
-    "Ibrahima Konaté",
-    1
-   ],
-   [
-    "Dani Ceballos",
-    1
-   ],
-   [
-    "Bruno Fernandes",
-    1
+    "Corentin Tolisso",
+    2
    ],
    [
     "Lamine Yamal",
+    2
+   ],
+   [
+    "Marcus Rashford",
+    2
+   ],
+   [
+    "Aurélien Tchouaméni",
+    2
+   ],
+   [
+    "Julian Draxler",
+    2
+   ],
+   [
+    "Koke",
     1
    ],
    [
-    "Julián Álvarez",
+    "Steven Gerrard",
     1
    ],
    [
-    "Luke Shaw",
+    "Gerard Piqué",
     1
    ],
    [
-    "Darwin Núñez",
+    "John Stones",
     1
    ],
    [
-    "Carles Puyol",
-    1
-   ],
-   [
-    "Emiliano Martínez",
-    1
-   ],
-   [
-    "David Silva",
-    1
-   ],
-   [
-    "James Milner",
-    1
-   ],
-   [
-    "Anthony Martial",
-    1
-   ],
-   [
-    "Michael Carrick",
-    1
-   ],
-   [
-    "Fernando Llorente",
-    1
-   ],
-   [
-    "Richarlison",
-    1
-   ],
-   [
-    "Cristian Romero",
-    1
-   ],
-   [
-    "Thomas Müller",
-    1
-   ],
-   [
-    "Eden Hazard",
-    1
-   ],
-   [
-    "Alexandre Pato",
-    1
-   ],
-   [
-    "Thibaut Courtois",
-    1
-   ],
-   [
-    "David Villa",
-    1
-   ],
-   [
-    "Nicolas Pépé",
-    1
-   ],
-   [
-    "Aleksandar Mitrović",
-    1
-   ],
-   [
-    "Wesley Sneijder",
-    1
-   ],
-   [
-    "Robinho",
-    1
-   ],
-   [
-    "Rodrigo De Paul",
-    1
-   ],
-   [
-    "Nicolás Otamendi",
-    1
-   ],
-   [
-    "Francesco Totti",
-    1
-   ],
-   [
-    "Saúl Ñíguez",
-    1
-   ],
-   [
-    "Marcelo Brozović",
-    1
-   ],
-   [
-    "Douglas Costa",
-    1
-   ],
-   [
-    "João Félix",
-    1
-   ],
-   [
-    "José Giménez",
-    1
-   ],
-   [
-    "Bernardo Silva",
-    1
-   ],
-   [
-    "Leonardo Bonucci",
-    1
-   ],
-   [
-    "Gavi",
-    1
-   ],
-   [
-    "Samuel Eto’o",
+    "Ashley Cole",
     1
    ],
    [
@@ -3078,123 +3170,75 @@
     1
    ],
    [
-    "Arjen Robben",
+    "Thiago",
     1
    ],
    [
-    "Lucas Hernandez",
+    "Trent Alexander-Arnold",
     1
    ],
    [
-    "Mauro Icardi",
+    "Thiago Motta",
     1
    ],
    [
-    "Mason Mount",
+    "Wesley Sneijder",
     1
    ],
    [
-    "N'Golo Kanté",
+    "Kaká",
     1
    ],
    [
-    "Christian Pulisic",
+    "Carlos Tevez",
     1
    ],
    [
-    "Marcus Thuram",
+    "Fabinho",
     1
    ],
    [
-    "Karim Benzema",
+    "Gabriel Magalhães",
     1
    ],
    [
-    "Nuno Mendes",
+    "Danny Drinkwater",
     1
    ],
    [
-    "Arda Turan",
+    "Juanfran",
     1
    ],
    [
-    "Marouane Fellaini",
+    "Dani Ceballos",
     1
    ],
    [
-    "Shinji Kagawa",
+    "Ederson",
     1
    ],
    [
-    "Ferland Mendy",
+    "Dominik Livaković",
     1
    ],
    [
-    "Nacho",
+    "Declan Rice",
     1
    ],
    [
-    "Serge Gnabry",
+    "Sadio Mané",
     1
    ],
    [
-    "Giorgio Chiellini",
+    "Dejan Lovren",
     1
    ],
    [
-    "Cody Gakpo",
+    "Jamal Musiala",
     1
    ],
    [
-    "Julian Brandt",
-    1
-   ],
-   [
-    "Hakim Ziyech",
-    1
-   ],
-   [
-    "Bukayo Saka",
-    1
-   ],
-   [
-    "Fernando Muslera",
-    1
-   ],
-   [
-    "James Rodríguez",
-    1
-   ],
-   [
-    "Charles De Ketelaere",
-    1
-   ],
-   [
-    "Antony",
-    1
-   ],
-   [
-    "Jan Vertonghen",
-    1
-   ],
-   [
-    "Rui Patrício",
-    1
-   ],
-   [
-    "Corentin Tolisso",
-    1
-   ],
-   [
-    "Mats Hummels",
-    1
-   ],
-   [
-    "Kieran Trippier",
-    1
-   ],
-   [
-    "John Terry",
+    "Virgil van Dijk",
     1
    ],
    [
@@ -3202,111 +3246,379 @@
     1
    ],
    [
-    "Denzel Dumfries",
+    "Luis Díaz",
+    1
+   ],
+   [
+    "Phil Foden",
+    1
+   ],
+   [
+    "Alexander Isak",
+    1
+   ],
+   [
+    "Olivier Giroud",
+    1
+   ],
+   [
+    "Dani Alves",
+    1
+   ],
+   [
+    "Kingsley Coman",
+    1
+   ],
+   [
+    "Michael Carrick",
+    1
+   ],
+   [
+    "Rafael Leão",
+    1
+   ],
+   [
+    "David Silva",
+    1
+   ],
+   [
+    "Bernardo Silva",
+    1
+   ],
+   [
+    "Daniel Van Buyten",
+    1
+   ],
+   [
+    "Daniele De Rossi",
+    1
+   ],
+   [
+    "Andrew Robertson",
+    1
+   ],
+   [
+    "Memphis Depay",
+    1
+   ],
+   [
+    "Bastian Schweinsteiger",
+    1
+   ],
+   [
+    "Timo Werner",
+    1
+   ],
+   [
+    "Paulo Dybala",
+    1
+   ],
+   [
+    "Claudio Bravo",
+    1
+   ],
+   [
+    "Nicolás Otamendi",
+    1
+   ],
+   [
+    "N'Golo Kanté",
+    1
+   ],
+   [
+    "Eric Abidal",
+    1
+   ],
+   [
+    "Arda Turan",
+    1
+   ],
+   [
+    "Fernando Muslera",
+    1
+   ],
+   [
+    "Lucas Hernandez",
+    1
+   ],
+   [
+    "Leonardo Bonucci",
+    1
+   ],
+   [
+    "Kai Havertz",
+    1
+   ],
+   [
+    "Julian Brandt",
+    1
+   ],
+   [
+    "Florian Wirtz",
+    1
+   ],
+   [
+    "Bukayo Saka",
+    1
+   ],
+   [
+    "Matteo Politano",
+    1
+   ],
+   [
+    "Cristian Romero",
+    1
+   ],
+   [
+    "Marcelo Brozović",
+    1
+   ],
+   [
+    "Rodrigo De Paul",
+    1
+   ],
+   [
+    "Dušan Vlahović",
+    1
+   ],
+   [
+    "Nahuel Molina",
+    1
+   ],
+   [
+    "Xabi Alonso",
+    1
+   ],
+   [
+    "Xherdan Shaqiri",
+    1
+   ],
+   [
+    "Rodri",
+    1
+   ],
+   [
+    "Enzo Fernández",
+    1
+   ],
+   [
+    "Filipe Luís",
+    1
+   ],
+   [
+    "Antony",
+    1
+   ],
+   [
+    "Fernando Llorente",
+    1
+   ],
+   [
+    "Jadon Sancho",
+    1
+   ],
+   [
+    "Fernando Torres",
+    1
+   ],
+   [
+    "Vinícius Júnior",
+    1
+   ],
+   [
+    "Marcos Alonso",
+    1
+   ],
+   [
+    "Wojciech Szczęsny",
+    1
+   ],
+   [
+    "Luke Shaw",
+    1
+   ],
+   [
+    "Ferland Mendy",
+    1
+   ],
+   [
+    "Thomas Müller",
+    1
+   ],
+   [
+    "Yaya Touré",
+    1
+   ],
+   [
+    "Per Mertesacker",
+    1
+   ],
+   [
+    "Xavi",
+    1
+   ],
+   [
+    "Édouard Mendy",
+    1
+   ],
+   [
+    "Samuel Eto’o",
+    1
+   ],
+   [
+    "Daley Blind",
+    1
+   ],
+   [
+    "Frenkie de Jong",
+    1
+   ],
+   [
+    "Arturo Vidal",
+    1
+   ],
+   [
+    "Rio Ferdinand",
+    1
+   ],
+   [
+    "Bruno Fernandes",
+    1
+   ],
+   [
+    "Mason Mount",
+    1
+   ],
+   [
+    "Robin van Persie",
+    1
+   ],
+   [
+    "Luka Jović",
+    1
+   ],
+   [
+    "Javier Mascherano",
+    1
+   ],
+   [
+    "Blaise Matuidi",
+    1
+   ],
+   [
+    "Benjamin Pavard",
+    1
+   ],
+   [
+    "Franck Ribéry",
+    1
+   ],
+   [
+    "Raphinha",
     1
    ]
   ],
   "seeds": [
-   3631075913,
-   1318822614,
-   1688952445,
-   1388045173,
-   4154527990,
-   2267741608,
-   2750671949,
-   1352892175,
-   333924043,
-   3634830973,
-   3849172222,
-   970214529,
-   1781663554,
-   628402390,
-   4221053796,
-   2350818978,
-   2252344576,
-   3445696831,
-   1612571132,
-   2471499562,
-   3348144160,
-   2038386913,
-   196959127,
-   856268744,
-   1955662733,
-   3635413441,
-   3013221719,
-   96009691,
-   3386232727,
-   1692016315,
-   1582400042,
-   1760492984,
-   1197590084,
-   1112132808,
-   238959375,
-   4185048446,
-   1764455204,
-   3243993321,
-   1864687265,
-   4130094369,
-   482971754,
-   3968608245,
-   3807482185,
-   1567185115,
-   3850866550,
-   1620151987,
-   1852017756,
-   2169654322,
-   1968951061,
-   580742891,
-   526857525,
-   3818980456,
-   1633899900,
-   1723956511,
-   1151408207,
-   2785761734,
-   1462569112,
-   3996778983,
-   2505986999,
-   882144904,
-   2089975084,
-   1371993138,
-   2095488959,
-   2429839713,
-   360869140,
-   845179972,
-   2255615441,
-   2640560209,
-   1921657646,
-   2842990438,
-   3320664576,
-   2564192830,
-   824922611,
-   2742448695,
-   2854745819,
-   1706235783,
-   3375176316,
-   3285243658,
-   2683826801,
-   639533657,
-   771645539,
-   1041940773,
-   4276078398,
-   3020310452,
-   2676129739,
-   114763452,
-   3743777150,
-   3902177625,
-   2340274453,
-   1641913973,
-   2500201707,
-   3996857184,
-   3116514899,
-   1352849594,
-   3214726511,
-   3927798328,
-   3584516918,
-   2359272498,
-   2492524147,
-   1688484109
+   3454148149,
+   1059188838,
+   2659867003,
+   1398888051,
+   712574995,
+   3299528024,
+   1664709505,
+   387295435,
+   483077208,
+   3675170050,
+   4125168568,
+   3241901701,
+   3500464797,
+   3116492331,
+   2425702957,
+   2547328597,
+   897033849,
+   3468432255,
+   4230454007,
+   4041401482,
+   883617259,
+   2636888465,
+   1128437174,
+   1561205622,
+   3475803069,
+   366183441,
+   2735137479,
+   1961075321,
+   3154670243,
+   857876147,
+   1319243589,
+   2310236302,
+   2414848030,
+   968434142,
+   1891029088,
+   1885714294,
+   3985570405,
+   239993520,
+   1687149072,
+   3875807101,
+   1634193420,
+   1550288359,
+   813585056,
+   3135521188,
+   1022147550,
+   4074790175,
+   343876286,
+   2962811,
+   2075600896,
+   1864615996,
+   13686054,
+   3668562477,
+   2222974272,
+   1404882132,
+   447723007,
+   1493743558,
+   3438875147,
+   1222226781,
+   3198712937,
+   651466483,
+   1596019673,
+   2707008592,
+   1337261608,
+   2127900812,
+   2065227966,
+   4263475752,
+   630741211,
+   2477262242,
+   421579594,
+   2826846068,
+   3208950031,
+   3010710499,
+   3439593611,
+   645449057,
+   2797759535,
+   1986167633,
+   1990974181,
+   1798405876,
+   2263997731,
+   2096147081,
+   1640540279,
+   2058928259,
+   3706951342,
+   2104252686,
+   3890090469,
+   3272226231,
+   3231023698,
+   3779056787,
+   1353999224,
+   3072746771,
+   800970135,
+   1679950283,
+   3037676417,
+   3529079752,
+   2925981067,
+   2150107176,
+   1719367866,
+   671002873,
+   3020786466,
+   3945457075
   ]
  },
  "Impostor": {
@@ -4509,228 +4821,6 @@
    1457570759,
    2336951815,
    2584649833
-  ]
- },
- "Guess the Goal": {
-  "themes": [
-   [
-    "WC",
-    40
-   ],
-   [
-    "UCL",
-    30
-   ],
-   [
-    "Euro",
-    15
-   ],
-   [
-    "PL",
-    10
-   ],
-   [
-    "Liga",
-    5
-   ]
-  ],
-  "years": [
-   [
-    "2010–19",
-    65
-   ],
-   [
-    "2020+",
-    25
-   ],
-   [
-    "до 2000",
-    10
-   ]
-  ],
-  "participants": [
-   [
-    "James Rodríguez",
-    5
-   ],
-   [
-    "Lucas Moura",
-    5
-   ],
-   [
-    "Benjamin Pavard",
-    5
-   ],
-   [
-    "Jude Bellingham",
-    5
-   ],
-   [
-    "Divock Origi",
-    5
-   ],
-   [
-    "Mario Götze",
-    5
-   ],
-   [
-    "Andrés Iniesta",
-    5
-   ],
-   [
-    "Sergio Ramos",
-    5
-   ],
-   [
-    "Wayne Rooney",
-    5
-   ],
-   [
-    "Robin van Persie",
-    5
-   ],
-   [
-    "Lionel Messi",
-    5
-   ],
-   [
-    "Zinedine Zidane",
-    5
-   ],
-   [
-    "Luke Shaw",
-    5
-   ],
-   [
-    "Vinícius Júnior",
-    5
-   ],
-   [
-    "Gareth Bale",
-    5
-   ],
-   [
-    "Tim Cahill",
-    5
-   ],
-   [
-    "Rodri",
-    5
-   ],
-   [
-    "Sergio Agüero",
-    5
-   ],
-   [
-    "Lamine Yamal",
-    5
-   ],
-   [
-    "Dennis Bergkamp",
-    5
-   ]
-  ],
-  "seeds": [
-   1315914763,
-   2740855457,
-   1103742945,
-   559008433,
-   3617697648,
-   3047565884,
-   3746615518,
-   3197575607,
-   3555115976,
-   902378221,
-   2293165911,
-   869856079,
-   2937739294,
-   1927069069,
-   3092541006,
-   1883923522,
-   2909084550,
-   3898450735,
-   1221152972,
-   2128286140,
-   3760869238,
-   2303277927,
-   3489654893,
-   508093144,
-   3703791156,
-   1859417031,
-   4006816303,
-   1170505988,
-   2991935965,
-   2340718859,
-   1377270681,
-   3510788012,
-   3979883257,
-   3639865866,
-   1384044635,
-   988864154,
-   3751492780,
-   357787989,
-   237030462,
-   3519675050,
-   712240444,
-   2293867551,
-   3126914181,
-   1610255907,
-   415349416,
-   463979963,
-   1225496592,
-   254001828,
-   2464212239,
-   2121956433,
-   3222095622,
-   372433918,
-   3474838235,
-   1515229037,
-   2302607840,
-   744186550,
-   3330323454,
-   2777967429,
-   961899706,
-   1383581685,
-   2440801584,
-   522769843,
-   2139763067,
-   3645254982,
-   2792323476,
-   223280231,
-   1806478209,
-   3605009239,
-   3852234475,
-   559064068,
-   4129028840,
-   3001594830,
-   2549605452,
-   2735859861,
-   843377058,
-   864283397,
-   4160985634,
-   147376013,
-   1168790486,
-   2523959465,
-   1160651760,
-   3538245502,
-   1243068083,
-   3182676009,
-   495422524,
-   287338076,
-   2727029527,
-   1405498332,
-   212533648,
-   2476821019,
-   3245812473,
-   2047730674,
-   2354509511,
-   1538404315,
-   1190096238,
-   677138821,
-   297539330,
-   3379829897,
-   3755491645,
-   261836206
   ]
  },
  "Missing Players × 1": {
@@ -6860,561 +6950,1049 @@
  "Unexpected Teammates": {
   "themes": [
    [
-    "Real Madrid",
-    63
-   ],
-   [
-    "Manchester City",
-    58
-   ],
-   [
     "Chelsea",
-    57
+    68
    ],
    [
-    "Atlético Madrid",
-    46
+    "Real Madrid",
+    51
    ],
    [
-    "Barcelona",
-    45
-   ],
-   [
-    "Manchester United",
-    43
+    "Paris Saint-Germain",
+    51
    ],
    [
     "Bayern Munich",
-    42
+    40
+   ],
+   [
+    "Borussia Dortmund",
+    38
    ],
    [
     "Juventus",
-    42
+    28
    ],
    [
-    "Leicester City",
-    36
+    "Arsenal",
+    28
+   ],
+   [
+    "Manchester City",
+    27
+   ],
+   [
+    "Barcelona",
+    26
+   ],
+   [
+    "Beşiktaş",
+    22
+   ],
+   [
+    "Monaco",
+    17
    ],
    [
     "Tottenham Hotspur",
-    35
+    14
+   ],
+   [
+    "Wolfsburg",
+    14
    ],
    [
     "Liverpool",
-    33
+    14
+   ],
+   [
+    "West Ham United",
+    13
+   ],
+   [
+    "Roma",
+    12
+   ],
+   [
+    "Leicester City",
+    11
+   ],
+   [
+    "Inter Milan",
+    11
+   ],
+   [
+    "Sporting CP",
+    11
+   ],
+   [
+    "Manchester United",
+    4
    ]
   ],
   "years": [
    [
     "2010–19",
-    414
-   ],
-   [
-    "2000–09",
-    57
+    417
    ],
    [
     "2020+",
-    29
+    83
    ]
   ],
   "participants": [
    [
-    "Antoine Griezmann",
-    46
+    "Mohamed Salah",
+    21
    ],
    [
-    "Jan Oblak",
-    46
+    "Youri Tielemans",
+    19
    ],
    [
-    "Lionel Messi",
-    45
+    "Kingsley Coman",
+    18
+   ],
+   [
+    "Kylian Mbappé",
+    17
+   ],
+   [
+    "Martin Ødegaard",
+    16
    ],
    [
     "Neymar",
-    45
+    15
    ],
    [
-    "Wayne Rooney",
-    43
+    "Blaise Matuidi",
+    15
    ],
    [
-    "David de Gea",
-    43
+    "Shinji Kagawa",
+    15
    ],
    [
-    "Robert Lewandowski",
-    42
+    "Lamine Yamal",
+    15
    ],
    [
-    "Manuel Neuer",
-    42
+    "Sergio Busquets",
+    15
    ],
    [
-    "Andrea Pirlo",
-    42
+    "Alexis Sánchez",
+    15
    ],
    [
-    "Gianluigi Buffon",
-    42
-   ],
-   [
-    "Jamie Vardy",
-    36
-   ],
-   [
-    "Riyad Mahrez",
-    36
-   ],
-   [
-    "Harry Kane",
-    35
-   ],
-   [
-    "Son Heung-min",
-    35
-   ],
-   [
-    "Mohamed Salah",
-    33
-   ],
-   [
-    "Sadio Mané",
-    33
-   ],
-   [
-    "Luka Modrić",
-    32
-   ],
-   [
-    "Gareth Bale",
-    32
-   ],
-   [
-    "Cristiano Ronaldo",
-    31
-   ],
-   [
-    "Karim Benzema",
-    31
-   ],
-   [
-    "Olivier Giroud",
-    31
-   ],
-   [
-    "Eden Hazard",
-    31
+    "Emiliano Martínez",
+    15
    ],
    [
     "Sergio Agüero",
-    29
+    14
    ],
    [
-    "David Silva",
-    29
+    "Maicon",
+    14
    ],
    [
-    "Erling Haaland",
-    29
+    "Harry Kane",
+    14
+   ],
+   [
+    "William Gallas",
+    14
+   ],
+   [
+    "David Beckham",
+    14
+   ],
+   [
+    "Lucas Moura",
+    14
+   ],
+   [
+    "Victor Osimhen",
+    14
+   ],
+   [
+    "Mario Gómez",
+    14
+   ],
+   [
+    "Luis Suárez",
+    14
+   ],
+   [
+    "Nuri Şahin",
+    14
    ],
    [
     "Kevin De Bruyne",
-    29
+    14
    ],
    [
-    "Frank Lampard",
-    26
+    "Ashley Cole",
+    14
+   ],
+   [
+    "Cristiano Ronaldo",
+    13
+   ],
+   [
+    "Fabinho",
+    13
+   ],
+   [
+    "Bukayo Saka",
+    13
+   ],
+   [
+    "Laurent Koscielny",
+    13
+   ],
+   [
+    "Robert Lewandowski",
+    13
+   ],
+   [
+    "Pepe Reina",
+    13
+   ],
+   [
+    "Ángel Di María",
+    13
+   ],
+   [
+    "Joe Hart",
+    13
+   ],
+   [
+    "Patrice Evra",
+    13
+   ],
+   [
+    "Phil Foden",
+    13
+   ],
+   [
+    "Yaya Touré",
+    13
+   ],
+   [
+    "Pepe",
+    13
+   ],
+   [
+    "Loris Karius",
+    13
+   ],
+   [
+    "Erling Haaland",
+    12
+   ],
+   [
+    "Mario Götze",
+    12
+   ],
+   [
+    "Alisson",
+    12
+   ],
+   [
+    "Thomas Vermaelen",
+    12
+   ],
+   [
+    "Diego Costa",
+    12
+   ],
+   [
+    "Sergio Ramos",
+    12
+   ],
+   [
+    "Mauro Icardi",
+    12
+   ],
+   [
+    "João Félix",
+    12
+   ],
+   [
+    "Jorginho",
+    12
+   ],
+   [
+    "Harry Maguire",
+    11
+   ],
+   [
+    "Xherdan Shaqiri",
+    11
+   ],
+   [
+    "Lukas Podolski",
+    11
+   ],
+   [
+    "Bruno Fernandes",
+    11
+   ],
+   [
+    "Rafael Leão",
+    11
+   ],
+   [
+    "Antoine Griezmann",
+    11
+   ],
+   [
+    "Gavi",
+    11
+   ],
+   [
+    "Joshua Zirkzee",
+    11
+   ],
+   [
+    "Philippe Coutinho",
+    11
+   ],
+   [
+    "Romelu Lukaku",
+    11
    ],
    [
     "John Terry",
-    26
+    11
+   ],
+   [
+    "Jadon Sancho",
+    11
+   ],
+   [
+    "Pierre-Emerick Aubameyang",
+    11
+   ],
+   [
+    "N'Golo Kanté",
+    10
+   ],
+   [
+    "Nathan Aké",
+    10
+   ],
+   [
+    "Paul Pogba",
+    10
+   ],
+   [
+    "Nicolas Anelka",
+    10
+   ],
+   [
+    "Jamal Musiala",
+    10
+   ],
+   [
+    "Daley Blind",
+    10
+   ],
+   [
+    "Iker Casillas",
+    10
+   ],
+   [
+    "Zlatan Ibrahimović",
+    10
+   ],
+   [
+    "João Cancelo",
+    10
+   ],
+   [
+    "Andrea Barzagli",
+    10
+   ],
+   [
+    "James Rodríguez",
+    10
+   ],
+   [
+    "Mesut Özil",
+    9
+   ],
+   [
+    "Casemiro",
+    9
+   ],
+   [
+    "Toni Kroos",
+    9
+   ],
+   [
+    "Fábio Coentrão",
+    9
+   ],
+   [
+    "Ricardo Quaresma",
+    9
+   ],
+   [
+    "Alexander Isak",
+    9
+   ],
+   [
+    "Ousmane Dembélé",
+    9
+   ],
+   [
+    "Didier Drogba",
+    9
+   ],
+   [
+    "Carlos Tevez",
+    8
+   ],
+   [
+    "Arjen Robben",
+    6
+   ],
+   [
+    "Emre Can",
+    6
+   ],
+   [
+    "Achraf Hakimi",
+    6
+   ],
+   [
+    "Víctor Valdés",
+    4
+   ],
+   [
+    "Eden Hazard",
+    4
    ]
   ],
   "seeds": [
-   1609506511,
-   1163007973,
-   1165026135,
-   4282656011,
-   1661862237,
-   550339900,
-   3508813100,
-   2836757072,
-   2800371556,
-   881123196,
-   2736769945,
-   1017817752,
-   3282760160,
-   994174073,
-   862233648,
-   1175903971,
-   3516913279,
-   341602630,
-   2791247473,
-   137949581,
-   2804835604,
-   3849171617,
-   2872528619,
-   2365241399,
-   3839779747,
-   2902684616,
-   2232573825,
-   2147500109,
-   283554233,
-   1492342402,
-   1059239583,
-   921111846,
-   2124023480,
-   2515407102,
-   577305146,
-   1362451579,
-   4044599403,
-   4176656042,
-   3540308175,
-   689530259,
-   3548665739,
-   3594645604,
-   32871482,
-   3843593197,
-   2222897177,
-   342965947,
-   1596659848,
-   1506724412,
-   2359586319,
-   2369665585,
-   1858496137,
-   299739330,
-   2886902799,
-   415355700,
-   325747654,
-   3240871051,
-   1961812455,
-   849581243,
-   108865674,
-   529786795,
-   2893269088,
-   1139597167,
-   372738610,
-   2787399897,
-   3873295858,
-   4280035882,
-   3630633534,
-   4044232005,
-   3315072858,
-   3877128051,
-   2411603166,
-   2539918016,
-   3926443265,
-   212050488,
-   1217715361,
-   550140877,
-   308191281,
-   1223653332,
-   2969160478,
-   1614149490,
-   4038910954,
-   3203343115,
-   3874668067,
-   3789218239,
-   539525897,
-   940266883,
-   1724741121,
-   1231851632,
-   630505671,
-   64312871,
-   1784705177,
-   1959563205,
-   2926575710,
-   1566197649,
-   1763417573,
-   4132037772,
-   957379764,
-   4223033909,
-   4291373669,
-   9457156
+   1503565200,
+   3864107788,
+   3373296902,
+   705991336,
+   1742365486,
+   2232717887,
+   3947405471,
+   3173814234,
+   2435281141,
+   14997805,
+   1900055257,
+   1489381813,
+   3498372776,
+   3620006041,
+   456892596,
+   3359972211,
+   1660224385,
+   3996337042,
+   765061205,
+   2382260170,
+   2189772204,
+   2711391797,
+   618152296,
+   3491074380,
+   865803243,
+   3428579325,
+   4074405080,
+   1611915242,
+   2835453079,
+   2884189361,
+   2473864112,
+   1006304940,
+   1033050117,
+   1509151158,
+   125464451,
+   1817035807,
+   1342640350,
+   3277033841,
+   268009501,
+   2324475623,
+   2560292607,
+   2946577798,
+   1246029363,
+   1483897881,
+   3883014871,
+   2542565215,
+   3239883172,
+   3647455743,
+   2786216829,
+   70579497,
+   140281543,
+   3825115494,
+   878119639,
+   3923074556,
+   65949028,
+   2419812232,
+   436838485,
+   1017723121,
+   3670201602,
+   3079165713,
+   1973375377,
+   929013381,
+   2986659824,
+   2270339122,
+   2745490883,
+   1434445433,
+   578718443,
+   2523131137,
+   1491514837,
+   3918698674,
+   2683499439,
+   4237970435,
+   670472254,
+   2670787061,
+   3936535550,
+   360182427,
+   2216186259,
+   550968958,
+   4285212550,
+   3797647842,
+   767825820,
+   1820912498,
+   437491668,
+   2829297038,
+   3380352943,
+   963357845,
+   4283112505,
+   74217963,
+   3702564420,
+   1970405319,
+   3594256911,
+   3886894393,
+   1911307551,
+   835291270,
+   2741536852,
+   3517330389,
+   2580205519,
+   1593347301,
+   1179049502,
+   662729797
   ]
  },
  "Unexpected Coaches": {
   "themes": [
    [
-    "Barcelona",
-    68
-   ],
-   [
-    "Real Madrid",
-    53
-   ],
-   [
-    "Leicester City",
-    47
-   ],
-   [
-    "Atlético Madrid",
-    47
-   ],
-   [
-    "Liverpool",
-    46
-   ],
-   [
-    "Manchester United",
+    "Arsenal",
     44
    ],
    [
-    "Arsenal",
-    42
+    "Paris Saint-Germain",
+    40
+   ],
+   [
+    "Real Madrid",
+    34
    ],
    [
     "Juventus",
-    38
-   ],
-   [
-    "Tottenham Hotspur",
-    37
+    34
    ],
    [
     "Bayern Munich",
-    30
+    33
    ],
    [
-    "Paris Saint-Germain",
-    26
+    "Everton",
+    33
    ],
    [
     "Chelsea",
-    22
+    31
+   ],
+   [
+    "Borussia Dortmund",
+    27
+   ],
+   [
+    "Manchester United",
+    26
+   ],
+   [
+    "Monaco",
+    18
+   ],
+   [
+    "Liverpool",
+    17
+   ],
+   [
+    "Fiorentina",
+    16
+   ],
+   [
+    "Queens Park Rangers",
+    15
+   ],
+   [
+    "Lazio",
+    15
+   ],
+   [
+    "West Ham United",
+    15
+   ],
+   [
+    "Tottenham Hotspur",
+    15
+   ],
+   [
+    "Barcelona",
+    15
+   ],
+   [
+    "Benevento",
+    15
+   ],
+   [
+    "Nice",
+    14
+   ],
+   [
+    "Roma",
+    14
+   ],
+   [
+    "Atlético Madrid",
+    12
+   ],
+   [
+    "Manchester City",
+    9
+   ],
+   [
+    "Newcastle United",
+    8
    ]
   ],
   "years": [
    [
     "2010–19",
-    365
+    366
    ],
    [
-    "2000–09",
-    135
+    "2020+",
+    134
    ]
   ],
   "participants": [
    [
-    "Antoine Griezmann",
-    47
-   ],
-   [
-    "Diego Simeone",
-    47
-   ],
-   [
-    "Jamie Vardy",
-    47
-   ],
-   [
-    "Claudio Ranieri",
-    47
-   ],
-   [
-    "Mohamed Salah",
-    46
-   ],
-   [
-    "Jürgen Klopp",
-    46
-   ],
-   [
-    "Wayne Rooney",
-    44
-   ],
-   [
-    "Alex Ferguson",
-    44
-   ],
-   [
-    "Thierry Henry",
-    42
-   ],
-   [
-    "Arsène Wenger",
-    42
-   ],
-   [
-    "Sergio Busquets",
-    41
-   ],
-   [
-    "Luis Enrique",
-    41
-   ],
-   [
-    "Andrea Pirlo",
-    38
-   ],
-   [
-    "Antonio Conte",
-    38
-   ],
-   [
-    "Harry Kane",
-    37
-   ],
-   [
-    "Mauricio Pochettino",
-    37
+    "Frank Lampard",
+    24
    ],
    [
     "Carlo Ancelotti",
-    35
-   ],
-   [
-    "Cristiano Ronaldo",
-    33
+    22
    ],
    [
     "Zinedine Zidane",
-    33
-   ],
-   [
-    "Thomas Müller",
-    30
-   ],
-   [
-    "Hansi Flick",
-    30
-   ],
-   [
-    "Lionel Messi",
-    27
-   ],
-   [
-    "Pep Guardiola",
-    27
-   ],
-   [
-    "Kylian Mbappé",
-    26
-   ],
-   [
-    "Thomas Tuchel",
-    26
-   ],
-   [
-    "Luka Modrić",
     20
    ],
    [
-    "Didier Drogba",
+    "Arsène Wenger",
+    19
+   ],
+   [
+    "Claudio Ranieri",
+    18
+   ],
+   [
+    "Brendan Rodgers",
+    17
+   ],
+   [
+    "Antonio Conte",
+    17
+   ],
+   [
+    "Pep Guardiola",
+    17
+   ],
+   [
+    "Sergio Ramos",
+    16
+   ],
+   [
+    "Mauricio Pochettino",
+    16
+   ],
+   [
+    "Mohamed Salah",
+    16
+   ],
+   [
+    "Vincenzo Montella",
+    16
+   ],
+   [
+    "Wayne Rooney",
+    16
+   ],
+   [
+    "Ronald Koeman",
+    16
+   ],
+   [
+    "Rio Ferdinand",
     15
    ],
    [
-    "Frank Lampard",
-    7
+    "Harry Redknapp",
+    15
+   ],
+   [
+    "Miroslav Klose",
+    15
+   ],
+   [
+    "Simone Inzaghi",
+    15
+   ],
+   [
+    "Jack Wilshere",
+    15
+   ],
+   [
+    "Manuel Pellegrini",
+    15
+   ],
+   [
+    "Harry Kane",
+    15
+   ],
+   [
+    "André Villas-Boas",
+    15
+   ],
+   [
+    "Bacary Sagna",
+    15
+   ],
+   [
+    "Roberto De Zerbi",
+    15
+   ],
+   [
+    "Philippe Coutinho",
+    15
+   ],
+   [
+    "Xavi",
+    15
+   ],
+   [
+    "Rafael Benítez",
+    15
+   ],
+   [
+    "Bukayo Saka",
+    14
+   ],
+   [
+    "Unai Emery",
+    14
+   ],
+   [
+    "Ivan Perišić",
+    14
+   ],
+   [
+    "Jürgen Klopp",
+    14
+   ],
+   [
+    "Mario Balotelli",
+    14
+   ],
+   [
+    "Patrick Vieira",
+    14
+   ],
+   [
+    "Ashley Cole",
+    14
+   ],
+   [
+    "Rudi Garcia",
+    14
+   ],
+   [
+    "Emre Can",
+    14
+   ],
+   [
+    "Maurizio Sarri",
+    14
+   ],
+   [
+    "João Félix",
+    14
+   ],
+   [
+    "Mikel Merino",
+    13
+   ],
+   [
+    "Thomas Tuchel",
+    13
+   ],
+   [
+    "Daley Blind",
+    13
+   ],
+   [
+    "Julian Nagelsmann",
+    13
+   ],
+   [
+    "Marcel Sabitzer",
+    13
+   ],
+   [
+    "Erik ten Hag",
+    13
    ],
    [
     "José Mourinho",
+    13
+   ],
+   [
+    "Víctor Valdés",
+    13
+   ],
+   [
+    "Louis van Gaal",
+    13
+   ],
+   [
+    "Joshua Zirkzee",
+    12
+   ],
+   [
+    "Hansi Flick",
+    12
+   ],
+   [
+    "Keylor Navas",
+    12
+   ],
+   [
+    "Luis Enrique",
+    12
+   ],
+   [
+    "Sergio Reguilón",
+    12
+   ],
+   [
+    "Diego Simeone",
+    12
+   ],
+   [
+    "David Beckham",
+    12
+   ],
+   [
+    "Emiliano Martínez",
+    11
+   ],
+   [
+    "Mesut Özil",
+    11
+   ],
+   [
+    "Mikel Arteta",
+    11
+   ],
+   [
+    "Douglas Costa",
+    11
+   ],
+   [
+    "Andrea Pirlo",
+    11
+   ],
+   [
+    "Fabinho",
+    11
+   ],
+   [
+    "Théo Hernandez",
+    11
+   ],
+   [
+    "Dele Alli",
+    10
+   ],
+   [
+    "Martin Ødegaard",
+    10
+   ],
+   [
+    "Iago Aspas",
+    10
+   ],
+   [
+    "Achraf Hakimi",
+    9
+   ],
+   [
+    "Nicolas Anelka",
+    9
+   ],
+   [
+    "Joe Hart",
+    9
+   ],
+   [
+    "Kevin De Bruyne",
+    9
+   ],
+   [
+    "Serge Gnabry",
+    8
+   ],
+   [
+    "Nathan Aké",
+    8
+   ],
+   [
+    "Anthony Martial",
+    8
+   ],
+   [
+    "Pepe Reina",
+    8
+   ],
+   [
+    "Georginio Wijnaldum",
+    8
+   ],
+   [
+    "Roberto Firmino",
     7
+   ],
+   [
+    "Richarlison",
+    7
+   ],
+   [
+    "Casemiro",
+    3
    ]
   ],
   "seeds": [
-   3984939544,
-   420195030,
-   2658037732,
-   2879567696,
-   3827643279,
-   3860825927,
-   162206117,
-   2308624088,
-   2823941062,
-   4287497745,
-   1086924921,
-   2746083138,
-   3870667437,
-   3533052861,
-   674680162,
-   512391117,
-   1838961763,
-   4273532741,
-   75123696,
-   143297699,
-   2444258780,
-   2763040144,
-   501967538,
-   3845558371,
-   3893934637,
-   4143389603,
-   507290428,
-   3068657949,
-   3935652325,
-   62693660,
-   1291087937,
-   2733388777,
-   3443311927,
-   120505393,
-   116815824,
-   528948016,
-   142192650,
-   3824092197,
-   205317138,
-   3862296963,
-   3706167256,
-   2795085774,
-   2246152153,
-   2811376321,
-   1638958933,
-   943474618,
-   4120334516,
-   3107191253,
-   2164912180,
-   2593974010,
-   2528326653,
-   2834636981,
-   2708617990,
-   942694873,
-   400932360,
-   3421752406,
-   2639125929,
-   4171322341,
-   4223937300,
-   2192915580,
-   361016995,
-   3922120112,
-   1564586921,
-   113805282,
-   515838718,
-   1676352560,
-   1278787521,
-   692674181,
-   3286453271,
-   2671935735,
-   1965307588,
-   1956824674,
-   3681727567,
-   3077699449,
-   1311291218,
-   2800868928,
-   946273483,
-   419820633,
-   2458768518,
-   1969790332,
-   1378840012,
-   1270423520,
-   1825004507,
-   4228944921,
-   443426605,
-   4218101484,
-   1311674722,
-   676177968,
-   3658834415,
-   145182017,
-   445346627,
-   3481327642,
-   2592387824,
-   1218148826,
-   4237161937,
-   4264229973,
-   3527818800,
-   1935586340,
-   4015474515,
-   1592754815
+   3524913000,
+   1465636746,
+   1872032857,
+   2382895874,
+   143171602,
+   1282206667,
+   4181721972,
+   3793710865,
+   1674198350,
+   3276933517,
+   3585732930,
+   403546953,
+   1461977218,
+   2909588762,
+   2354695006,
+   1830226257,
+   3880307581,
+   3903906168,
+   281887398,
+   3294087527,
+   4240046577,
+   816846966,
+   1166988846,
+   421211020,
+   2100940363,
+   3881478031,
+   69344604,
+   2366968011,
+   2220242893,
+   3246009530,
+   4219222628,
+   2332829558,
+   2227778605,
+   1435305620,
+   2825878951,
+   1966722060,
+   2195262326,
+   3802469525,
+   3640968302,
+   2595812596,
+   2108429179,
+   3908905143,
+   906617678,
+   752151720,
+   3894939729,
+   4274091877,
+   2654291145,
+   868583703,
+   1280878068,
+   2965434139,
+   2503960010,
+   3664160203,
+   601167201,
+   2956970469,
+   3342655898,
+   4076340391,
+   589014919,
+   318707653,
+   1989103657,
+   1014260854,
+   1716535013,
+   2935791518,
+   3220959272,
+   4197577455,
+   4187993046,
+   1992753643,
+   2853365369,
+   3837986606,
+   3824201533,
+   36823512,
+   3177285811,
+   1243976771,
+   3127536726,
+   723409947,
+   3400411225,
+   500580607,
+   1282603091,
+   1271524595,
+   3485950375,
+   2984350278,
+   3033530209,
+   3501448681,
+   3277446481,
+   1640821854,
+   2654202881,
+   2085109901,
+   701366340,
+   1161587549,
+   3018243965,
+   4200611140,
+   3798324576,
+   2561323518,
+   2707904893,
+   2477046507,
+   2641449174,
+   3532350258,
+   2958342832,
+   3076439424,
+   3136494691,
+   3421183768
   ]
  },
  "Transfer Detective": {

@@ -538,3 +538,36 @@
 1|Victor Moses
 1|Ollie Watkins
 1|Granit Xhaka
+2|Joshua Zirkzee
+1|Rivaldo
+1|Désiré Doué
+1|João Neves
+2|Willian Pacho
+1|Mikel Merino
+1|Michael Olise
+2|Myles Lewis-Skelly
+1|Pau Cubarsí
+2|Levi Colwill
+1|Moisés Caicedo
+2|Trevoh Chalobah
+2|Malo Gusto
+2|Pedro Neto
+1|Alessandro Bastoni
+1|Marcos Llorente
+1|Ivica Olić
+2|Steven Berghuis
+2|Wout Weghorst
+2|Teun Koopmeiners
+2|Luuk de Jong
+2|Piero Hincapié
+2|Cristhian Mosquera
+1|Steve Sidwell
+1|Franco Di Santo
+2|Tammy Abraham
+2|Liam Delap
+2|João Pedro
+2|Pedro Porro
+2|Álex Baena
+2|Nicolás González
+2|Patrik Schick
+1|Davor Šuker

@@ -1,8 +1,8 @@
 """Compile the offline quiz. Run with the Fjelstul World Cup CSV directory."""
 
-import csv, json, sys, random, subprocess
+import csv, json, sys, random
 from pathlib import Path
-from collections import Counter, defaultdict
+from collections import defaultdict
 from itertools import combinations
 from banks import connections, link_bank
 
@@ -71,9 +71,7 @@ def flag(c):
 country = {}
 matches = {x["match_id"]: x for x in rows("matches")}
 xi = defaultdict(list)
-stats = defaultdict(Counter)
 shirt = defaultdict(dict)
-goals = []
 for x in rows("player_appearances"):
     p = x["player_id"]
     country[p] = x["team_code"]
@@ -82,68 +80,20 @@ for x in rows("player_appearances"):
         xi[x["match_id"], x["team_name"]].append([p, x["position_code"]])
     if p in players:
         shirt[year, x["shirt_number"]][p] = year + " · " + x["team_name"]
-    for start in ["1998", "2002", "2010", "2014"]:
-        if year >= start:
-            stats[start, 0][p] += 1
-            if x["starter"] == "1":
-                stats[start, 1][p] += 1
 for n, c in read("flags").items():
     if n in ids:
         country[ids[n]] = c
-for x in rows("goals"):
-    p = x["player_id"]
-    if x["goal_id"] in ["G-1939", "G-2840", "G-2884", "G-2972", "G-3004", "G-3276"]:
-        goals.append(x)
-    for start in ["1998", "2002", "2010", "2014"]:
-        if x["own_goal"] == "0" and x["match_date"][:4] >= start:
-            stats[start, 2][p] += 1
 rank = []
-for (start, i), vals in sorted(stats.items()):
-    top = sorted(vals, key=lambda p: (-vals[p], players.get(p, "")))
-    if all(p in players for p in top[:10]) and vals[top[9]] != vals[top[10]]:
-        rank.append(
-            [
-                "★",
-                start + "–2022",
-                i,
-                [[p, vals[p], flag(country[p])] for p in top[:10]],
-                None,
-                "WC",
-            ]
-        )
+for slug, topic, period, ru, en, ref, *selection in lines("tens"):
+    entries = []
+    for item in selection:
+        player, _, value = item.partition(":")
+        pid = ids[player]
+        assert pid in country, (player, slug)
+        entries.append([pid, value, flag(country[pid])])
+    assert len(set(row[0] for row in entries)) == len(entries) == 10, slug
+    rank.append([slug, period, "list", entries, None, topic, [ru, en], ref])
 
-
-def ranking(team, period, metric, values, comp):
-    rows = []
-    for n, v, *_ in values:
-        assert n in ids and ids[n] in country, n
-        rows.append([ids[n], v, flag(country[ids[n]])])
-    rank.append(
-        [
-            team,
-            period,
-            [2, 3, 0][metric],
-            sorted(rows, key=lambda x: (-x[1], players[x[0]])),
-            None,
-            comp,
-        ]
-    )
-
-
-for c, i, values in read("rankings"):
-    if c == "ES1" and i == 2:
-        continue
-    ranking(
-        "★" if c in ["GB1", "ES1"] else c,
-        "2012/13–2023/24",
-        i,
-        values,
-        "Liga" if c in ["Real Madrid", "Barcelona", "ES1", "Atlético Madrid"] else "PL",
-    )
-for c, y, z, i, values in tm["rank"]:
-    if c == "CL":
-        ranking("★", f"{y}/{str(y + 1)[-2:]}–{z - 1}/{str(z)[-2:]}", i, values, "UCL")
-print("rank", len(rank))
 fixtures = read("fixtures")
 for row in fixtures:
     for item in row[4]:
@@ -189,42 +139,6 @@ pitch = [
     for x in fixtures
     if len(x[4]) == 11 and all(p not in ("", "MF", "DF", "FW") for _, p in x[4])
 ]
-clips = []
-for i, x in enumerate(goals):
-    m = matches[x["match_id"]]
-    note = [
-        ["Дальний пас и контроль мяча в штрафной", "A long pass controlled in the box"],
-        ["Удар головой в прыжке", "Flying header"],
-        ["Удар с лёта от перекладины", "Volley off the crossbar"],
-        ["Приём грудью и удар с разворота", "Chest control and a turning volley"],
-        ["Победный гол в дополнительное время", "Extra-time winner"],
-        ["Удар внешней стороной стопы", "Outside-of-the-foot strike"],
-    ][i]
-    clips.append(
-        [
-            x["player_id"],
-            m["match_name"],
-            m["match_date"],
-            m["score"],
-            x["minute_label"],
-            "WC",
-            note,
-            m["stage_name"],
-        ]
-    )
-for n, date, minute, *why in lines("goals"):
-    if date in ["2012-05-13", "2011-02-12"]:
-        title, score = (
-            ("Manchester City vs Queens Park Rangers", "3–2")
-            if date.startswith("2012")
-            else ("Manchester United vs Manchester City", "2–1")
-        )
-        comp, stage = "PL", "league"
-    else:
-        _, title, _, stage, _, score, comp, *_ = next(
-            x for x in fixtures if x[2] == date
-        )
-    clips.append([ids[n], title, date, score, minute, comp, why, stage])
 criteria = []
 
 
@@ -304,10 +218,99 @@ for side, match, date, stage, team, score, comp, why, ref in fixtures:
             ref,
             {p: date for p, _ in team},
         )
-boards = connections(criteria, levels, rng)
-links = link_bank(tm, national, ids, tiers, country, rng)
+for key, family, d, ru, en in [
+    (
+        "double",
+        "INDIVIDUAL_AWARD",
+        1,
+        "«Золотой мяч» и победа на ЧМ или Евро (1998–2025)",
+        "Ballon d’Or and World Cup or EURO winners (1998–2025)",
+    ),
+    (
+        "ballon-cl",
+        "INDIVIDUAL_AWARD",
+        1,
+        "Получали «Золотой мяч» и выигрывали Лигу чемпионов (2000–2025)",
+        "Won both the Ballon d’Or and Champions League (2000–2025)",
+    ),
+    (
+        "world-podium",
+        "INDIVIDUAL_AWARD",
+        2,
+        "В тройке лучших игроков ЧМ (2010–2022)",
+        "Top three in the World Cup Golden Ball vote (2010–2022)",
+    ),
+    (
+        "ucl-mvp",
+        "INDIVIDUAL_AWARD",
+        2,
+        "Лучшие игроки финалов ЛЧ по версии УЕФА (2016–2025)",
+        "UEFA Champions League final players of the match (2016–2025)",
+    ),
+    (
+        "pl-award",
+        "INDIVIDUAL_AWARD",
+        1,
+        "Лучшие игроки сезона АПЛ (2014/15–2025/26)",
+        "Premier League Players of the Season (2014/15–2025/26)",
+    ),
+    (
+        "cl-keepers",
+        "TEAM_ACHIEVEMENT",
+        1,
+        "Вратари победителей в финалах ЛЧ (2012–2025)",
+        "Winning starting goalkeepers in Champions League finals (2012–2025)",
+    ),
+    (
+        "captains",
+        "SPECIAL_FACT",
+        2,
+        "Начали финал ЛЧ с капитанской повязкой и победили (2014–2025)",
+        "Captained the winners at kick-off in a Champions League final (2014–2025)",
+    ),
+    (
+        "shirt",
+        "SHIRT_NUMBER",
+        2,
+        "Носили №9 в Chelsea (с лета 2007 по декабрь 2025)",
+        "Wore No. 9 for Chelsea (summer 2007 to December 2025)",
+    ),
+    (
+        "paris",
+        "HISTORIC_MATCH",
+        2,
+        "Полевые игроки в старте Paris Saint-Germain в финалах ЛЧ и 2025, и 2026 года",
+        "Paris Saint-Germain outfield starters in both the 2025 and 2026 UCL finals",
+    ),
+    (
+        "chelsea",
+        "HISTORIC_MATCH",
+        2,
+        "Полевые игроки в старте Chelsea в финале клубного ЧМ-2025",
+        "Chelsea outfield starters in the 2025 Club World Cup final",
+    ),
+    (
+        "team2025/26",
+        "INDIVIDUAL_AWARD",
+        3,
+        "Полевые игроки символической сборной УЕФА по итогам ЛЧ 2025/26",
+        "Outfield players in UEFA’s 2025/26 Champions League Team of the Season",
+    ),
+]:
+    row = next(x for x in rank if x[0] == key)
+    add(
+        family,
+        d,
+        ru,
+        en,
+        "https://en.wikipedia.org/wiki/" + row[7],
+        {pid: value or row[1] for pid, value, _ in row[3]},
+    )
+boards = connections(criteria, levels, rng, limit=1800)
+# Treat the ISO-2 overrides and ISO-3 match records as the same national team.
+nationality = {p: flags.get(c, c) for p, c in country.items()}
+links = link_bank(tm, national, ids, tiers, nationality, random.Random(420))
 data = dict(
-    cross=json.loads(subprocess.check_output(["node", "tools/cross.js"])),
     players=players,
     levels=levels,
     rank=rank,
@@ -317,7 +320,6 @@ data = dict(
     criteria=criteria,
     boards=boards,
     links=links,
-    clips=clips,
 )
 print({k: len(v) for k, v in data.items()})
 Path("public/db.json").write_text(

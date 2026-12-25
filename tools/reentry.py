@@ -51,6 +51,8 @@ with sync_playwright() as pw:
                 "Cristiano Ronaldo",
                 "Mohamed Salah",
                 "David Villa",
+                "Gianluigi Buffon",
+                "Emre Can",
                 "Gareth Bale",
             ]
         ):
@@ -75,12 +77,10 @@ with sync_playwright() as pw:
     stats = state()["stats"]
     assert stats["all"]["run"] == 1
     home()
-    for m in range(10):
+    for m in (0, 1, 2, 3, 5, 6, 7, 8, 9):
         act("game", m)
         start = current()
-        if m in (0, 2, 4, 5, 8):
-            if m == 4:
-                page.wait_for_selector("#ready")
+        if m in (0, 2, 5, 8):
             wrong()
             if m == 8:
                 assert not page.locator(".avatar").count()

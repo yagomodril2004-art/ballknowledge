@@ -1,0 +1,93 @@
+# Player | coach or teammate. Only selected club appearances are used.
+[coaches]
+Joshua Zirkzee|Hansi Flick
+Martin Ødegaard|Carlo Ancelotti
+Serge Gnabry|Arsène Wenger
+Fabinho|José Mourinho
+Kevin De Bruyne|José Mourinho
+Pepe Reina|Pep Guardiola
+Joe Hart|Pep Guardiola
+Achraf Hakimi|Zinedine Zidane
+Théo Hernandez|Zinedine Zidane
+Ivan Perišić|Jürgen Klopp
+Roberto Firmino|Brendan Rodgers
+Iago Aspas|Brendan Rodgers
+Anthony Martial|Claudio Ranieri
+Fabinho|Claudio Ranieri
+Nicolas Anelka|Antonio Conte
+Nathan Aké|Antonio Conte
+Sergio Reguilón|Diego Simeone
+Casemiro|José Mourinho
+João Félix|Frank Lampard
+Dele Alli|Frank Lampard
+Víctor Valdés|Louis van Gaal
+Daley Blind|Julian Nagelsmann
+Douglas Costa|Andrea Pirlo
+Sergio Ramos|Mauricio Pochettino
+Mario Balotelli|Patrick Vieira
+Richarlison|Rafael Benítez
+Wayne Rooney|Ronald Koeman
+Philippe Coutinho|Xavi
+Emre Can|Maurizio Sarri
+Bukayo Saka|Unai Emery
+Mesut Özil|Mikel Arteta
+Mikel Merino|Thomas Tuchel
+Mohamed Salah|Vincenzo Montella
+Miroslav Klose|Simone Inzaghi
+Jack Wilshere|Manuel Pellegrini
+Rio Ferdinand|Harry Redknapp
+David Beckham|Carlo Ancelotti
+Ashley Cole|Rudi Garcia
+Georginio Wijnaldum|Rafael Benítez
+Marcel Sabitzer|Erik ten Hag
+Bacary Sagna|Roberto De Zerbi
+Keylor Navas|Luis Enrique
+Harry Kane|André Villas-Boas
+Emiliano Martínez|Arsène Wenger
+[teammates]
+Cristiano Ronaldo|Fabinho
+Erling Haaland|Mario Götze
+Neymar|Blaise Matuidi
+Kylian Mbappé|Youri Tielemans
+Mohamed Salah|Didier Drogba
+Harry Kane|William Gallas
+Zlatan Ibrahimović|Kingsley Coman
+Kevin De Bruyne|Ashley Cole
+Paul Pogba|Nicolas Anelka
+Mesut Özil|Casemiro
+Bruno Fernandes|Rafael Leão
+David Beckham|Lucas Moura
+Iker Casillas|Martin Ødegaard
+Victor Osimhen|Mario Gómez
+Jamal Musiala|Daley Blind
+Xherdan Shaqiri|Lukas Podolski
+Joshua Zirkzee|Philippe Coutinho
+Alexander Isak|Ousmane Dembélé
+Pepe|Loris Karius
+Jadon Sancho|Pierre-Emerick Aubameyang
+Luis Suárez|Nuri Şahin
+Ángel Di María|Víctor Valdés
+Antoine Griezmann|Gavi
+N'Golo Kanté|Nathan Aké
+Joe Hart|Patrice Evra
+João Cancelo|Andrea Barzagli
+Bukayo Saka|Laurent Koscielny
+Arjen Robben|Emre Can
+Alexis Sánchez|Emiliano Martínez
+Toni Kroos|Ángel Di María
+James Rodríguez|Martin Ødegaard
+Alisson|Thomas Vermaelen
+Harry Maguire|Youri Tielemans
+Achraf Hakimi|Shinji Kagawa
+Phil Foden|Yaya Touré
+Eden Hazard|James Rodríguez
+Lamine Yamal|Sergio Busquets
+Robert Lewandowski|Pepe Reina
+Romelu Lukaku|John Terry
+Diego Costa|Mohamed Salah
+Ricardo Quaresma|Shinji Kagawa
+Sergio Ramos|Mauro Icardi
+Sergio Agüero|Maicon
+Kylian Mbappé|Fábio Coentrão
+João Félix|Jorginho
+Carlos Tevez|Kingsley Coman

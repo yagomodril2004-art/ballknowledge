@@ -1,18 +1,19 @@
 import { coachRankings, firstCoach } from "./rankings.js";
 
-import { paths, pairs, conflicts, beginnerPairs } from "./catalog.js";
+import { paths, pairs, conflicts } from "./catalog.js";
 export const modes = [
   "Top 10",
   "Connections",
   "Link",
   "Impostor",
-  "Guess the Goal",
+  null, // Retired ID. Preserve the statistics and link IDs of all other games.
   "Missing Players",
   "Unexpected Teammates",
   "Unexpected Coaches",
   "Transfer Detective",
   "Career Order",
 ];
+export const modeIds = modes.flatMap((name, id) => (name ? [id] : []));
 export const shuffle = (list, rand = Math.random) => {
   const a = list.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -25,13 +26,10 @@ export const club = (x) => x.slice(5).replace(/^\*/, "");
 export const unique = (a) => new Set(a).size === a.length;
 export function compatible(a, b) {
   return (
-    a[0] !== b[0] &&
-    a[1] !== b[1] &&
-    !conflicts.some(
-      ([p, s]) =>
-        (p === a[0] && s.split(",").includes(b[1])) ||
-        (p === b[0] && s.split(",").includes(a[1])),
-    )
+    new Set([a[0], a[1], b[0], b[1]]).size === 4 &&
+    a[2].slice(0, -11) !== b[2].slice(0, -11) &&
+    !conflicts[a[0]]?.includes(b[1]) &&
+    !conflicts[b[0]]?.includes(a[1])
   );
 }
 export function randomSource(seed) {
@@ -43,35 +41,31 @@ export function randomSource(seed) {
 const cache = new WeakMap();
 const matchKey = (x) => x[1] + x[2];
 const keyOf = (ids) => [...ids].sort().join("|");
-function pairingBank(db, m, d) {
-  const pool = (d === 0 ? beginnerPairs : pairs)[m - 6];
-  const rows = [];
-  function walk(chosen, start) {
-    if (chosen.length === 5) {
-      rows.push(chosen);
-      return;
+// Sample a bounded bank instead of materialising every five-row subset.
+// Build a matching with no other known valid edge across the two columns.
+function pairingBank(m) {
+  const pool = pairs[m - 6],
+    rows = new Map(),
+    rand = randomSource(480 + m);
+  for (let attempt = 0; attempt < 12000 && rows.size < 1800; attempt++) {
+    const chosen = [];
+    const order = shuffle(pool, rand);
+    if (!attempt) order.unshift(pool[0]);
+    for (const pair of order) {
+      if (chosen.every((other) => compatible(pair, other))) chosen.push(pair);
+      if (chosen.length === 5) break;
     }
-    for (let i = start; i < pool.length; i++) {
-      const row = pool[i];
-      if (
-        chosen.every(
-          (x) =>
-            compatible(x, row) &&
-            !db.cross[x[0]]?.includes(row[1]) &&
-            !db.cross[row[0]]?.includes(x[1]),
-        )
-      )
-        walk([...chosen, row], i + 1);
-    }
+    if (chosen.length === 5)
+      rows.set(keyOf(chosen.map((row) => row[3])), chosen);
   }
-  walk([], 0);
-  return rows;
+  return [...rows.values()];
 }
 // A bank entry is a playable set of facts, independent of card order, language and seed.
 export function bankFor(db, m, d = 1, n = 1) {
+  if (!modeIds.includes(m)) throw new RangeError("Unknown game");
   if (!cache.has(db)) cache.set(db, new Map());
   const banks = cache.get(db);
-  const id = [m, [5, 6, 7, 9].includes(m) ? d : 0, m === 5 ? n : 1].join("/");
+  const id = [m, [5, 9].includes(m) ? d : 0, m === 5 ? n : 1].join("/");
   if (banks.has(id)) return banks.get(id);
   const out = [];
   const put = (q, key, topic, people, extra = {}) =>
@@ -87,7 +81,11 @@ export function bankFor(db, m, d = 1, n = 1) {
       put(
         x,
         x.slice(0, 3).join("|") + "|" + x[5],
-        x[0] === "★" ? x[5] + x[2] : x[0],
+        x[4]
+          ? "coach"
+          : ["club-xi", "national-xi", "double-start"].includes(x[5])
+            ? "lineup"
+            : x[5],
         people,
       );
     }
@@ -134,10 +132,6 @@ export function bankFor(db, m, d = 1, n = 1) {
       }
     }
   }
-  if (m === 4)
-    db.clips.forEach((x, index) =>
-      put(x, x[2] + x[4], x[0], [x[0]], { index }),
-    );
   if (m === 5)
     for (const x of db.pitch) {
       if (n === 1 && x[3] === "final") continue;
@@ -150,7 +144,7 @@ export function bankFor(db, m, d = 1, n = 1) {
       else for (let i = 0; i < 12; i++) hide(mix(pool).slice(0, 3));
     }
   if (m === 6 || m === 7)
-    for (const q of pairingBank(db, m, d)) {
+    for (const q of pairingBank(m)) {
       const people = q.flatMap((x) => x.slice(0, 2).map((n) => byName[n] || n));
       put(q, keyOf(q.map((x) => x[0] + "+" + x[1])), keyOf(people), people);
     }
@@ -200,7 +194,7 @@ export function generate(db, m, seed, d = 1, n = 1) {
     found: [],
     sel: [],
     done: 0,
-    max: [0, 6, 5, 2, 5, n === 1 ? 4 : 6, 4, 4, 3, 3][m],
+    max: [0, 6, 5, 2, null, n === 1 ? 4 : 6, 4, 4, 3, 3][m],
   };
   if (m !== 1) r.q = q;
   if (m === 0) r.answers = q[3].map((x) => x[0]);
@@ -213,14 +207,18 @@ export function generate(db, m, seed, d = 1, n = 1) {
     r.order = mix(people);
     r.answers = [0, 1, 2, 3];
   }
-  if (m === 2 || m === 4) r.answers = [q[0]];
+  if (m === 2) r.answers = [q[0]];
   if (m === 3 || m === 5) r.answers = item.answers;
   if (m === 3) r.order = mix(people);
-  if (m === 4 || m === 8) r.index = item.index;
+  if (m === 8) r.index = item.index;
   if (m === 6 || m === 7) {
     r.q = mix(q);
     r.answers = [0, 1, 2, 3, 4];
     r.order = mix(r.answers);
+    // Keep at most one correct horizontal match. An occasional match on
+    // the same line means the player cannot rule that line out, either.
+    while (r.order.filter((x, i) => x === i).length > 1)
+      r.order.push(r.order.shift());
   }
   if (m >= 8) {
     r.person = item.person;
@@ -272,6 +270,17 @@ export function nextRound(db, history, m, d, n, rand = Math.random) {
       );
     }
   }
+  if (m === 0 && choices.length > 1) {
+    // Separate sets on starting lineups, even near the end of a cycle.
+    const counts = new Map();
+    for (const { topic } of choices)
+      counts.set(topic, (counts.get(topic) || 0) + 1);
+    const majority = choices.filter(
+      (x) =>
+        x.topic !== last?.topic && counts.get(x.topic) > choices.length / 2,
+    );
+    if (majority.length) choices = majority;
+  }
   const different = choices.filter((x) => x.topic !== last?.topic);
   if (different.length) choices = different;
   else if (bank.length > 30) {
@@ -280,11 +289,32 @@ export function nextRound(db, history, m, d, n, rand = Math.random) {
     );
     if (freshTopic.length) choices = freshTopic;
   }
+  if (m === 1 && last) {
+    const goals = (x) =>
+      x.traits.some((k) => db.criteria[k].family === "GOAL_RECORD");
+    if (goals(last)) {
+      const other = choices.filter((x) => !goals(x));
+      if (other.length) choices = other;
+    }
+  }
   if (m === 2) {
     const mixed =
       rand() < Math.min(0.6, Math.max(0.02, 0.2 + (h.balance || 0) * 0.14));
     const pool = choices.filter((x) => x.mixed === mixed);
     if (pool.length) choices = pool;
+  }
+  if (m === 6 || m === 7) {
+    // When possible leave the last two sets of participants out entirely.
+    for (const depth of [2, 1]) {
+      const shown = new Set(h.recent.slice(0, depth).flatMap((x) => x.people));
+      const fresh = choices.filter((x) =>
+        x.people.every((id) => !shown.has(id)),
+      );
+      if (fresh.length) {
+        choices = fresh;
+        break;
+      }
+    }
   }
   const freq = new Map(),
     traits = new Set();
@@ -308,7 +338,7 @@ export function nextRound(db, history, m, d, n, rand = Math.random) {
         (m === 2 ? 1 : n);
     if (m === 2 && x.diverse) score += 0.5;
     if (m === 2 && near >= 0) score -= 3;
-    if (m === 1 || m === 3)
+    if ([1, 3, 6, 7].includes(m))
       score +=
         (1 - d) *
         x.people.reduce((sum, p) => sum + (db.levels[p] === 0 ? 0.12 : 0), 0);
@@ -320,19 +350,12 @@ export function nextRound(db, history, m, d, n, rand = Math.random) {
       chosen = x;
     }
   }
-  if (
-    m === 0 &&
-    (!last || last.seed === firstCoach) &&
-    choices.includes(bank[last ? 1 : 0])
-  )
-    chosen = bank[last ? 1 : 0];
+  if (m === 0 && !last) chosen = bank[coachRankings.length];
+  if ((m === 6 || m === 7) && !last) chosen = bank[0];
   const index = bank.indexOf(chosen);
   const seed =
-    m === 0 && index < 2 && (!last || last.seed === firstCoach)
-      ? firstCoach + index
-      : Math.floor(rand() * Math.floor(4294967295 / bank.length)) *
-          bank.length +
-        index;
+    Math.floor(rand() * Math.floor(4294967295 / bank.length)) * bank.length +
+    index;
   const r = generate(db, m, seed, d, n);
   remember(history, r);
   return r;
