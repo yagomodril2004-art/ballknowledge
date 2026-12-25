@@ -131,7 +131,7 @@ def download(info, subject, candidate=None):
     if not candidate and not kind and img.width > img.height * 1.52:
         return
     img = ImageOps.exif_transpose(img).convert("RGBA")
-    img.thumbnail((160, 160) if kind else (220, 330))
+    img.thumbnail((160, 160) if kind else (800, 600) if candidate else (220, 330))
     filename = candidate or q
     img.save(out / (filename + ".webp"), quality=85)
     entry = dict(
@@ -331,14 +331,14 @@ def update():
 def discover():
     # Keep search results separate. A match in a title is not proof of identity.
     subjects = json.loads(Path("tools/subjects.json").read_text())
+    active = set(json.loads(Path("public/db.json").read_text())["players"].values())
     review = {}
     seen = set()
     for kind, group in enumerate(subjects):
         names = {
             title: name
             for name, title in group.items()
-            if name not in skip
-            and (kind or name in {"Nicolas Anelka", "Matteo Politano"})
+            if name not in skip and (kind or name in active)
         }
         for chunk in batch(list(names), 30):
             pages = api(
@@ -366,36 +366,52 @@ def discover():
                     "Ajax": "AFC Ajax",
                     "Paris Saint-Germain": "Paris Saint-Germain",
                 }.get(name, name)
-                search = f'intitle:"{term}"'
+                # Search only for candidate club graphics. Use the Wikidata image of
+                # a player for a wide shot requiring manual crop and identity checks.
                 if kind:
-                    search = f'"{term}" (intitle:logo OR intitle:crest OR intitle:escut OR intitle:escudo) filetype:drawing -intitle:Kit'
-                elif name == "Matteo Politano":
-                    search = "intitle:Politano filetype:bitmap"
+                    request = dict(
+                        generator="search",
+                        gsrsearch=f'intitle:"{term}" filetype:drawing -intitle:Kit',
+                        gsrnamespace=6,
+                        gsrlimit=25,
+                    )
+                else:
+                    entity = (
+                        api(
+                            "www.wikidata.org",
+                            action="wbgetentities",
+                            ids=identity,
+                            props="claims",
+                        )
+                        .get("entities", {})
+                        .get(identity, {})
+                    )
+                    titles = ["File:" + v for v in claims(entity, "P18")]
+                    if not titles:
+                        continue
+                    request = dict(titles="|".join(titles))
                 found = (
                     api(
                         "commons.wikimedia.org",
                         action="query",
-                        generator="search",
-                        gsrsearch=search,
-                        gsrnamespace=6,
-                        gsrlimit=25,
+                        **request,
                         prop="imageinfo",
                         iiprop="url|extmetadata|size",
                         iiextmetadatafilter="LicenseShortName|LicenseUrl|Artist|Attribution|Restrictions",
-                        iiurlwidth=250,
+                        iiurlwidth=250 if kind else 800,
                     )
                     .get("query", {})
                     .get("pages", {})
                 )
                 limit = 3 if kind else 12
-                for file in sorted(found.values(), key=lambda p: p["index"]):
+                for file in sorted(found.values(), key=lambda p: p.get("index", 0)):
                     if limit == 0:
                         break
                     key = "candidate-" + str(file["pageid"])
                     if key in seen or not file.get("imageinfo"):
                         continue
                     if kind and not re.search(
-                        r"logo|crest|badge|escudo|emblem|shield|blason|insignia|wordmark|wappen|coat of arms|symbol|signet|mark|scudetto|escut|19[0-5]",
+                        r"logo|crest|badge|escudo|emblem|shield|insignia|wordmark|wappen|scudetto|escut",
                         file["title"],
                         re.I,
                     ):
