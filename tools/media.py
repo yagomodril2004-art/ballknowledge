@@ -128,7 +128,7 @@ def download(info, subject, candidate=None):
     img = Image.open(BytesIO(data))
     if img.width * img.height > 20000000:
         return
-    if not kind and img.width > img.height * 1.52:
+    if not candidate and not kind and img.width > img.height * 1.52:
         return
     img = ImageOps.exif_transpose(img).convert("RGBA")
     img.thumbnail((160, 160) if kind else (220, 330))
@@ -368,7 +368,9 @@ def discover():
                 }.get(name, name)
                 search = f'intitle:"{term}"'
                 if kind:
-                    search += " filetype:drawing -intitle:Kit"
+                    search = f'"{term}" (intitle:logo OR intitle:crest OR intitle:escut OR intitle:escudo) filetype:drawing -intitle:Kit'
+                elif name == "Matteo Politano":
+                    search = "intitle:Politano filetype:bitmap"
                 found = (
                     api(
                         "commons.wikimedia.org",
@@ -385,7 +387,7 @@ def discover():
                     .get("query", {})
                     .get("pages", {})
                 )
-                limit = 5 if kind else 8
+                limit = 3 if kind else 12
                 for file in sorted(found.values(), key=lambda p: p["index"]):
                     if limit == 0:
                         break
