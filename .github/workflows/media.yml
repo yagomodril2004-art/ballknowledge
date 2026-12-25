@@ -28,7 +28,7 @@ jobs:
       - name: Cross-check winners and final lineups
         if: inputs.verify_tables
         run: |
-          python -m pip install beautifulsoup4
+          python -m pip install beautifulsoup4 soupsieve
           python tools/honours_review.py
       - name: Save reviewable assets separately
         run: |
